@@ -1,0 +1,22 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "servers": {
+      "godot": {
+        "type": "local",
+        "command": ["/var/home/ps5/.local/bin/godot-mcp"],
+        "environment": {
+          "GODOT_PATH": "/var/home/ps5/.local/bin/godot"
+        }
+      },
+      "blender": {
+        "type": "local",
+        "command": ["/var/home/ps5/.local/bin/uvx", "mcp-for-blender"],
+        "environment": {
+          "BLENDER_HOST": "localhost",
+          "BLENDER_PORT": "9876"
+        }
+      }
+    }
+  }
+}
