@@ -1,0 +1,1 @@
+empty hollow dark fantasy leather thief tunic with crimson scarf, no character inside, invisible mannequin pose in A-pose, Ragnarok Online classic JRPG art style, chibi-lite proportions, smooth sculpted mesh, soft matte hand-painted textures, isolated on plain neutral background

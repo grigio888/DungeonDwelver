@@ -1,0 +1,1 @@
+stylized 3D gothic dungeon environment piece, Ragnarok Online 3D background art style, smooth bevelled stonework, hand-painted matte textures, dark moss and soot, soft global illumination, game-ready prop, isolated on neutral background

@@ -1,0 +1,1 @@
+pair of empty chunky worn brown leather adventurer boots standing upright, no feet inside, Ragnarok Online classic JRPG art style, chibi-lite proportions, smooth sculpted mesh, soft matte hand-painted textures, isolated on plain neutral background

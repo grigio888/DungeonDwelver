@@ -1,0 +1,160 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/goblin_visual.gd" id="1_lkl8q"]
+[ext_resource type="PackedScene" path="res://assets/models/goblin.glb" id="2_yyaat"]
+[ext_resource type="Texture2D" path="res://assets/models/goblin_albedo.png" id="3_u21pb"]
+[ext_resource type="Texture2D" path="res://assets/models/goblin_normal.png" id="4_vho8j"]
+[ext_resource type="Texture2D" path="res://assets/models/goblin_orm.png" id="5_g2t3q"]
+[ext_resource type="PackedScene" path="res://assets/models/goblin_far.glb" id="6_osho7"]
+
+[sub_resource type="ORMMaterial3D" id="ORMMaterial3D_exsy4"]
+resource_name = "M_GoblinShared"
+albedo_texture = ExtResource("3_u21pb")
+orm_texture = ExtResource("5_g2t3q")
+normal_enabled = true
+normal_texture = ExtResource("4_vho8j")
+rim_enabled = true
+ao_enabled = true
+ao_light_affect = 0.6
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_nadka"]
+animation = &"attack"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_17tps"]
+animation = &"death"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_y64qe"]
+animation = &"idle"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_0x8hd"]
+animation = &"run"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_3wbsg"]
+animation = &"stagger"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_2q0rr"]
+animation = &"walk"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_24xck"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_dqtp1"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_lhktg"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_8rfs3"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ks8t0"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_13dsh"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_v8gx8"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_os5nw"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_s6k17"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_iqo7g"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_cww4c"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_bmpje"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_f55f5"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_pjam5"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_v2rmj"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_8dbjm"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_2vxh5"]
+xfade_time = 0.15
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_niq15"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_254s3"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_nr7up"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_jukum"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_of5au"]
+xfade_time = 0.15
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_0qu14"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_dul6d"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_3slmh"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_idelw"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_1dmb7"]
+states/attack/node = SubResource("AnimationNodeAnimation_nadka")
+states/attack/position = Vector2(280, 220)
+states/death/node = SubResource("AnimationNodeAnimation_17tps")
+states/death/position = Vector2(680, 220)
+states/idle/node = SubResource("AnimationNodeAnimation_y64qe")
+states/idle/position = Vector2(280, 40)
+states/run/node = SubResource("AnimationNodeAnimation_0x8hd")
+states/run/position = Vector2(680, 40)
+states/stagger/node = SubResource("AnimationNodeAnimation_3wbsg")
+states/stagger/position = Vector2(480, 220)
+states/walk/node = SubResource("AnimationNodeAnimation_2q0rr")
+states/walk/position = Vector2(480, 40)
+transitions = ["Start", "idle", SubResource("AnimationNodeStateMachineTransition_24xck"), "idle", "walk", SubResource("AnimationNodeStateMachineTransition_dqtp1"), "idle", "run", SubResource("AnimationNodeStateMachineTransition_lhktg"), "idle", "attack", SubResource("AnimationNodeStateMachineTransition_8rfs3"), "idle", "stagger", SubResource("AnimationNodeStateMachineTransition_ks8t0"), "idle", "death", SubResource("AnimationNodeStateMachineTransition_13dsh"), "walk", "idle", SubResource("AnimationNodeStateMachineTransition_v8gx8"), "walk", "run", SubResource("AnimationNodeStateMachineTransition_os5nw"), "walk", "attack", SubResource("AnimationNodeStateMachineTransition_s6k17"), "walk", "stagger", SubResource("AnimationNodeStateMachineTransition_iqo7g"), "walk", "death", SubResource("AnimationNodeStateMachineTransition_cww4c"), "run", "idle", SubResource("AnimationNodeStateMachineTransition_bmpje"), "run", "walk", SubResource("AnimationNodeStateMachineTransition_f55f5"), "run", "attack", SubResource("AnimationNodeStateMachineTransition_pjam5"), "run", "stagger", SubResource("AnimationNodeStateMachineTransition_v2rmj"), "run", "death", SubResource("AnimationNodeStateMachineTransition_8dbjm"), "attack", "idle", SubResource("AnimationNodeStateMachineTransition_2vxh5"), "attack", "walk", SubResource("AnimationNodeStateMachineTransition_niq15"), "attack", "run", SubResource("AnimationNodeStateMachineTransition_254s3"), "attack", "stagger", SubResource("AnimationNodeStateMachineTransition_nr7up"), "attack", "death", SubResource("AnimationNodeStateMachineTransition_jukum"), "stagger", "idle", SubResource("AnimationNodeStateMachineTransition_of5au"), "stagger", "walk", SubResource("AnimationNodeStateMachineTransition_0qu14"), "stagger", "run", SubResource("AnimationNodeStateMachineTransition_dul6d"), "stagger", "attack", SubResource("AnimationNodeStateMachineTransition_3slmh"), "stagger", "death", SubResource("AnimationNodeStateMachineTransition_idelw")]
+
+[node name="Goblin" type="Node3D" unique_id=1994118429]
+script = ExtResource("1_lkl8q")
+
+[node name="Near" parent="." unique_id=1601844988 instance=ExtResource("2_yyaat")]
+
+[node name="GoblinMesh" parent="Near/GoblinRig/Skeleton3D" parent_id_path=PackedInt32Array(1601844988, 1849556141) index="0" unique_id=1702181140]
+visibility_parent = NodePath("../../../../Far/GoblinFarRig/Skeleton3D/GoblinFarMesh")
+material_override = SubResource("ORMMaterial3D_exsy4")
+
+[node name="Far" parent="." unique_id=1100217256 instance=ExtResource("6_osho7")]
+
+[node name="GoblinFarMesh" parent="Far/GoblinFarRig/Skeleton3D" parent_id_path=PackedInt32Array(1100217256, 1606015014) index="0" unique_id=1528643634]
+material_override = SubResource("ORMMaterial3D_exsy4")
+cast_shadow = 0
+visibility_range_begin = 12.0
+visibility_range_begin_margin = 1.0
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=985074567]
+
+[node name="AnimationTree" type="AnimationTree" parent="." unique_id=231098778]
+active = false
+tree_root = SubResource("AnimationNodeStateMachine_1dmb7")
+anim_player = NodePath("../AnimationPlayer")
+
+[editable path="Near"]
+[editable path="Far"]

@@ -1,0 +1,1 @@
+empty hollow oversized pointed white witch hat with dark crimson trim, no head inside, floating isolated object, Ragnarok Online classic JRPG art style, smooth sculpted mesh, soft matte hand-painted textures, plain neutral background

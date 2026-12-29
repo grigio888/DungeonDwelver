@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://csjfutc3av2e"]
+
+[ext_resource type="Script" path="res://art-source/bodykun/verify_bodykun.gd" id="1_ggnmt"]
+
+[node name="root" type="Node" unique_id=856805431]
+script = ExtResource("1_ggnmt")

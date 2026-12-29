@@ -1,0 +1,1 @@
+anime chibi proportions, gothic dark fantasy aesthetic, grimdark atmosphere, hand-painted anime cel-shaded textures, soft volumetric shadows, thick chunky silhouettes, weathered stone and tarnished metal, muted desaturated palette with crimson accents, clean game-ready topology, neutral lighting, plain white background

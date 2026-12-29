@@ -1,0 +1,1 @@
+stylized 3D dark fantasy monster model, Ragnarok Online monster aesthetic, smooth sculpted mesh, grotesque chibi-proportioned silhouette, glowing anime eyes, tattered gothic armor and rusted chains, soft matte hand-painted textures, muted grimdark colors, T-pose stance, isolated on neutral background
