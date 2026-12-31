@@ -1,0 +1,17 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/models/mage/mage_face.gdshader" id="1"]
+[ext_resource type="Texture2D" path="res://assets/models/mage/mage_eyes.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/models/mage/mage_eyes_mask.png" id="3"]
+[ext_resource type="Texture2D" path="res://assets/models/mage/mage_iris.png" id="4"]
+[ext_resource type="Texture2D" path="res://assets/models/mage/mage_brows.png" id="5"]
+[ext_resource type="Texture2D" path="res://assets/models/mage/mage_mouth.png" id="6"]
+
+[resource]
+resource_name = "Mage_Face"
+shader = ExtResource("1")
+shader_parameter/eyes_sheet = ExtResource("2")
+shader_parameter/eyes_mask = ExtResource("3")
+shader_parameter/iris = ExtResource("4")
+shader_parameter/brows_sheet = ExtResource("5")
+shader_parameter/mouth_sheet = ExtResource("6")

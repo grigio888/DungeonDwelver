@@ -1,0 +1,180 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/mage_visual.gd" id="1_t2cfv"]
+[ext_resource type="PackedScene" path="res://assets/models/mage/mage.glb" id="2_r5lxc"]
+[ext_resource type="PackedScene" path="res://assets/models/mage/mage_staff.glb" id="3_yb71v"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_nc4w5"]
+animation = &"attack"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_p0roq"]
+animation = &"death"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_66amf"]
+animation = &"hurt"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_aoi4v"]
+animation = &"idle"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_v7jpn"]
+animation = &"jog"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_nu52m"]
+animation = &"spell"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_trnrn"]
+animation = &"walk"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_kse8p"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_yunhw"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_fi4q4"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_1pdv6"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_qtcmm"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ut8cs"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ad11k"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_5qy3h"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_t4vt2"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_bgq4w"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_1v1g5"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_8wtao"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_kpj5n"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_xkn1f"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_8phwc"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_b1ljq"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_khq4v"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_u76fy"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_d62h7"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_1tcfv"]
+xfade_time = 0.15
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ykw3w"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_xev1i"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_5nl8e"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_usb8w"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_jx3el"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_xpmw2"]
+xfade_time = 0.15
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_im7pw"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_a2sol"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_jc4ak"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_r53mj"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_1nxwc"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_v70fl"]
+xfade_time = 0.15
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ng3m3"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_tvpxh"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_b5dgm"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_sofsi"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_vp28t"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_1wdud"]
+states/attack/node = SubResource("AnimationNodeAnimation_nc4w5")
+states/attack/position = Vector2(880, 40)
+states/death/node = SubResource("AnimationNodeAnimation_p0roq")
+states/death/position = Vector2(680, 220)
+states/hurt/node = SubResource("AnimationNodeAnimation_66amf")
+states/hurt/position = Vector2(480, 220)
+states/idle/node = SubResource("AnimationNodeAnimation_aoi4v")
+states/idle/position = Vector2(280, 40)
+states/jog/node = SubResource("AnimationNodeAnimation_v7jpn")
+states/jog/position = Vector2(680, 40)
+states/spell/node = SubResource("AnimationNodeAnimation_nu52m")
+states/spell/position = Vector2(280, 220)
+states/walk/node = SubResource("AnimationNodeAnimation_trnrn")
+states/walk/position = Vector2(480, 40)
+transitions = ["Start", "idle", SubResource("AnimationNodeStateMachineTransition_kse8p"), "idle", "walk", SubResource("AnimationNodeStateMachineTransition_yunhw"), "idle", "jog", SubResource("AnimationNodeStateMachineTransition_fi4q4"), "idle", "attack", SubResource("AnimationNodeStateMachineTransition_1pdv6"), "idle", "spell", SubResource("AnimationNodeStateMachineTransition_qtcmm"), "idle", "hurt", SubResource("AnimationNodeStateMachineTransition_ut8cs"), "idle", "death", SubResource("AnimationNodeStateMachineTransition_ad11k"), "walk", "idle", SubResource("AnimationNodeStateMachineTransition_5qy3h"), "walk", "jog", SubResource("AnimationNodeStateMachineTransition_t4vt2"), "walk", "attack", SubResource("AnimationNodeStateMachineTransition_bgq4w"), "walk", "spell", SubResource("AnimationNodeStateMachineTransition_1v1g5"), "walk", "hurt", SubResource("AnimationNodeStateMachineTransition_8wtao"), "walk", "death", SubResource("AnimationNodeStateMachineTransition_kpj5n"), "jog", "idle", SubResource("AnimationNodeStateMachineTransition_xkn1f"), "jog", "walk", SubResource("AnimationNodeStateMachineTransition_8phwc"), "jog", "attack", SubResource("AnimationNodeStateMachineTransition_b1ljq"), "jog", "spell", SubResource("AnimationNodeStateMachineTransition_khq4v"), "jog", "hurt", SubResource("AnimationNodeStateMachineTransition_u76fy"), "jog", "death", SubResource("AnimationNodeStateMachineTransition_d62h7"), "attack", "idle", SubResource("AnimationNodeStateMachineTransition_1tcfv"), "attack", "walk", SubResource("AnimationNodeStateMachineTransition_ykw3w"), "attack", "jog", SubResource("AnimationNodeStateMachineTransition_xev1i"), "attack", "spell", SubResource("AnimationNodeStateMachineTransition_5nl8e"), "attack", "hurt", SubResource("AnimationNodeStateMachineTransition_usb8w"), "attack", "death", SubResource("AnimationNodeStateMachineTransition_jx3el"), "spell", "idle", SubResource("AnimationNodeStateMachineTransition_xpmw2"), "spell", "walk", SubResource("AnimationNodeStateMachineTransition_im7pw"), "spell", "jog", SubResource("AnimationNodeStateMachineTransition_a2sol"), "spell", "attack", SubResource("AnimationNodeStateMachineTransition_jc4ak"), "spell", "hurt", SubResource("AnimationNodeStateMachineTransition_r53mj"), "spell", "death", SubResource("AnimationNodeStateMachineTransition_1nxwc"), "hurt", "idle", SubResource("AnimationNodeStateMachineTransition_v70fl"), "hurt", "walk", SubResource("AnimationNodeStateMachineTransition_ng3m3"), "hurt", "jog", SubResource("AnimationNodeStateMachineTransition_tvpxh"), "hurt", "attack", SubResource("AnimationNodeStateMachineTransition_b5dgm"), "hurt", "spell", SubResource("AnimationNodeStateMachineTransition_sofsi"), "hurt", "death", SubResource("AnimationNodeStateMachineTransition_vp28t")]
+
+[node name="Mage" type="Node3D" unique_id=1866787055]
+script = ExtResource("1_t2cfv")
+
+[node name="Model" parent="." unique_id=1562796029 instance=ExtResource("2_r5lxc")]
+
+[node name="WeaponSocket" type="BoneAttachment3D" parent="Model/Mage/Skeleton3D" parent_id_path=PackedInt32Array(1562796029, 157691390) index="1" unique_id=826318522]
+transform = Transform3D(-0.56585854, -0.11234581, 0.8168127, 0.8231566, -0.020397432, 0.5674478, -0.047089465, 0.99345964, 0.10402032, -0.60087055, 1.3558768, -0.029999021)
+bone_name = "WeaponSocket.R"
+bone_idx = 51
+
+[node name="Staff" parent="Model/Mage/Skeleton3D/WeaponSocket" unique_id=570589236 instance=ExtResource("3_yb71v")]
+
+[node name="AnimationTree" type="AnimationTree" parent="." unique_id=209413433]
+active = false
+callback_mode_discrete = 0
+tree_root = SubResource("AnimationNodeStateMachine_1wdud")
+anim_player = NodePath("../Model/AnimationPlayer")
+
+[editable path="Model"]
