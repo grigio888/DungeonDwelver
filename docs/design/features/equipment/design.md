@@ -1,6 +1,6 @@
 # Equipment
 
-**Status:** designed · **Updated:** 2026-12-29 · [GDD](../../GDD.md)
+**Status:** designed · **Updated:** 2026-12-31 · [GDD](../../GDD.md)
 
 ## Overview
 Six equipment slots — **head, torso, left hand, right hand, legs, shoes** — that define what the player can survive, how loud they are, and how they see and are seen. Because dungeons are dark and monsters see lit players and track sound, choosing gear is a tactical decision about visibility and noise as much as about protection and damage. Items come primarily from [adventurer remains](../adventurer-remains/design.md). The torch occupies the left hand (D-003).
@@ -55,8 +55,8 @@ All values `[ASSUMPTION]`.
 | Swap time | feel | `[ASSUMPTION]` | TBD | Mid-combat swaps must be a commitment |
 
 ## Acceptance Criteria
-- [ ] Each equippable item occupies exactly one of the six slots and replaces the current item on swap *(not proven: no code exists this round)*
-- [ ] The torch occupies left_hand; equipping a two-hand weapon stows the light with a real visibility cost (D-003) *(not proven: no code exists this round)*
-- [ ] Light states (lit / dimmed / extinguished) emit the defined radii and are consumed by perception and combat *(not proven: no code exists this round)*
-- [ ] Gear noise multipliers scale all emitted sound events per the formula *(not proven: no code exists this round)*
-- [ ] Found items from remains equip into the six slots mid-run *(not proven: no code exists this round)*
+- [ ] Each equippable item occupies exactly one of the six slots and replaces the current item on swap *(not met: not implemented; no inventory or slots)*
+- [ ] The torch occupies left_hand; equipping a two-hand weapon stows the light with a real visibility cost (D-003) *(partial: the levels have a torch in the left hand that L lights and puts out; no two-hand weapons exist)*
+- [ ] Light states (lit / dimmed / extinguished) emit the defined radii and are consumed by perception and combat *(partial: lit and extinguished exist on the player; no dimmed state, and no perception or combat uses them)*
+- [ ] Gear noise multipliers scale all emitted sound events per the formula *(not met: not implemented; no sound events)*
+- [ ] Found items from remains equip into the six slots mid-run *(not met: not implemented; no remains loot or slots)*

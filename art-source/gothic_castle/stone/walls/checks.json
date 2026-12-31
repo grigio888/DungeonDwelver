@@ -1,0 +1,745 @@
+{
+ "cs_wall_2p3": {
+  "triangles": 2490,
+  "triangles_before": 1912,
+  "bbox": [
+   [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   [
+    2.299999952316284,
+    0.550000011920929,
+    5.199999809265137
+   ]
+  ],
+  "bbox_before": [
+   [
+    0.0,
+    0.0,
+    0.0
+   ],
+   [
+    2.299999952316284,
+    0.550000011920929,
+    5.199999809265137
+   ]
+  ],
+  "attributes": [
+   "COLOR_0",
+   "NORMAL",
+   "POSITION",
+   "TEXCOORD_0",
+   "TEXCOORD_1"
+  ],
+  "ao": [
+   "castle_wall"
+  ],
+  "moved_nodes": [],
+  "solids": 51,
+  "inside_out": 0,
+  "open_edges": 0,
+  "slivers": 0,
+  "nodes": "same",
+  "materials": "same",
+  "rough": "same",
+  "seam_vs_sample (mm, colour differences)": {
+   "room side x=0.0": [
+    0.0,
+    0
+   ],
+   "back x=0.0": [
+    0.0,
+    0
+   ],
+   "room side x=2.3": [
+    0.0,
+    0
+   ],
+   "back x=2.3": [
+    0.0,
+    0
+   ]
+  },
+  "ao_step_across_boundary": [
+   0.002,
+   -0.002
+  ],
+  "recess_under_5.2m_mm": 0.0
+ },
+ "cs_wall_2p3_v2": {
+  "triangles": 2454,
+  "triangles_before": 1912,
+  "bbox": [
+   [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   [
+    2.299999952316284,
+    0.550000011920929,
+    5.199999809265137
+   ]
+  ],
+  "bbox_before": [
+   [
+    0.0,
+    0.0,
+    0.0
+   ],
+   [
+    2.299999952316284,
+    0.550000011920929,
+    5.199999809265137
+   ]
+  ],
+  "attributes": [
+   "COLOR_0",
+   "NORMAL",
+   "POSITION",
+   "TEXCOORD_0",
+   "TEXCOORD_1"
+  ],
+  "ao": [
+   "castle_wall"
+  ],
+  "moved_nodes": [],
+  "solids": 51,
+  "inside_out": 0,
+  "open_edges": 0,
+  "slivers": 0,
+  "nodes": "same",
+  "materials": "same",
+  "rough": "same",
+  "seam_vs_sample (mm, colour differences)": {
+   "room side x=0.0": [
+    0.0,
+    0
+   ],
+   "back x=0.0": [
+    0.0,
+    0
+   ],
+   "room side x=2.3": [
+    0.0,
+    0
+   ],
+   "back x=2.3": [
+    0.0,
+    0
+   ]
+  },
+  "ao_step_across_boundary": [
+   0.003,
+   -0.001
+  ],
+  "recess_under_5.2m_mm": 0.0
+ },
+ "cs_wall_2p3_v3": {
+  "triangles": 2368,
+  "triangles_before": 1840,
+  "bbox": [
+   [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   [
+    2.299999952316284,
+    0.550000011920929,
+    5.199999809265137
+   ]
+  ],
+  "bbox_before": [
+   [
+    0.0,
+    0.0,
+    0.0
+   ],
+   [
+    2.299999952316284,
+    0.550000011920929,
+    5.199999809265137
+   ]
+  ],
+  "attributes": [
+   "COLOR_0",
+   "NORMAL",
+   "POSITION",
+   "TEXCOORD_0",
+   "TEXCOORD_1"
+  ],
+  "ao": [
+   "castle_wall"
+  ],
+  "moved_nodes": [],
+  "solids": 51,
+  "inside_out": 0,
+  "open_edges": 0,
+  "slivers": 0,
+  "nodes": "same",
+  "materials": "same",
+  "rough": "same",
+  "seam_vs_sample (mm, colour differences)": {
+   "room side x=0.0": [
+    0.0,
+    0
+   ],
+   "back x=0.0": [
+    0.0,
+    0
+   ],
+   "room side x=2.3": [
+    0.0,
+    0
+   ],
+   "back x=2.3": [
+    0.0,
+    0
+   ]
+  },
+  "ao_step_across_boundary": [
+   0.002,
+   -0.001
+  ],
+  "recess_under_5.2m_mm": 0.0
+ },
+ "cs_wall_2p3_slit": {
+  "triangles": 2588,
+  "triangles_before": 1728,
+  "bbox": [
+   [
+    0.0,
+    0.0,
+    0.0
+   ],
+   [
+    2.299999952316284,
+    0.550000011920929,
+    5.199999809265137
+   ]
+  ],
+  "bbox_before": [
+   [
+    0.0,
+    0.0,
+    0.0
+   ],
+   [
+    2.299999952316284,
+    0.550000011920929,
+    5.199999809265137
+   ]
+  ],
+  "attributes": [
+   "COLOR_0",
+   "NORMAL",
+   "POSITION",
+   "TEXCOORD_0",
+   "TEXCOORD_1"
+  ],
+  "ao": [
+   "castle_wall"
+  ],
+  "moved_nodes": [],
+  "solids": 53,
+  "inside_out": 0,
+  "open_edges": 0,
+  "slivers": 0,
+  "nodes": "same",
+  "materials": "same",
+  "rough": "same",
+  "seam_vs_sample (mm, colour differences)": {
+   "room side x=0.0": [
+    0.0,
+    0
+   ],
+   "back x=0.0": [
+    0.0,
+    0
+   ],
+   "room side x=2.3": [
+    0.0,
+    0
+   ],
+   "back x=2.3": [
+    0.0,
+    0
+   ]
+  },
+  "ao_step_across_boundary": [
+   0.001,
+   0.001
+  ],
+  "recess_under_5.2m_mm": 0.0
+ },
+ "cs_wall_2p3_niche": {
+  "triangles": 2526,
+  "triangles_before": 1740,
+  "bbox": [
+   [
+    0.0,
+    0.0,
+    0.0
+   ],
+   [
+    2.299999952316284,
+    0.550000011920929,
+    5.199999809265137
+   ]
+  ],
+  "bbox_before": [
+   [
+    0.0,
+    0.0,
+    0.0
+   ],
+   [
+    2.299999952316284,
+    0.550000011920929,
+    5.199999809265137
+   ]
+  ],
+  "attributes": [
+   "COLOR_0",
+   "NORMAL",
+   "POSITION",
+   "TEXCOORD_0",
+   "TEXCOORD_1"
+  ],
+  "ao": [
+   "castle_wall"
+  ],
+  "moved_nodes": [],
+  "solids": 53,
+  "inside_out": 0,
+  "open_edges": 0,
+  "slivers": 0,
+  "nodes": "same",
+  "materials": "same",
+  "rough": "same",
+  "seam_vs_sample (mm, colour differences)": {
+   "room side x=0.0": [
+    0.0,
+    0
+   ],
+   "back x=0.0": [
+    0.0,
+    0
+   ],
+   "room side x=2.3": [
+    0.0,
+    0
+   ],
+   "back x=2.3": [
+    0.0,
+    0
+   ]
+  },
+  "ao_step_across_boundary": [
+   0.001,
+   0.0
+  ],
+  "recess_under_5.2m_mm": 0.0
+ },
+ "cs_wall_2G_doorway": {
+  "triangles": 2168,
+  "triangles_before": 2000,
+  "bbox": [
+   [
+    0.0,
+    -0.09799999743700027,
+    0.0
+   ],
+   [
+    4.599999904632568,
+    0.609000027179718,
+    5.510000228881836
+   ]
+  ],
+  "bbox_before": [
+   [
+    0.0,
+    -0.10000000149011612,
+    0.0
+   ],
+   [
+    4.599999904632568,
+    0.6100000143051147,
+    5.510000228881836
+   ]
+  ],
+  "attributes": [
+   "COLOR_0",
+   "NORMAL",
+   "POSITION",
+   "TEXCOORD_0",
+   "TEXCOORD_1"
+  ],
+  "ao": [
+   "castle_wall",
+   "castle_trim"
+  ],
+  "moved_nodes": [],
+  "solids": 36,
+  "inside_out": 0,
+  "open_edges": 0,
+  "slivers": 0,
+  "nodes": "same",
+  "materials": "same",
+  "rough": "same",
+  "seam_vs_sample (mm, colour differences)": {
+   "room side x=0.0": [
+    0.0,
+    1
+   ],
+   "colour differs x=0.0": [
+    [
+     [
+      0.55,
+      5.2
+     ],
+     [
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ],
+      [
+       0.0,
+       1.0,
+       0.0,
+       1.0
+      ]
+     ],
+     [
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ],
+      [
+       0.0,
+       0.7,
+       0.0,
+       1.0
+      ],
+      [
+       0.0,
+       1.0,
+       0.0,
+       1.0
+      ]
+     ]
+    ]
+   ],
+   "room side x=4.6": [
+    0.0,
+    1
+   ],
+   "colour differs x=4.6": [
+    [
+     [
+      0.55,
+      5.2
+     ],
+     [
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ],
+      [
+       0.0,
+       1.0,
+       0.0,
+       1.0
+      ]
+     ],
+     [
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ],
+      [
+       0.0,
+       0.7,
+       0.0,
+       1.0
+      ],
+      [
+       0.0,
+       1.0,
+       0.0,
+       1.0
+      ]
+     ]
+    ]
+   ]
+  },
+  "ao_step_across_boundary": [
+   0.002,
+   -0.0
+  ],
+  "recess_under_5.2m_mm": 0.0,
+  "opening": {
+   "rays_blocked": 0,
+   "holes_in_masonry": 0,
+   "clear_width_m": 3.505
+  }
+ },
+ "cs_wall_2G_doorway_v2": {
+  "triangles": 2094,
+  "triangles_before": 1964,
+  "bbox": [
+   [
+    0.0,
+    -0.0989999994635582,
+    0.0
+   ],
+   [
+    4.599999904632568,
+    0.609000027179718,
+    5.510000228881836
+   ]
+  ],
+  "bbox_before": [
+   [
+    0.0,
+    -0.10000000149011612,
+    0.0
+   ],
+   [
+    4.599999904632568,
+    0.6100000143051147,
+    5.510000228881836
+   ]
+  ],
+  "attributes": [
+   "COLOR_0",
+   "NORMAL",
+   "POSITION",
+   "TEXCOORD_0",
+   "TEXCOORD_1"
+  ],
+  "ao": [
+   "castle_wall",
+   "castle_trim"
+  ],
+  "moved_nodes": [],
+  "solids": 36,
+  "inside_out": 0,
+  "open_edges": 0,
+  "slivers": 0,
+  "nodes": "same",
+  "materials": "same",
+  "rough": "same",
+  "seam_vs_sample (mm, colour differences)": {
+   "room side x=0.0": [
+    0.0,
+    1
+   ],
+   "colour differs x=0.0": [
+    [
+     [
+      0.55,
+      5.2
+     ],
+     [
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ],
+      [
+       0.0,
+       1.0,
+       0.0,
+       1.0
+      ]
+     ],
+     [
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ],
+      [
+       0.0,
+       0.7,
+       0.0,
+       1.0
+      ],
+      [
+       0.0,
+       1.0,
+       0.0,
+       1.0
+      ]
+     ]
+    ]
+   ],
+   "room side x=4.6": [
+    0.0,
+    1
+   ],
+   "colour differs x=4.6": [
+    [
+     [
+      0.55,
+      5.2
+     ],
+     [
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ],
+      [
+       0.0,
+       1.0,
+       0.0,
+       1.0
+      ]
+     ],
+     [
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ],
+      [
+       0.0,
+       0.7,
+       0.0,
+       1.0
+      ],
+      [
+       0.0,
+       1.0,
+       0.0,
+       1.0
+      ]
+     ]
+    ]
+   ]
+  },
+  "ao_step_across_boundary": [
+   0.002,
+   -0.0
+  ],
+  "recess_under_5.2m_mm": 0.0,
+  "opening": {
+   "rays_blocked": 0,
+   "holes_in_masonry": 0,
+   "clear_width_m": 3.502
+  }
+ },
+ "cs_vault_head_2p3": {
+  "triangles": 476,
+  "triangles_before": 292,
+  "bbox": [
+   [
+    0.0,
+    0.0,
+    0.0
+   ],
+   [
+    2.299999952316284,
+    0.5440000295639038,
+    2.200000047683716
+   ]
+  ],
+  "bbox_before": [
+   [
+    0.0,
+    0.0,
+    0.0
+   ],
+   [
+    2.299999952316284,
+    0.550000011920929,
+    2.200000047683716
+   ]
+  ],
+  "attributes": [
+   "COLOR_0",
+   "NORMAL",
+   "POSITION",
+   "TEXCOORD_0",
+   "TEXCOORD_1"
+  ],
+  "ao": [
+   "castle_vault"
+  ],
+  "moved_nodes": [],
+  "solids": 11,
+  "inside_out": 0,
+  "open_edges": 0,
+  "slivers": 0,
+  "nodes": "same",
+  "materials": "same",
+  "rough": "same",
+  "seam_vs_itself": [
+   0.0,
+   0
+  ]
+ },
+ "cs_vault_corridor_end": {
+  "triangles": 524,
+  "triangles_before": 348,
+  "bbox": [
+   [
+    0.44999998807907104,
+    -0.05299999937415123,
+    0.0
+   ],
+   [
+    4.150000095367432,
+    0.05000000074505806,
+    2.0
+   ]
+  ],
+  "bbox_before": [
+   [
+    0.44999998807907104,
+    -0.054999999701976776,
+    0.0
+   ],
+   [
+    4.150000095367432,
+    0.05000000074505806,
+    2.0
+   ]
+  ],
+  "attributes": [
+   "COLOR_0",
+   "NORMAL",
+   "POSITION",
+   "TEXCOORD_0",
+   "TEXCOORD_1"
+  ],
+  "ao": [
+   "castle_vault"
+  ],
+  "moved_nodes": [],
+  "solids": 13,
+  "inside_out": 0,
+  "open_edges": 0,
+  "slivers": 0,
+  "nodes": "same",
+  "materials": "same",
+  "rough": "same"
+ }
+}

@@ -1,0 +1,87 @@
+{
+ "code": {
+  "WALL_T": 0.55,
+  "WALL_H": 5.2,
+  "GROIN_RISE": 2.0,
+  "BARREL_RISE": 1.85,
+  "VAULT_POINT": 0.3,
+  "VAULT_STEPS": 4.0,
+  "DOOR_SPRING": 4.6,
+  "DOOR_APEX": 5.15,
+  "ARC": 8.0,
+  "PILLAR_R": 0.45,
+  "cell_m": 2.3,
+  "chamber_radius_min_m": 5.0,
+  "chamber_radius_max_m": 9.0
+ },
+ "pillars": {
+  "cs_pillar_round_7p00": {
+   "height": 6.9951,
+   "rooms": [
+    [
+     6,
+     6
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     6,
+     8
+    ],
+    [
+     7,
+     6
+    ],
+    [
+     8,
+     6
+    ]
+   ],
+   "top": 7.07,
+   "vault_over_abacus": [
+    6.9321,
+    7.05
+   ]
+  },
+  "cs_pillar_round_7p10": {
+   "height": 7.0974,
+   "rooms": [
+    [
+     5,
+     5
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     5,
+     7
+    ],
+    [
+     5,
+     8
+    ],
+    [
+     6,
+     5
+    ],
+    [
+     7,
+     5
+    ],
+    [
+     8,
+     5
+    ]
+   ],
+   "top": 7.1653,
+   "vault_over_abacus": [
+    7.0396,
+    7.1453
+   ]
+  }
+ }
+}

@@ -4,8 +4,9 @@ extends SceneTree
 ## physics held until the cave is ready, on first load and on R; and the cave is
 ## the same as one built without the screen.
 ## Run: godot --headless --fixed-fps 60 --path . --script res://tests/cave_loading_test.gd
+## Optional: -- --scene=castle
 
-const SCENE_PATH := "res://scenes/cave_level.tscn"
+var scene_path := "res://scenes/cave_level.tscn"
 
 var passed := 0
 var failed := 0
@@ -13,13 +14,16 @@ var failed := 0
 
 func _initialize() -> void:
 	await process_frame
-	change_scene_to_file(SCENE_PATH)
+	for arg in OS.get_cmdline_user_args():
+		if arg.begins_with("--scene="):
+			scene_path = "res://scenes/%s_level.tscn" % arg.get_slice("=", 1)
+	change_scene_to_file(scene_path)
 	while current_scene == null:
 		await process_frame
 	var level := current_scene
 	await _watch(level, "first load", 1)
 	var first: String = level.layout.serialize()
-	var walls: PackedVector3Array = level.builder.walls.vertices
+	var walls := _geometry(level)
 
 	_key(KEY_R, true)
 	_key(KEY_R, false)
@@ -27,18 +31,23 @@ func _initialize() -> void:
 	_check(level.layout.serialize() != first, "R built a different cave")
 
 	# Without the screen (not the current scene): built at once in _ready.
-	var direct: Node3D = load(SCENE_PATH).instantiate()
+	var direct: Node3D = load(scene_path).instantiate()
 	level.queue_free()
 	await process_frame
 	root.add_child(direct)
 	_check(not direct.loading and direct.layout != null, "not the current scene: built synchronously in _ready")
-	_check(direct.layout.serialize() == first and direct.builder.walls.vertices == walls,
+	_check(direct.layout.serialize() == first and _geometry(direct) == walls,
 			"same seed with and without the loading screen: identical layout and walls")
 	direct.queue_free()
 	await process_frame
 	await process_frame
 	print("Results: %d passed, %d failed" % [passed, failed])
 	quit(1 if failed > 0 else 0)
+
+
+func _geometry(p_level: Node) -> PackedVector3Array:
+	var builder: Node3D = p_level.builder
+	return builder.faces["wall"] if builder.faces.has("wall") else builder.walls.vertices
 
 
 ## Follows one load from before the build to the end.

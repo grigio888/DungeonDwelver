@@ -1,6 +1,6 @@
 # Quest loop
 
-**Status:** designed · **Updated:** 2026-12-26 · [GDD](../../GDD.md)
+**Status:** designed · **Updated:** 2026-12-31 · [GDD](../../GDD.md)
 
 ## Overview
 The hub-to-dungeon-to-escape loop that gives every delve a reason to go in and a reason to leave. A quest board in the tavern hub offers a task — help someone, retrieve an item, or purge a monster — pointing to a specific dark dungeon; taking the objective flips the run into a desperate dash for extraction, and extraction feeds meta progression back at the hub. Serves *Every delve is a task with an exit* and *Density is the identity*.
@@ -54,8 +54,8 @@ All values `[ASSUMPTION]`.
 | Hub-to-dungeon transition delay | feel | `[ASSUMPTION]` | TBD | Retry pacing stays snappy |
 
 ## Acceptance Criteria
-- [ ] Board selection gates the door: no mission selected means the dungeon does not load *(not proven: no code exists this round)*
-- [ ] Objective completion is recorded once and cannot be undone by dropping the item; the escape trigger fires exactly once *(not proven: no code exists this round)*
-- [ ] Extraction succeeds with the objective complete at the extraction zone without a lit torch *(not proven: no code exists this round)*
-- [ ] Quitting mid-run applies the death consequence (abandonment), not a free extraction *(not proven: no code exists this round)*
-- [ ] After death or extract, the task is unselected and the board must be used again *(not proven: no code exists this round)*
+- [ ] Board selection gates the door: no mission selected means the dungeon does not load *(not met: not implemented)*
+- [ ] Objective completion is recorded once and cannot be undone by dropping the item; the escape trigger fires exactly once *(not met: not implemented)*
+- [ ] Extraction succeeds with the objective complete at the extraction zone without a lit torch *(not met: not implemented; the entrance only carries the extraction outline)*
+- [ ] Quitting mid-run applies the death consequence (abandonment), not a free extraction *(not met: not implemented)*
+- [ ] After death or extract, the task is unselected and the board must be used again *(not met: not implemented)*

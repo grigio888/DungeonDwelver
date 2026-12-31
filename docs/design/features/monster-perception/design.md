@@ -1,6 +1,6 @@
 # Monster perception
 
-**Status:** designed · **Updated:** 2026-12-29 · [GDD](../../GDD.md)
+**Status:** designed · **Updated:** 2026-12-31 · [GDD](../../GDD.md)
 
 ## Overview
 Archetype-specific senses that make light and noise two separate tactical channels. Some monsters hunt by sight, some hunt sound, and some use both; sight finds the player, not the light, and works only on a player who is lit and inside the enemy's view (D-012). Dimming your light, moving quietly, staying out of view, or breaking line of sight changes *which* enemies notice you rather than nudging one global stealth stat. Serves *Light is a lifeline and a beacon*, *Sound is a weapon and a tell*, and *Density is the identity* (packs converging on a stimulus).
@@ -94,10 +94,10 @@ All values `[ASSUMPTION]`.
 | D-002 pursuit ramp rate | curve | `[ASSUMPTION]` | TBD | Hesitation must cost shedding effectiveness |
 
 ## Acceptance Criteria
-- [ ] Archetype sense mapping holds: spider = sound, dog = dual, goblin = light *(not proven: no code exists this round)*
-- [ ] Sight detects the player only when visible or barely visible, inside view angle, range and line of sight (unlit: only in front within arm's reach); a light with no player in it causes no reaction *(not proven: no code exists this round)*
-- [ ] A visible player farther than engage range is only investigated (walking); within it, or barely visible and too close, is pursued directly (D-012) *(not proven: no code exists this round)*
-- [ ] Leaving view or light and staying quiet sheds individual escape pursuers early in the surge (D-002), while pursuit persistence ramps with extraction delay *(not proven: no code exists this round)*
-- [ ] Each archetype has distinct viable counter-play and no archetype is strictly dominant (D-004) *(not proven: needs playtest)*
-- [ ] Only direct pursuers call; receivers (every non-spider) only investigate the captured position, do not relay, and no call happens during the escape surge (D-019) *(not proven: no code exists this round)*
-- [ ] Unaware monsters stay on patrol when the player is silent and unlit; minor waves still spawn *(not proven: no code exists this round)*
+- [ ] Archetype sense mapping holds: spider = sound, dog = dual, goblin = light *(partial: archetypes and sense labels are on placeholders; no senses run)*
+- [ ] Sight detects the player only when visible or barely visible, inside view angle, range and line of sight (unlit: only in front within arm's reach); a light with no player in it causes no reaction *(not met: not implemented)*
+- [ ] A visible player farther than engage range is only investigated (walking); within it, or barely visible and too close, is pursued directly (D-012) *(not met: not implemented)*
+- [ ] Leaving view or light and staying quiet sheds individual escape pursuers early in the surge (D-002), while pursuit persistence ramps with extraction delay *(not met: not implemented)*
+- [ ] Each archetype has distinct viable counter-play and no archetype is strictly dominant (D-004) *(not met: not implemented; needs playtest)*
+- [ ] Only direct pursuers call; receivers (every non-spider) only investigate the captured position, do not relay, and no call happens during the escape surge (D-019) *(not met: not implemented)*
+- [ ] Unaware monsters stay on patrol when the player is silent and unlit; minor waves still spawn *(not met: not implemented; placeholders do not move and there are no waves)*

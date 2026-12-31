@@ -1,6 +1,6 @@
 # Adventurer remains
 
-**Status:** designed · **Updated:** 2026-12-26 · [GDD](../../GDD.md)
+**Status:** designed · **Updated:** 2026-12-31 · [GDD](../../GDD.md)
 
 ## Overview
 Dead bodies of other adventurers placed throughout the dungeon. Searching them is the primary way the player finds equippable gear for the six [equipment](../equipment/design.md) slots, and each body tells a quiet, Grim-dark story through posture, scattered belongings, and what killed its owner — environmental storytelling rather than authored lore dumps. A body is also a risk/reward beat: the search costs time and makes noise in a dungeon already full of enemies, and becomes an acute gamble once the escape wave begins.
@@ -55,8 +55,8 @@ All values `[ASSUMPTION]`.
 | Pity threshold | gate | `[ASSUMPTION]` | TBD | Prevent light-starvation runs |
 
 ## Acceptance Criteria
-- [ ] Bodies are placed along routes and side pockets at assembly, and are static world objects *(not proven: no code exists this round)*
-- [ ] Searching a body takes the defined time, emits a noise event consumed by perception, and yields items by the loot table *(not proven: no code exists this round)*
-- [ ] A searched body cannot be re-searched; no duplicate loot *(not proven: no code exists this round)*
-- [ ] A meaningful share of bodies yield light sources, supporting D-001 recovery *(not proven: no code exists this round)*
-- [ ] Searching during the escape surge is an acute time/noise gamble against the D-002 ramp *(not proven: needs playtest)*
+- [ ] Bodies are placed along routes and side pockets at assembly, and are static world objects *(partial: the generator places remains positions on the route, in side pockets and in side rooms, shown as markers; there are no body objects)*
+- [ ] Searching a body takes the defined time, emits a noise event consumed by perception, and yields items by the loot table *(not met: not implemented)*
+- [ ] A searched body cannot be re-searched; no duplicate loot *(not met: not implemented)*
+- [ ] A meaningful share of bodies yield light sources, supporting D-001 recovery *(not met: not implemented; no loot)*
+- [ ] Searching during the escape surge is an acute time/noise gamble against the D-002 ramp *(not met: not implemented; needs playtest)*

@@ -16,6 +16,10 @@
           "BLENDER_HOST": "localhost",
           "BLENDER_PORT": "9876"
         }
+      },
+      "tripo-studio": {
+        "type": "remote",
+        "url": "https://msapi.tripo3d.ai/mcp"
       }
     }
   }

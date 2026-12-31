@@ -7,6 +7,7 @@ extends RefCounted
 
 const Layout := preload("res://scripts/dungeon/multi_layout.gd")
 const Builder := preload("res://scripts/dungeon/multi_builder.gd")
+const Generator := preload("res://scripts/dungeon/multi_generator.gd")
 const Walls := preload("res://scripts/dungeon/cave_walls.gd")
 const RngStreams := preload("res://scripts/dungeon/rng_streams.gd")
 const SOURCE := preload("res://assets/models/cave_rocks.glb")
@@ -89,7 +90,7 @@ static func place(p_layout: Layout, p_builder: Builder, meshes: Dictionary) -> A
 	var rubble: Array[Dictionary] = []
 	_place_rubble(rubble, edges, doors, spots, p_builder, support, rest, rng)
 	var roof_rocks: Array[Dictionary] = []
-	_place_roof(roof_rocks, p_layout, p_builder, support, rng)
+	_place_roof(roof_rocks, p_layout, p_builder, support, full, rng)
 	var cornice: Array[Dictionary] = []
 	_place_cornice(cornice, edges, p_builder, support, rest, rng)
 	var rim: Array[Dictionary] = []
@@ -323,7 +324,7 @@ static func _place_rubble(r_items: Array[Dictionary], p_edges: Array[Dictionary]
 
 
 static func _place_roof(r_items: Array[Dictionary], p_layout: Layout, p_builder: Builder,
-		p_support: Dictionary, p_rng: RandomNumberGenerator) -> void:
+		p_support: Dictionary, p_full: Dictionary, p_rng: RandomNumberGenerator) -> void:
 	for sample: Array in p_builder.floor_samples(3.5):
 		var floor_y: float = sample[1]
 		var at: Vector2 = sample[0] + Vector2(p_rng.randf_range(-1.2, 1.2), p_rng.randf_range(-1.2, 1.2))
@@ -344,6 +345,15 @@ static func _place_roof(r_items: Array[Dictionary], p_layout: Layout, p_builder:
 		if excess == -INF:
 			continue
 		origin.y += excess
+		# A vertex between the support points can hang lower still across a
+		# ceiling step: lift by whatever is left over the limit.
+		var left := 0.0
+		for local: Vector3 in p_full["roof"]:
+			var point := origin + basis * local
+			var roof_y := p_builder.ceiling_near(Vector2(point.x, point.z), floor_y)
+			if not is_nan(roof_y):
+				left = maxf(left, roof_y - point.y - DROP_ROOF_M)
+		origin.y += left
 		r_items.append({"mesh": "roof", "transform": Transform3D(basis, origin), "floor": floor_y, "protrusion": DROP_ROOF_M})
 
 
@@ -427,17 +437,32 @@ static func _place_rim(r_items: Array[Dictionary], p_layout: Layout, p_builder: 
 				# Seat on every vertex: back off the opening, then limit how far
 				# it stands above the floor, or hangs below the ceiling.
 				var inward := -INF
+				for local: Vector3 in p_full[kind]:
+					var point := origin + basis * local
+					inward = maxf(inward, -(Vector2(point.x, point.z) - at).dot(out))
+				var shift := maxf(0.0, inward - RIM_OVERHANG_M)
+				origin += Vector3(out.x, 0.0, out.y) * shift
+				# Round a corner of the outline "out" is not away from the hole
+				# for every vertex: measure against the hole itself.
+				var reach := INF
+				for attempt in 4:
+					reach = -INF
+					for local: Vector3 in p_full[kind]:
+						var point := origin + basis * local
+						reach = maxf(reach, Generator.inside_by(Vector2(point.x, point.z), ledge["hole"]))
+					if reach <= RIM_OVERHANG_M:
+						break
+					origin += Vector3(out.x, 0.0, out.y) * (reach - RIM_OVERHANG_M + 0.02)
+				if reach > RIM_OVERHANG_M:
+					continue
 				var high := -INF
 				var low := INF
 				for local: Vector3 in p_full[kind]:
 					var point := origin + basis * local
-					inward = maxf(inward, -(Vector2(point.x, point.z) - at).dot(out))
 					if top:
 						high = maxf(high, point.y - p_builder.ground_at(Vector2(point.x, point.z), upper))
 					else:
 						low = minf(low, point.y - p_builder.ceiling_at(Vector2(point.x, point.z), lower))
-				var shift := maxf(0.0, inward - RIM_OVERHANG_M)
-				origin += Vector3(out.x, 0.0, out.y) * shift
 				origin.y += RIM_HEIGHT_M - 0.04 - high if top else -(DROP_ROOF_M - 0.05) - low
 				r_items.append({"mesh": kind, "transform": Transform3D(basis, origin), "floor": floor_y,
 						"protrusion": RIM_OVERHANG_M, "ledge": index, "top": top})

@@ -44,9 +44,35 @@ extends Resource
 @export var level_thresholds: PackedFloat32Array = [0.25, 0.5, 0.75]
 ## Floor to floor.
 @export var level_height_m := 8.0
-## Mean chamber radius range; outlines vary around it.
-@export var chamber_radius_min_m := 5.5
-@export var chamber_radius_max_m := 7.0
+## Rooms of a multi-level dungeon (room_count belongs to the single-level one).
+@export var chamber_room_count := Vector2(15, 30)
+## Never fewer rooms than this (castle: its 15-room maps have too little floor).
+@export var chamber_room_min := 0
+## Stretches the plan's side and the walk target (with its walk time): castle
+## rooms are wider than the cave's, with the same room count.
+@export var footprint_scale := 1.0
+@export var walk_scale := 1.0
+## Room radius range: that of the circle with the same floor area; outlines vary
+## around it.
+@export var chamber_radius_min_m := 5.0
+@export var chamber_radius_max_m := 9.0
+## Sizes are drawn as min + (max - min) * randf()^bias: above 1 favours small.
+@export var chamber_radius_bias := 2.0
+## Wall-to-wall gap between flat neighbours, along the line of their centres.
+@export var flat_gap_m := Vector2(3.6, 5.9)
+## A loop may join flat rooms this much farther apart than flat_gap_m.y.
+@export var loop_extra_gap_m := 3.0
+## Growth: placements tried per level change, and the largest turn from the
+## direction the parent room was grown in.
+@export var grow_tries := 8
+@export var grow_turn_rad := 2.2
+## Share of growth steps that try places over or under another room first (more
+## ledges and balconies).
+@export var stack_bias := 0.9
+## One pre-placed group per this much room floor (entrance room excluded).
+@export var group_area_m2 := Vector2(136, 157)
+## Navmesh walk over the layout estimate (tests/dungeon_metrics.gd).
+@export var navmesh_factor := 0.96
 ## Floor outline width of winding corridors. Each wall may stand 0.5 m in, so
 ## 4.6 keeps at least 3.5 m clear.
 @export var chamber_corridor_width_m := 4.6
@@ -103,3 +129,16 @@ func level_count(p_difficulty: float) -> int:
 		if clampf(p_difficulty, 0.0, 1.0) >= threshold:
 			levels += 1
 	return levels
+
+@export_group("Castle (cell grid)")
+## Grid cell of the castle kit (art-source/gothic_castle/KIT.md).
+@export var cell_m := 2.3
+## Room side in cells; drawn with chamber_radius_bias.
+@export var room_cells := Vector2i(4, 8)
+## Flat corridor length in cells, drawn evenly from this list.
+@export var corridor_cells: PackedInt32Array = [2, 2, 2, 3]
+## Longest flat loop corridor, in cells.
+@export var loop_cells_max := 6
+## Stair corridor: flat landing cells at each end and cells of flight between.
+@export var stair_landing_cells := 1
+@export var stair_run_cells := 7

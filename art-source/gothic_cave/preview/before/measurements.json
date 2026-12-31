@@ -1,0 +1,1126 @@
+{
+  "debug_build": true,
+  "deckpreset": {
+    "entrance_id": 0,
+    "layout_entrance": [
+      14.5291,
+      16.0,
+      14.5409
+    ],
+    "views": {
+      "door": {
+        "dimmed": {
+          "camera_basis_x": [
+            -0.9834,
+            0.0,
+            0.1814
+          ],
+          "camera_basis_y": [
+            0.0766,
+            0.9063,
+            0.4156
+          ],
+          "camera_basis_z": [
+            -0.1644,
+            0.4226,
+            -0.8913
+          ],
+          "camera_origin": [
+            13.6606,
+            20.6916,
+            9.8318
+          ],
+          "camera_transform": "Transform3D(-0.98341745, 0.07664454, -0.16436476, -6.297504e-09, 0.9063078, 0.42261827, 0.18135643, 0.4156102, -0.8912789, 13.660634, 20.691612, 9.831814)",
+          "file": "deckpreset_door_dimmed.png",
+          "fov": 75.0,
+          "metrics": {
+            "draw_calls": 104.0,
+            "draw_calls_shadow_pass": 0.0,
+            "draw_calls_visible_pass": 104.0,
+            "frames": 1277,
+            "gpu_ms_median": 0.972,
+            "gpu_ms_p99": 0.997,
+            "objects": 112.0,
+            "physics_ms_median": 0.782,
+            "primitives": 76960.0,
+            "process_ms_median": 4.779,
+            "render_cpu_ms_median": 1.184,
+            "wall_ms_median": 3.014,
+            "wall_ms_p95": 4.159,
+            "wall_ms_p99": 4.795
+          },
+          "near": 0.100000001490116,
+          "pitch_rad": -0.436332315206528,
+          "player_position": [
+            14.5291,
+            16.1185,
+            14.5409
+          ],
+          "save_error": 0,
+          "torch_energy": 0.625,
+          "torch_position": [
+            14.8437,
+            18.34,
+            15.0478
+          ],
+          "torch_range": 9.0,
+          "torch_shadow": false,
+          "torch_state": 0,
+          "torch_visible": true,
+          "yaw_rad": -2.95922708511353
+        },
+        "lit": {
+          "camera_basis_x": [
+            -0.9834,
+            0.0,
+            0.1814
+          ],
+          "camera_basis_y": [
+            0.0766,
+            0.9063,
+            0.4156
+          ],
+          "camera_basis_z": [
+            -0.1644,
+            0.4226,
+            -0.8913
+          ],
+          "camera_origin": [
+            13.6606,
+            20.6916,
+            9.8318
+          ],
+          "camera_transform": "Transform3D(-0.98341745, 0.07664454, -0.16436476, -6.297504e-09, 0.9063078, 0.42261827, 0.18135643, 0.4156102, -0.8912789, 13.660634, 20.691612, 9.831814)",
+          "file": "deckpreset_door_lit.png",
+          "fov": 75.0,
+          "metrics": {
+            "draw_calls": 104.0,
+            "draw_calls_shadow_pass": 0.0,
+            "draw_calls_visible_pass": 104.0,
+            "frames": 1339,
+            "gpu_ms_median": 0.97,
+            "gpu_ms_p99": 0.994,
+            "objects": 112.0,
+            "physics_ms_median": 0.794,
+            "primitives": 76960.0,
+            "process_ms_median": 4.272,
+            "render_cpu_ms_median": 1.138,
+            "wall_ms_median": 2.875,
+            "wall_ms_p95": 3.918,
+            "wall_ms_p99": 4.443
+          },
+          "near": 0.100000001490116,
+          "pitch_rad": -0.436332315206528,
+          "player_position": [
+            14.5291,
+            16.1185,
+            14.5409
+          ],
+          "save_error": 0,
+          "torch_energy": 2.5,
+          "torch_position": [
+            14.8516,
+            18.3313,
+            15.0531
+          ],
+          "torch_range": 9.0,
+          "torch_shadow": false,
+          "torch_state": 0,
+          "torch_visible": true,
+          "yaw_rad": -2.95922708511353
+        },
+        "out": {
+          "camera_basis_x": [
+            -0.9834,
+            0.0,
+            0.1814
+          ],
+          "camera_basis_y": [
+            0.0766,
+            0.9063,
+            0.4156
+          ],
+          "camera_basis_z": [
+            -0.1644,
+            0.4226,
+            -0.8913
+          ],
+          "camera_origin": [
+            13.6606,
+            20.6916,
+            9.8318
+          ],
+          "camera_transform": "Transform3D(-0.98341745, 0.07664454, -0.16436476, -6.297504e-09, 0.9063078, 0.42261827, 0.18135643, 0.4156102, -0.8912789, 13.660634, 20.691612, 9.831814)",
+          "file": "deckpreset_door_out.png",
+          "fov": 75.0,
+          "metrics": {
+            "draw_calls": 100.0,
+            "draw_calls_shadow_pass": 0.0,
+            "draw_calls_visible_pass": 100.0,
+            "frames": 1297,
+            "gpu_ms_median": 0.785,
+            "gpu_ms_p99": 0.821,
+            "objects": 108.0,
+            "physics_ms_median": 0.783,
+            "primitives": 76840.0,
+            "process_ms_median": 4.931,
+            "render_cpu_ms_median": 1.188,
+            "wall_ms_median": 2.962,
+            "wall_ms_p95": 4.027,
+            "wall_ms_p99": 5.342
+          },
+          "near": 0.100000001490116,
+          "pitch_rad": -0.436332315206528,
+          "player_position": [
+            14.5291,
+            16.1185,
+            14.5409
+          ],
+          "save_error": 0,
+          "torch_energy": 2.5,
+          "torch_position": [
+            14.998,
+            17.109,
+            14.6049
+          ],
+          "torch_range": 9.0,
+          "torch_shadow": false,
+          "torch_state": 2,
+          "torch_visible": false,
+          "yaw_rad": -2.95922708511353
+        }
+      },
+      "door_close": {
+        "dimmed": {
+          "camera_basis_x": [
+            -0.9834,
+            0.0,
+            0.1814
+          ],
+          "camera_basis_y": [
+            0.0766,
+            0.9063,
+            0.4156
+          ],
+          "camera_basis_z": [
+            -0.1644,
+            0.4226,
+            -0.8913
+          ],
+          "camera_origin": [
+            14.3363,
+            20.894,
+            13.4954
+          ],
+          "camera_transform": "Transform3D(-0.98341745, 0.07664454, -0.16436476, -6.297504e-09, 0.9063078, 0.42261827, 0.18135643, 0.4156102, -0.8912789, 14.336254, 20.89403, 13.495417)",
+          "file": "deckpreset_door_close_dimmed.png",
+          "fov": 75.0,
+          "metrics": {
+            "draw_calls": 91.0,
+            "draw_calls_shadow_pass": 0.0,
+            "draw_calls_visible_pass": 91.0,
+            "frames": 1490,
+            "gpu_ms_median": 0.911,
+            "gpu_ms_p99": 0.934,
+            "objects": 99.0,
+            "physics_ms_median": 0.869,
+            "primitives": 70893.0,
+            "process_ms_median": 3.685,
+            "render_cpu_ms_median": 1.112,
+            "wall_ms_median": 2.558,
+            "wall_ms_p95": 3.541,
+            "wall_ms_p99": 4.075
+          },
+          "near": 0.100000001490116,
+          "pitch_rad": -0.436332315206528,
+          "player_position": [
+            15.3166,
+            16.0332,
+            18.8115
+          ],
+          "save_error": 0,
+          "torch_energy": 0.625,
+          "torch_position": [
+            15.6318,
+            18.2494,
+            19.3215
+          ],
+          "torch_range": 9.0,
+          "torch_shadow": false,
+          "torch_state": 0,
+          "torch_visible": true,
+          "yaw_rad": -2.95922708511353
+        },
+        "lit": {
+          "camera_basis_x": [
+            -0.9834,
+            0.0,
+            0.1814
+          ],
+          "camera_basis_y": [
+            0.0766,
+            0.9063,
+            0.4156
+          ],
+          "camera_basis_z": [
+            -0.1644,
+            0.4226,
+            -0.8913
+          ],
+          "camera_origin": [
+            14.3363,
+            20.894,
+            13.4954
+          ],
+          "camera_transform": "Transform3D(-0.98341745, 0.07664454, -0.16436476, -6.297504e-09, 0.9063078, 0.42261827, 0.18135643, 0.4156102, -0.8912789, 14.336254, 20.89403, 13.495417)",
+          "file": "deckpreset_door_close_lit.png",
+          "fov": 75.0,
+          "metrics": {
+            "draw_calls": 91.0,
+            "draw_calls_shadow_pass": 0.0,
+            "draw_calls_visible_pass": 91.0,
+            "frames": 1538,
+            "gpu_ms_median": 0.907,
+            "gpu_ms_p99": 0.932,
+            "objects": 99.0,
+            "physics_ms_median": 0.752,
+            "primitives": 70893.0,
+            "process_ms_median": 4.08,
+            "render_cpu_ms_median": 1.075,
+            "wall_ms_median": 2.485,
+            "wall_ms_p95": 3.349,
+            "wall_ms_p99": 3.847
+          },
+          "near": 0.100000001490116,
+          "pitch_rad": -0.436332315206528,
+          "player_position": [
+            15.3166,
+            16.0332,
+            18.8115
+          ],
+          "save_error": 0,
+          "torch_energy": 2.5,
+          "torch_position": [
+            15.6378,
+            18.259,
+            19.3159
+          ],
+          "torch_range": 9.0,
+          "torch_shadow": false,
+          "torch_state": 0,
+          "torch_visible": true,
+          "yaw_rad": -2.95922708511353
+        },
+        "out": {
+          "camera_basis_x": [
+            -0.9834,
+            0.0,
+            0.1814
+          ],
+          "camera_basis_y": [
+            0.0766,
+            0.9063,
+            0.4156
+          ],
+          "camera_basis_z": [
+            -0.1644,
+            0.4226,
+            -0.8913
+          ],
+          "camera_origin": [
+            14.3363,
+            20.894,
+            13.4954
+          ],
+          "camera_transform": "Transform3D(-0.98341745, 0.07664454, -0.16436476, -6.297504e-09, 0.9063078, 0.42261827, 0.18135643, 0.4156102, -0.8912789, 14.336254, 20.89403, 13.495417)",
+          "file": "deckpreset_door_close_out.png",
+          "fov": 75.0,
+          "metrics": {
+            "draw_calls": 87.0,
+            "draw_calls_shadow_pass": 0.0,
+            "draw_calls_visible_pass": 87.0,
+            "frames": 1585,
+            "gpu_ms_median": 0.764,
+            "gpu_ms_p99": 0.783,
+            "objects": 95.0,
+            "physics_ms_median": 0.756,
+            "primitives": 70773.0,
+            "process_ms_median": 3.43,
+            "render_cpu_ms_median": 1.056,
+            "wall_ms_median": 2.422,
+            "wall_ms_p95": 3.214,
+            "wall_ms_p99": 3.754
+          },
+          "near": 0.100000001490116,
+          "pitch_rad": -0.436332315206528,
+          "player_position": [
+            15.3166,
+            16.0332,
+            18.8115
+          ],
+          "save_error": 0,
+          "torch_energy": 2.5,
+          "torch_position": [
+            15.7857,
+            17.0228,
+            18.8762
+          ],
+          "torch_range": 9.0,
+          "torch_shadow": false,
+          "torch_state": 2,
+          "torch_visible": false,
+          "yaw_rad": -2.95922708511353
+        }
+      },
+      "entrance": {
+        "dimmed": {
+          "camera_basis_x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "camera_basis_y": [
+            0.0,
+            0.9063,
+            -0.4226
+          ],
+          "camera_basis_z": [
+            0.0,
+            0.4226,
+            0.9063
+          ],
+          "camera_origin": [
+            14.5291,
+            20.6823,
+            19.3095
+          ],
+          "camera_transform": "Transform3D(1, 0, 0, 0, 0.9063078, 0.42261827, 0, -0.42261827, 0.9063078, 14.529061, 20.682308, 19.309488)",
+          "file": "deckpreset_entrance_dimmed.png",
+          "fov": 75.0,
+          "metrics": {
+            "draw_calls": 48.0,
+            "draw_calls_shadow_pass": 0.0,
+            "draw_calls_visible_pass": 48.0,
+            "frames": 1382,
+            "gpu_ms_median": 0.846,
+            "gpu_ms_p99": 0.866,
+            "objects": 48.0,
+            "physics_ms_median": 0.789,
+            "primitives": 48903.0,
+            "process_ms_median": 4.371,
+            "render_cpu_ms_median": 1.049,
+            "wall_ms_median": 2.794,
+            "wall_ms_p95": 3.702,
+            "wall_ms_p99": 4.28
+          },
+          "near": 0.100000001490116,
+          "pitch_rad": -0.436332315206528,
+          "player_position": [
+            14.5291,
+            16.1185,
+            14.5409
+          ],
+          "save_error": 0,
+          "torch_energy": 0.625,
+          "torch_position": [
+            14.3133,
+            18.3639,
+            14.001
+          ],
+          "torch_range": 9.0,
+          "torch_shadow": false,
+          "torch_state": 0,
+          "torch_visible": true,
+          "yaw_rad": 0.0
+        },
+        "lit": {
+          "camera_basis_x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "camera_basis_y": [
+            0.0,
+            0.9063,
+            -0.4226
+          ],
+          "camera_basis_z": [
+            0.0,
+            0.4226,
+            0.9063
+          ],
+          "camera_origin": [
+            14.5291,
+            20.6823,
+            19.3095
+          ],
+          "camera_transform": "Transform3D(1, 0, 0, 0, 0.9063078, 0.42261827, 0, -0.42261827, 0.9063078, 14.529061, 20.682308, 19.309488)",
+          "file": "deckpreset_entrance_lit.png",
+          "fov": 75.0,
+          "metrics": {
+            "draw_calls": 48.0,
+            "draw_calls_shadow_pass": 0.0,
+            "draw_calls_visible_pass": 48.0,
+            "frames": 1399,
+            "gpu_ms_median": 0.847,
+            "gpu_ms_p99": 0.865,
+            "objects": 48.0,
+            "physics_ms_median": 0.844,
+            "primitives": 48903.0,
+            "process_ms_median": 4.309,
+            "render_cpu_ms_median": 1.052,
+            "wall_ms_median": 2.765,
+            "wall_ms_p95": 3.648,
+            "wall_ms_p99": 4.145
+          },
+          "near": 0.100000001490116,
+          "pitch_rad": -0.436332315206528,
+          "player_position": [
+            14.5291,
+            16.1185,
+            14.5409
+          ],
+          "save_error": 0,
+          "torch_energy": 2.5,
+          "torch_position": [
+            14.3023,
+            18.3057,
+            13.9635
+          ],
+          "torch_range": 9.0,
+          "torch_shadow": false,
+          "torch_state": 0,
+          "torch_visible": true,
+          "yaw_rad": 0.0
+        },
+        "out": {
+          "camera_basis_x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "camera_basis_y": [
+            0.0,
+            0.9063,
+            -0.4226
+          ],
+          "camera_basis_z": [
+            0.0,
+            0.4226,
+            0.9063
+          ],
+          "camera_origin": [
+            14.5291,
+            20.6823,
+            19.3095
+          ],
+          "camera_transform": "Transform3D(1, 0, 0, 0, 0.9063078, 0.42261827, 0, -0.42261827, 0.9063078, 14.529061, 20.682308, 19.309488)",
+          "file": "deckpreset_entrance_out.png",
+          "fov": 75.0,
+          "metrics": {
+            "draw_calls": 44.0,
+            "draw_calls_shadow_pass": 0.0,
+            "draw_calls_visible_pass": 44.0,
+            "frames": 1402,
+            "gpu_ms_median": 0.689,
+            "gpu_ms_p99": 0.753,
+            "objects": 44.0,
+            "physics_ms_median": 0.725,
+            "primitives": 48783.0,
+            "process_ms_median": 3.426,
+            "render_cpu_ms_median": 1.043,
+            "wall_ms_median": 2.749,
+            "wall_ms_p95": 3.74,
+            "wall_ms_p99": 4.312
+          },
+          "near": 0.100000001490116,
+          "pitch_rad": -0.436332315206528,
+          "player_position": [
+            14.5291,
+            16.1185,
+            14.5409
+          ],
+          "save_error": 0,
+          "torch_energy": 2.5,
+          "torch_position": [
+            14.0795,
+            17.1057,
+            14.3892
+          ],
+          "torch_range": 9.0,
+          "torch_shadow": false,
+          "torch_state": 2,
+          "torch_visible": false,
+          "yaw_rad": 0.0
+        }
+      }
+    },
+    "window_size": [
+      1280,
+      800
+    ]
+  },
+  "desktop": {
+    "entrance_id": 0,
+    "layout_entrance": [
+      14.5291,
+      16.0,
+      14.5409
+    ],
+    "views": {
+      "door": {
+        "dimmed": {
+          "camera_basis_x": [
+            -0.9834,
+            0.0,
+            0.1814
+          ],
+          "camera_basis_y": [
+            0.0766,
+            0.9063,
+            0.4156
+          ],
+          "camera_basis_z": [
+            -0.1644,
+            0.4226,
+            -0.8913
+          ],
+          "camera_origin": [
+            13.6606,
+            20.6916,
+            9.8318
+          ],
+          "camera_transform": "Transform3D(-0.98341745, 0.07664454, -0.16436476, -6.297504e-09, 0.9063078, 0.42261827, 0.18135643, 0.4156102, -0.8912789, 13.660634, 20.691612, 9.831814)",
+          "file": "desktop_door_dimmed.png",
+          "fov": 75.0,
+          "metrics": {
+            "draw_calls": 183.0,
+            "draw_calls_shadow_pass": 77.0,
+            "draw_calls_visible_pass": 106.0,
+            "frames": 1244,
+            "gpu_ms_median": 1.66,
+            "gpu_ms_p99": 1.751,
+            "objects": 191.0,
+            "physics_ms_median": 0.708,
+            "primitives": 137493.0,
+            "process_ms_median": 4.125,
+            "render_cpu_ms_median": 1.353,
+            "wall_ms_median": 3.096,
+            "wall_ms_p95": 3.816,
+            "wall_ms_p99": 4.223
+          },
+          "near": 0.100000001490116,
+          "pitch_rad": -0.436332315206528,
+          "player_position": [
+            14.5291,
+            16.1185,
+            14.5409
+          ],
+          "save_error": 0,
+          "torch_energy": 0.625,
+          "torch_position": [
+            14.844,
+            18.3403,
+            15.0476
+          ],
+          "torch_range": 9.0,
+          "torch_shadow": true,
+          "torch_state": 0,
+          "torch_visible": true,
+          "yaw_rad": -2.95922708511353
+        },
+        "lit": {
+          "camera_basis_x": [
+            -0.9834,
+            0.0,
+            0.1814
+          ],
+          "camera_basis_y": [
+            0.0766,
+            0.9063,
+            0.4156
+          ],
+          "camera_basis_z": [
+            -0.1644,
+            0.4226,
+            -0.8913
+          ],
+          "camera_origin": [
+            13.6606,
+            20.6916,
+            9.8318
+          ],
+          "camera_transform": "Transform3D(-0.98341745, 0.07664454, -0.16436476, -6.297504e-09, 0.9063078, 0.42261827, 0.18135643, 0.4156102, -0.8912789, 13.660634, 20.691612, 9.831814)",
+          "file": "desktop_door_lit.png",
+          "fov": 75.0,
+          "metrics": {
+            "draw_calls": 183.0,
+            "draw_calls_shadow_pass": 77.0,
+            "draw_calls_visible_pass": 106.0,
+            "frames": 1139,
+            "gpu_ms_median": 1.706,
+            "gpu_ms_p99": 1.763,
+            "objects": 191.0,
+            "physics_ms_median": 0.839,
+            "primitives": 137493.0,
+            "process_ms_median": 6.065,
+            "render_cpu_ms_median": 1.465,
+            "wall_ms_median": 3.369,
+            "wall_ms_p95": 4.596,
+            "wall_ms_p99": 5.117
+          },
+          "near": 0.100000001490116,
+          "pitch_rad": -0.436332315206528,
+          "player_position": [
+            14.5291,
+            16.1185,
+            14.5409
+          ],
+          "save_error": 0,
+          "torch_energy": 2.5,
+          "torch_position": [
+            14.8512,
+            18.3311,
+            15.0532
+          ],
+          "torch_range": 9.0,
+          "torch_shadow": true,
+          "torch_state": 0,
+          "torch_visible": true,
+          "yaw_rad": -2.95922708511353
+        },
+        "out": {
+          "camera_basis_x": [
+            -0.9834,
+            0.0,
+            0.1814
+          ],
+          "camera_basis_y": [
+            0.0766,
+            0.9063,
+            0.4156
+          ],
+          "camera_basis_z": [
+            -0.1644,
+            0.4226,
+            -0.8913
+          ],
+          "camera_origin": [
+            13.6606,
+            20.6916,
+            9.8318
+          ],
+          "camera_transform": "Transform3D(-0.98341745, 0.07664454, -0.16436476, -6.297504e-09, 0.9063078, 0.42261827, 0.18135643, 0.4156102, -0.8912789, 13.660634, 20.691612, 9.831814)",
+          "file": "desktop_door_out.png",
+          "fov": 75.0,
+          "metrics": {
+            "draw_calls": 102.0,
+            "draw_calls_shadow_pass": 0.0,
+            "draw_calls_visible_pass": 102.0,
+            "frames": 1393,
+            "gpu_ms_median": 1.192,
+            "gpu_ms_p99": 1.232,
+            "objects": 110.0,
+            "physics_ms_median": 0.734,
+            "primitives": 77072.0,
+            "process_ms_median": 4.444,
+            "render_cpu_ms_median": 1.125,
+            "wall_ms_median": 2.733,
+            "wall_ms_p95": 3.713,
+            "wall_ms_p99": 4.226
+          },
+          "near": 0.100000001490116,
+          "pitch_rad": -0.436332315206528,
+          "player_position": [
+            14.5291,
+            16.1185,
+            14.5409
+          ],
+          "save_error": 0,
+          "torch_energy": 2.5,
+          "torch_position": [
+            14.998,
+            17.1088,
+            14.6048
+          ],
+          "torch_range": 9.0,
+          "torch_shadow": true,
+          "torch_state": 2,
+          "torch_visible": false,
+          "yaw_rad": -2.95922708511353
+        }
+      },
+      "door_close": {
+        "dimmed": {
+          "camera_basis_x": [
+            -0.9834,
+            0.0,
+            0.1814
+          ],
+          "camera_basis_y": [
+            0.0766,
+            0.9063,
+            0.4156
+          ],
+          "camera_basis_z": [
+            -0.1644,
+            0.4226,
+            -0.8913
+          ],
+          "camera_origin": [
+            14.3363,
+            20.894,
+            13.4954
+          ],
+          "camera_transform": "Transform3D(-0.98341745, 0.07664454, -0.16436476, -6.297504e-09, 0.9063078, 0.42261827, 0.18135643, 0.4156102, -0.8912789, 14.336254, 20.89403, 13.495417)",
+          "file": "desktop_door_close_dimmed.png",
+          "fov": 75.0,
+          "metrics": {
+            "draw_calls": 166.0,
+            "draw_calls_shadow_pass": 71.0,
+            "draw_calls_visible_pass": 95.0,
+            "frames": 1298,
+            "gpu_ms_median": 1.679,
+            "gpu_ms_p99": 1.727,
+            "objects": 174.0,
+            "physics_ms_median": 0.812,
+            "primitives": 133190.0,
+            "process_ms_median": 4.774,
+            "render_cpu_ms_median": 1.367,
+            "wall_ms_median": 2.973,
+            "wall_ms_p95": 4.001,
+            "wall_ms_p99": 4.553
+          },
+          "near": 0.100000001490116,
+          "pitch_rad": -0.436332315206528,
+          "player_position": [
+            15.3166,
+            16.0332,
+            18.8115
+          ],
+          "save_error": 0,
+          "torch_energy": 0.625,
+          "torch_position": [
+            15.6323,
+            18.2477,
+            19.3225
+          ],
+          "torch_range": 9.0,
+          "torch_shadow": true,
+          "torch_state": 0,
+          "torch_visible": true,
+          "yaw_rad": -2.95922708511353
+        },
+        "lit": {
+          "camera_basis_x": [
+            -0.9834,
+            0.0,
+            0.1814
+          ],
+          "camera_basis_y": [
+            0.0766,
+            0.9063,
+            0.4156
+          ],
+          "camera_basis_z": [
+            -0.1644,
+            0.4226,
+            -0.8913
+          ],
+          "camera_origin": [
+            14.3363,
+            20.894,
+            13.4954
+          ],
+          "camera_transform": "Transform3D(-0.98341745, 0.07664454, -0.16436476, -6.297504e-09, 0.9063078, 0.42261827, 0.18135643, 0.4156102, -0.8912789, 14.336254, 20.89403, 13.495417)",
+          "file": "desktop_door_close_lit.png",
+          "fov": 75.0,
+          "metrics": {
+            "draw_calls": 166.0,
+            "draw_calls_shadow_pass": 71.0,
+            "draw_calls_visible_pass": 95.0,
+            "frames": 1304,
+            "gpu_ms_median": 1.678,
+            "gpu_ms_p99": 1.727,
+            "objects": 174.0,
+            "physics_ms_median": 0.721,
+            "primitives": 133190.0,
+            "process_ms_median": 5.401,
+            "render_cpu_ms_median": 1.355,
+            "wall_ms_median": 2.935,
+            "wall_ms_p95": 4.006,
+            "wall_ms_p99": 4.622
+          },
+          "near": 0.100000001490116,
+          "pitch_rad": -0.436332315206528,
+          "player_position": [
+            15.3166,
+            16.0332,
+            18.8115
+          ],
+          "save_error": 0,
+          "torch_energy": 2.5,
+          "torch_position": [
+            15.6373,
+            18.2597,
+            19.3154
+          ],
+          "torch_range": 9.0,
+          "torch_shadow": true,
+          "torch_state": 0,
+          "torch_visible": true,
+          "yaw_rad": -2.95922708511353
+        },
+        "out": {
+          "camera_basis_x": [
+            -0.9834,
+            0.0,
+            0.1814
+          ],
+          "camera_basis_y": [
+            0.0766,
+            0.9063,
+            0.4156
+          ],
+          "camera_basis_z": [
+            -0.1644,
+            0.4226,
+            -0.8913
+          ],
+          "camera_origin": [
+            14.3363,
+            20.894,
+            13.4954
+          ],
+          "camera_transform": "Transform3D(-0.98341745, 0.07664454, -0.16436476, -6.297504e-09, 0.9063078, 0.42261827, 0.18135643, 0.4156102, -0.8912789, 14.336254, 20.89403, 13.495417)",
+          "file": "desktop_door_close_out.png",
+          "fov": 75.0,
+          "metrics": {
+            "draw_calls": 91.0,
+            "draw_calls_shadow_pass": 0.0,
+            "draw_calls_visible_pass": 91.0,
+            "frames": 1558,
+            "gpu_ms_median": 1.16,
+            "gpu_ms_p99": 1.206,
+            "objects": 99.0,
+            "physics_ms_median": 0.785,
+            "primitives": 72801.0,
+            "process_ms_median": 3.918,
+            "render_cpu_ms_median": 1.073,
+            "wall_ms_median": 2.437,
+            "wall_ms_p95": 3.381,
+            "wall_ms_p99": 3.954
+          },
+          "near": 0.100000001490116,
+          "pitch_rad": -0.436332315206528,
+          "player_position": [
+            15.3166,
+            16.0332,
+            18.8115
+          ],
+          "save_error": 0,
+          "torch_energy": 2.5,
+          "torch_position": [
+            15.7856,
+            17.0231,
+            18.8758
+          ],
+          "torch_range": 9.0,
+          "torch_shadow": true,
+          "torch_state": 2,
+          "torch_visible": false,
+          "yaw_rad": -2.95922708511353
+        }
+      },
+      "entrance": {
+        "dimmed": {
+          "camera_basis_x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "camera_basis_y": [
+            0.0,
+            0.9063,
+            -0.4226
+          ],
+          "camera_basis_z": [
+            0.0,
+            0.4226,
+            0.9063
+          ],
+          "camera_origin": [
+            14.5291,
+            20.6823,
+            19.3095
+          ],
+          "camera_transform": "Transform3D(1, 0, 0, 0, 0.9063078, 0.42261827, 0, -0.42261827, 0.9063078, 14.529061, 20.682308, 19.309488)",
+          "file": "desktop_entrance_dimmed.png",
+          "fov": 75.0,
+          "metrics": {
+            "draw_calls": 127.0,
+            "draw_calls_shadow_pass": 78.0,
+            "draw_calls_visible_pass": 49.0,
+            "frames": 1210,
+            "gpu_ms_median": 1.534,
+            "gpu_ms_p99": 1.584,
+            "objects": 127.0,
+            "physics_ms_median": 0.845,
+            "primitives": 111719.0,
+            "process_ms_median": 5.718,
+            "render_cpu_ms_median": 1.321,
+            "wall_ms_median": 3.17,
+            "wall_ms_p95": 4.435,
+            "wall_ms_p99": 5.259
+          },
+          "near": 0.100000001490116,
+          "pitch_rad": -0.436332315206528,
+          "player_position": [
+            14.5291,
+            16.1185,
+            14.5409
+          ],
+          "save_error": 0,
+          "torch_energy": 0.625,
+          "torch_position": [
+            14.3131,
+            18.3639,
+            14.0009
+          ],
+          "torch_range": 9.0,
+          "torch_shadow": true,
+          "torch_state": 0,
+          "torch_visible": true,
+          "yaw_rad": 0.0
+        },
+        "lit": {
+          "camera_basis_x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "camera_basis_y": [
+            0.0,
+            0.9063,
+            -0.4226
+          ],
+          "camera_basis_z": [
+            0.0,
+            0.4226,
+            0.9063
+          ],
+          "camera_origin": [
+            14.5291,
+            20.6823,
+            19.3095
+          ],
+          "camera_transform": "Transform3D(1, 0, 0, 0, 0.9063078, 0.42261827, 0, -0.42261827, 0.9063078, 14.529061, 20.682308, 19.309488)",
+          "file": "desktop_entrance_lit.png",
+          "fov": 75.0,
+          "metrics": {
+            "draw_calls": 127.0,
+            "draw_calls_shadow_pass": 78.0,
+            "draw_calls_visible_pass": 49.0,
+            "frames": 1213,
+            "gpu_ms_median": 1.534,
+            "gpu_ms_p99": 1.585,
+            "objects": 127.0,
+            "physics_ms_median": 0.83,
+            "primitives": 111719.0,
+            "process_ms_median": 4.706,
+            "render_cpu_ms_median": 1.343,
+            "wall_ms_median": 3.182,
+            "wall_ms_p95": 4.279,
+            "wall_ms_p99": 4.882
+          },
+          "near": 0.100000001490116,
+          "pitch_rad": -0.436332315206528,
+          "player_position": [
+            14.5291,
+            16.1185,
+            14.5409
+          ],
+          "save_error": 0,
+          "torch_energy": 2.5,
+          "torch_position": [
+            14.3023,
+            18.3057,
+            13.9635
+          ],
+          "torch_range": 9.0,
+          "torch_shadow": true,
+          "torch_state": 0,
+          "torch_visible": true,
+          "yaw_rad": 0.0
+        },
+        "out": {
+          "camera_basis_x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "camera_basis_y": [
+            0.0,
+            0.9063,
+            -0.4226
+          ],
+          "camera_basis_z": [
+            0.0,
+            0.4226,
+            0.9063
+          ],
+          "camera_origin": [
+            14.5291,
+            20.6823,
+            19.3095
+          ],
+          "camera_transform": "Transform3D(1, 0, 0, 0, 0.9063078, 0.42261827, 0, -0.42261827, 0.9063078, 14.529061, 20.682308, 19.309488)",
+          "file": "desktop_entrance_out.png",
+          "fov": 75.0,
+          "metrics": {
+            "draw_calls": 45.0,
+            "draw_calls_shadow_pass": 0.0,
+            "draw_calls_visible_pass": 45.0,
+            "frames": 1338,
+            "gpu_ms_median": 1.173,
+            "gpu_ms_p99": 1.222,
+            "objects": 45.0,
+            "physics_ms_median": 0.775,
+            "primitives": 49423.0,
+            "process_ms_median": 4.874,
+            "render_cpu_ms_median": 1.13,
+            "wall_ms_median": 2.914,
+            "wall_ms_p95": 3.917,
+            "wall_ms_p99": 4.338
+          },
+          "near": 0.100000001490116,
+          "pitch_rad": -0.436332315206528,
+          "player_position": [
+            14.5291,
+            16.1185,
+            14.5409
+          ],
+          "save_error": 0,
+          "torch_energy": 2.5,
+          "torch_position": [
+            14.0795,
+            17.1055,
+            14.389
+          ],
+          "torch_range": 9.0,
+          "torch_shadow": true,
+          "torch_state": 2,
+          "torch_visible": false,
+          "yaw_rad": 0.0
+        }
+      }
+    },
+    "window_size": [
+      1280,
+      720
+    ]
+  },
+  "display_server": "X11",
+  "engine": "4.7.2-stable (flathub)",
+  "gpu": "AMD Custom Zen 2 (Oberon) (RADV GFX1013)"
+}

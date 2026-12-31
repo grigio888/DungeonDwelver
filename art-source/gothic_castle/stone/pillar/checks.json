@@ -1,0 +1,144 @@
+{
+ "before": {
+  "nodes": [
+   "cs_pillar_round_7p00"
+  ],
+  "triangles": 1910,
+  "bbox_min": [
+   -0.46,
+   -0.46,
+   -0.04
+  ],
+  "bbox_max": [
+   0.46,
+   0.46,
+   7.07
+  ],
+  "materials": [
+   "castle_wall.001",
+   "castle_trim.001"
+  ],
+  "solids": 6,
+  "inverted_solids": 0,
+  "open_or_non_manifold_edges": 0,
+  "degenerate_triangles": 0,
+  "furthest_outside_clean_mm": 0.0,
+  "max_radius_below_abacus": 0.45,
+  "shaft_radius_max": 0.38,
+  "shaft_radius_seen_min_mean": [
+   0.3614,
+   0.3728
+  ],
+  "gltf": {
+   "node": "cs_pillar_round_7p00",
+   "node_transform": {},
+   "mesh": "cs_pillar_round_7p00",
+   "attributes": [
+    "COLOR_0",
+    "NORMAL",
+    "POSITION",
+    "TEXCOORD_0",
+    "TEXCOORD_1"
+   ],
+   "materials": [
+    "castle_wall",
+    "castle_trim"
+   ],
+   "images": [
+    "cs_pillar_round_7p00_ao",
+    "castle_masonry_albedo"
+   ],
+   "occlusion_texcoord": [
+    1,
+    1
+   ],
+   "vertices": 2578
+  },
+  "mask_mean_RGB": [
+   0.16,
+   0.41,
+   0.22
+  ],
+  "mask_max_RGB": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "damp_above_1p6": 0.0,
+  "uv1_range": [
+   0.003,
+   0.997
+  ]
+ },
+ "after": {
+  "nodes": [
+   "cs_pillar_round_7p00"
+  ],
+  "triangles": 2218,
+  "bbox_min": [
+   -0.46,
+   -0.46,
+   -0.04
+  ],
+  "bbox_max": [
+   0.46,
+   0.46,
+   7.07
+  ],
+  "materials": [
+   "castle_wall.002",
+   "castle_trim.002"
+  ],
+  "solids": 12,
+  "inverted_solids": 0,
+  "open_or_non_manifold_edges": 0,
+  "degenerate_triangles": 0,
+  "furthest_outside_clean_mm": 22.4,
+  "max_radius_below_abacus": 0.45,
+  "shaft_radius_max": 0.398,
+  "shaft_radius_seen_min_mean": [
+   0.3406,
+   0.3645
+  ],
+  "gltf": {
+   "node": "cs_pillar_round_7p00",
+   "node_transform": {},
+   "mesh": "cs_pillar_round_7p00",
+   "attributes": [
+    "COLOR_0",
+    "NORMAL",
+    "POSITION",
+    "TEXCOORD_0",
+    "TEXCOORD_1"
+   ],
+   "materials": [
+    "castle_wall",
+    "castle_trim"
+   ],
+   "images": [
+    "cs_pillar_round_7p00_ao",
+    "castle_masonry_albedo"
+   ],
+   "occlusion_texcoord": [
+    1,
+    1
+   ],
+   "vertices": 3700
+  },
+  "mask_mean_RGB": [
+   0.2,
+   0.24,
+   0.19
+  ],
+  "mask_max_RGB": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "damp_above_1p6": 0.0,
+  "uv1_range": [
+   0.003,
+   0.997
+  ]
+ }
+}

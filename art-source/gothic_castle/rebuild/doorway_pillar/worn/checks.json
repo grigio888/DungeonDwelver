@@ -1,0 +1,444 @@
+{
+ "cs_wall_2G_doorway": {
+  "nodes": [
+   "cs_wall_2G_doorway"
+  ],
+  "triangles": 2000,
+  "bbox_min": [
+   0.0,
+   -0.1,
+   0.0
+  ],
+  "bbox_max": [
+   4.6,
+   0.61,
+   5.51
+  ],
+  "materials": [
+   "castle_wall",
+   "castle_trim"
+  ],
+  "solids": 36,
+  "inverted_solids": 0,
+  "open_or_non_manifold_edges": 0,
+  "degenerate_triangles": 0,
+  "bbox_clean": [
+   [
+    0.0,
+    -0.1,
+    0.0
+   ],
+   [
+    4.6,
+    0.61,
+    5.51
+   ]
+  ],
+  "furthest_outside_clean_mm": 12.4,
+  "vertices_in_glb": 4334,
+  "mask_max_RGB": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mask_mean_RGB": [
+   0.37,
+   0.3,
+   0.07
+  ],
+  "damp_at_floor_mean": 0.96,
+  "damp_over_curve_mean": 0.99,
+  "damp_above_1p6": 0.0,
+  "uv1_range": [
+   0.004,
+   0.996
+  ],
+  "occlusion": [
+   [
+    "castle_wall",
+    1,
+    "cs_wall_2G_doorway_ao",
+    0.92
+   ],
+   [
+    "castle_trim",
+    1,
+    "cs_wall_2G_doorway_ao",
+    0.9
+   ]
+  ],
+  "ao_mean_std": [
+   0.248,
+   0.384
+  ],
+  "rays_blocked_in_opening": 0,
+  "soffit_showing_mortar": 0.045
+ },
+ "cs_wall_2G_doorway_v2": {
+  "nodes": [
+   "cs_wall_2G_doorway_v2"
+  ],
+  "triangles": 1964,
+  "bbox_min": [
+   0.0,
+   -0.1,
+   0.0
+  ],
+  "bbox_max": [
+   4.6,
+   0.61,
+   5.51
+  ],
+  "materials": [
+   "castle_wall.002",
+   "castle_trim.002"
+  ],
+  "solids": 36,
+  "inverted_solids": 0,
+  "open_or_non_manifold_edges": 0,
+  "degenerate_triangles": 0,
+  "bbox_clean": [
+   [
+    0.0,
+    -0.1,
+    0.0
+   ],
+   [
+    4.6,
+    0.61,
+    5.51
+   ]
+  ],
+  "furthest_outside_clean_mm": 12.4,
+  "vertices_in_glb": 4250,
+  "mask_max_RGB": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mask_mean_RGB": [
+   0.37,
+   0.29,
+   0.07
+  ],
+  "damp_at_floor_mean": 0.96,
+  "damp_over_curve_mean": 1.01,
+  "damp_above_1p6": 0.0,
+  "uv1_range": [
+   0.004,
+   0.996
+  ],
+  "occlusion": [
+   [
+    "castle_wall",
+    1,
+    "cs_wall_2G_doorway_v2_ao",
+    0.92
+   ],
+   [
+    "castle_trim",
+    1,
+    "cs_wall_2G_doorway_v2_ao",
+    0.9
+   ]
+  ],
+  "ao_mean_std": [
+   0.239,
+   0.38
+  ],
+  "rays_blocked_in_opening": 0,
+  "soffit_showing_mortar": 0.045
+ },
+ "cs_pillar_round_7p00": {
+  "nodes": [
+   "cs_pillar_round_7p00"
+  ],
+  "triangles": 1910,
+  "bbox_min": [
+   -0.46,
+   -0.46,
+   -0.04
+  ],
+  "bbox_max": [
+   0.46,
+   0.46,
+   7.07
+  ],
+  "materials": [
+   "castle_wall.003",
+   "castle_trim.003"
+  ],
+  "solids": 6,
+  "inverted_solids": 0,
+  "open_or_non_manifold_edges": 0,
+  "degenerate_triangles": 0,
+  "bbox_clean": [
+   [
+    -0.46,
+    -0.46,
+    -0.04
+   ],
+   [
+    0.46,
+    0.46,
+    7.07
+   ]
+  ],
+  "furthest_outside_clean_mm": 0.0,
+  "vertices_in_glb": 2578,
+  "mask_max_RGB": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mask_mean_RGB": [
+   0.16,
+   0.41,
+   0.22
+  ],
+  "damp_at_floor_mean": 0.96,
+  "damp_over_curve_mean": 1.07,
+  "damp_above_1p6": 0.0,
+  "uv1_range": [
+   0.003,
+   0.997
+  ],
+  "occlusion": [
+   [
+    "castle_wall",
+    1,
+    "cs_pillar_round_7p00_ao",
+    0.92
+   ],
+   [
+    "castle_trim",
+    1,
+    "cs_pillar_round_7p00_ao",
+    0.9
+   ]
+  ],
+  "ao_mean_std": [
+   0.511,
+   0.458
+  ]
+ },
+ "cs_pillar_round_7p00_v2": {
+  "nodes": [
+   "cs_pillar_round_7p00_v2"
+  ],
+  "triangles": 1854,
+  "bbox_min": [
+   -0.46,
+   -0.46,
+   -0.04
+  ],
+  "bbox_max": [
+   0.46,
+   0.46,
+   7.07
+  ],
+  "materials": [
+   "castle_wall.005",
+   "castle_trim.005"
+  ],
+  "solids": 6,
+  "inverted_solids": 0,
+  "open_or_non_manifold_edges": 0,
+  "degenerate_triangles": 0,
+  "bbox_clean": [
+   [
+    -0.46,
+    -0.46,
+    -0.04
+   ],
+   [
+    0.46,
+    0.46,
+    7.07
+   ]
+  ],
+  "furthest_outside_clean_mm": 0.0,
+  "vertices_in_glb": 2425,
+  "mask_max_RGB": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mask_mean_RGB": [
+   0.17,
+   0.4,
+   0.21
+  ],
+  "damp_at_floor_mean": 0.96,
+  "damp_over_curve_mean": 1.07,
+  "damp_above_1p6": 0.0,
+  "uv1_range": [
+   0.003,
+   0.997
+  ],
+  "occlusion": [
+   [
+    "castle_wall",
+    1,
+    "cs_pillar_round_7p00_v2_ao",
+    0.92
+   ],
+   [
+    "castle_trim",
+    1,
+    "cs_pillar_round_7p00_v2_ao",
+    0.9
+   ]
+  ],
+  "ao_mean_std": [
+   0.506,
+   0.458
+  ]
+ },
+ "cs_pillar_round_7p10": {
+  "nodes": [
+   "cs_pillar_round_7p10"
+  ],
+  "triangles": 1910,
+  "bbox_min": [
+   -0.46,
+   -0.46,
+   -0.04
+  ],
+  "bbox_max": [
+   0.46,
+   0.46,
+   7.165
+  ],
+  "materials": [
+   "castle_wall.006",
+   "castle_trim.006"
+  ],
+  "solids": 6,
+  "inverted_solids": 0,
+  "open_or_non_manifold_edges": 0,
+  "degenerate_triangles": 0,
+  "bbox_clean": [
+   [
+    -0.46,
+    -0.46,
+    -0.04
+   ],
+   [
+    0.46,
+    0.46,
+    7.165
+   ]
+  ],
+  "furthest_outside_clean_mm": 0.0,
+  "vertices_in_glb": 2575,
+  "mask_max_RGB": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mask_mean_RGB": [
+   0.17,
+   0.41,
+   0.22
+  ],
+  "damp_at_floor_mean": 0.96,
+  "damp_over_curve_mean": 1.07,
+  "damp_above_1p6": 0.0,
+  "uv1_range": [
+   0.003,
+   0.997
+  ],
+  "occlusion": [
+   [
+    "castle_wall",
+    1,
+    "cs_pillar_round_7p10_ao",
+    0.92
+   ],
+   [
+    "castle_trim",
+    1,
+    "cs_pillar_round_7p10_ao",
+    0.9
+   ]
+  ],
+  "ao_mean_std": [
+   0.517,
+   0.457
+  ]
+ },
+ "cs_pillar_round_7p10_v2": {
+  "nodes": [
+   "cs_pillar_round_7p10_v2"
+  ],
+  "triangles": 1854,
+  "bbox_min": [
+   -0.46,
+   -0.46,
+   -0.04
+  ],
+  "bbox_max": [
+   0.46,
+   0.46,
+   7.165
+  ],
+  "materials": [
+   "castle_wall.008",
+   "castle_trim.008"
+  ],
+  "solids": 6,
+  "inverted_solids": 0,
+  "open_or_non_manifold_edges": 0,
+  "degenerate_triangles": 0,
+  "bbox_clean": [
+   [
+    -0.46,
+    -0.46,
+    -0.04
+   ],
+   [
+    0.46,
+    0.46,
+    7.165
+   ]
+  ],
+  "furthest_outside_clean_mm": 0.0,
+  "vertices_in_glb": 2424,
+  "mask_max_RGB": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mask_mean_RGB": [
+   0.17,
+   0.4,
+   0.21
+  ],
+  "damp_at_floor_mean": 0.96,
+  "damp_over_curve_mean": 1.07,
+  "damp_above_1p6": 0.0,
+  "uv1_range": [
+   0.003,
+   0.997
+  ],
+  "occlusion": [
+   [
+    "castle_wall",
+    1,
+    "cs_pillar_round_7p10_v2_ao",
+    0.92
+   ],
+   [
+    "castle_trim",
+    1,
+    "cs_pillar_round_7p10_v2_ao",
+    0.9
+   ]
+  ],
+  "ao_mean_std": [
+   0.507,
+   0.457
+  ]
+ }
+}

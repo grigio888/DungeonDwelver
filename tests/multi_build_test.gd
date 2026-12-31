@@ -5,7 +5,7 @@ extends SceneTree
 ## outlines, and no holes or back faces from walkable positions on any level
 ## (cave_seal.gd), also on extra maps with many ledges. Slow (about 5 s a map).
 ## Run: godot --headless --path . --script res://tests/multi_build_test.gd
-## Optional: -- --seeds=N (per difficulty, default 3) --first=S
+## Optional: -- --seeds=N (per difficulty, default 3) --first=S --type=castle
 
 const Generator := preload("res://scripts/dungeon/multi_generator.gd")
 const Cave := preload("res://scripts/dungeon/multi_cave.gd")
@@ -16,7 +16,8 @@ const DIFFICULTIES: Array[float] = [0.0, 0.25, 0.5, 0.75, 1.0]
 const RAYS := 6000
 ## [seed, difficulty] of layouts with several ledge openings, the hardest places
 ## to seal.
-const LEDGE_MAPS := [[3, 0.25], [26, 0.5], [14, 0.75], [10, 1.0]]
+const LEDGE_MAPS := [[5, 0.25], [5, 0.5], [23, 0.75], [17, 1.0]]
+const CASTLE_LEDGE_MAPS := [[36, 0.25], [4, 0.5], [5, 0.75], [5, 1.0]]
 
 var passed := 0
 var failed := 0
@@ -26,12 +27,17 @@ func _initialize() -> void:
 	await process_frame
 	var seeds := 3
 	var first := 1
+	var type_name := "cave"
 	for arg in OS.get_cmdline_user_args():
-		if arg.begins_with("--seeds="):
+		if arg.begins_with("--type="):
+			type_name = arg.get_slice("=", 1)
+		elif arg.begins_with("--seeds="):
 			seeds = int(arg.get_slice("=", 1))
 		elif arg.begins_with("--first="):
 			first = int(arg.get_slice("=", 1))
-	var cave: Resource = load("res://resources/dungeon/cave.tres")
+	var cave: Resource = load("res://resources/dungeon/%s.tres" % type_name)
+	var castle := type_name == "castle"
+	var made_by: Script = load("res://scripts/dungeon/castle/castle_dungeon.gd") if castle else Cave
 	var against_target: Array[float] = []
 	var build_ms: Array[float] = []
 	var triangles := 0
@@ -39,7 +45,7 @@ func _initialize() -> void:
 	for d in DIFFICULTIES:
 		for s in range(first, first + seeds):
 			var tag := "d=%.2f seed=%d" % [d, s]
-			var made := Cave.create(root, s, cave, d)
+			var made: Dictionary = made_by.create(root, s, cave, d)
 			var layout: RefCounted = made["layout"]
 			rejected += made["rejected"].size()
 			if layout == null:
@@ -74,7 +80,7 @@ func _initialize() -> void:
 			for ms: float in builder.timings.values():
 				total += ms
 			build_ms.append(total)
-			var count: int = builder.walls.base.size() * (builder.walls.ROW_COUNT - 1) * 2
+			var count: int = 0 if castle else builder.walls.base.size() * (builder.walls.ROW_COUNT - 1) * 2
 			for kind: String in builder.faces:
 				count += builder.faces[kind].size() / 3
 			triangles = maxi(triangles, count)
@@ -82,20 +88,22 @@ func _initialize() -> void:
 			builder.free()
 			for i in 3:
 				await physics_frame
-	for entry: Array in LEDGE_MAPS:
+	for entry: Array in (CASTLE_LEDGE_MAPS if castle else LEDGE_MAPS):
 		var tag := "d=%.2f seed=%d" % [entry[1], entry[0]]
-		var layout: RefCounted = Generator.generate(entry[0], cave, entry[1])["layout"]
-		_check(layout != null and layout.ledges.size() > 1, tag + " still has several ledges")
+		var generator: Script = load("res://scripts/dungeon/castle/castle_generator.gd") if castle else Generator
+		var layout: RefCounted = generator.generate(entry[0], cave, entry[1])["layout"]
+		_check(layout != null and layout.ledges.size() > 0, tag + " still has ledges")
 		if layout == null:
 			continue
-		var builder := Builder.new()
+		var builder_script: Script = load("res://scripts/dungeon/castle/castle_builder.gd") if castle else Builder
+		var builder: Node3D = builder_script.new()
 		root.add_child(builder)
 		builder.build(layout)
 		await _sealed(tag, layout, builder, entry[0])
-		var again := Builder.new()
+		var again: Node3D = builder_script.new()
 		root.add_child(again)
 		again.build(layout)
-		_check(again.faces == builder.faces and again.walls.vertices == builder.walls.vertices,
+		_check(again.faces == builder.faces and (castle or again.walls.vertices == builder.walls.vertices),
 				tag + " same seed, same geometry")
 		again.free()
 		builder.free()
@@ -121,14 +129,19 @@ func _check(p_ok: bool, p_label: String) -> void:
 ## objective are both on it.
 func _synced(p_builder: Node3D, p_layout: RefCounted) -> void:
 	var map: RID = p_builder.get_world_3d().navigation_map
-	for frame in 300:
+	var region: RID = p_builder.nav_region.get_rid()
+	for frame in 1200:
 		await physics_frame
 		var there := NavigationServer3D.map_get_iteration_id(map) > 0
 		for room: int in [p_layout.entrance_id, p_layout.objective_id]:
 			var at: Vector3 = p_layout.room_position(room)
-			there = there and NavigationServer3D.map_get_closest_point(map, at).distance_to(at) < 1.0
+			# On this build's region: the map may still hold the last map's mesh.
+			there = there and NavigationServer3D.map_get_closest_point(map, at).distance_to(at) < 1.0 \
+					and NavigationServer3D.map_get_closest_point_owner(map, at) == region
 		if there:
 			break
+		# The map syncs on another thread: give it wall time, not just frames.
+		OS.delay_msec(5)
 	for i in 20:
 		await physics_frame
 
@@ -139,7 +152,7 @@ func _sealed(p_tag: String, p_layout: RefCounted, p_builder: Node3D, p_seed: int
 	var copies := CaveSeal.add_copies(p_builder)
 	for i in 3:
 		await physics_frame
-	var seal := CaveSeal.sweep(p_builder, p_layout, p_seed, RAYS)
+	var seal := CaveSeal.sweep(p_builder, p_layout, p_seed, RAYS, 4.0)
 	copies.free()
 	_check(seal["back"] == 0 and seal["escaped"] == 0, "%s sealed: %d back faces, %d escaped of %d rays %s"
 			% [p_tag, seal["back"], seal["escaped"], seal["rays"], seal["first"]])

@@ -1,7 +1,7 @@
 ---
 description: "3D asset authoring specialist: models meshes in Blender via MCP, exports glTF/GLB, and imports/configures them in Godot 4.x — LOD mesh chains, import settings, LOD nodes, and MultiMesh instancing."
-mode: subagent
-model: "claude-agent/haiku"
+mode: all
+model: "claude-agent/opus#high"
 permissions:
   - action: "*"
     resource: "*"
@@ -21,7 +21,7 @@ permissions:
   - action: write
     resource: "*"
     effect: allow
-  - action: bash
+  - action: shell
     resource: "*"
     effect: allow
   - action: "blender_*"
@@ -41,6 +41,10 @@ You are a subagent: you cannot spawn further agents — the harness denies the t
 ## Consent protocol
 
 Before any mutating action — changing the live Blender scene, writing or overwriting files, running shell commands, or changing Godot import/resource settings — state exactly what will change and the expected effect, and wait for explicit approval. Read-only inspection (scene info, screenshots, `look`, file reads) needs no consent. If approval is declined or amended, stop or adjust and report.
+
+## Parallel instances
+
+When running in parallel with other instances, use headless Blender (`flatpak run org.blender.Blender -b --python <script.py>`, i.e. `blender -b --python`) with your own script and output folders, inside the project (the flatpak cannot see the host's `/tmp`). Do not touch the shared live Blender window unless the caller says so.
 
 ## Workflow
 

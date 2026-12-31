@@ -1,16 +1,17 @@
 extends RefCounted
 ## Seeded multi-level cave generator (plain data only, see multi_layout.gd).
 ##
-## Rooms sit on a (cell x, cell y, level) lattice and grow as a tree from the
-## entrance: a long main walk, then branches, then loops. Same-level neighbours
-## are joined by winding flat corridors; a level change needs a ramp corridor to
-## a cell far enough away. Every piece is checked against all others before it
+## Rooms grow as a tree from the entrance (dungeon_graph.gd: a long main walk,
+## then branches, then loops). Each new room is placed off the one it grows from
+## at a distance set by both rooms' sizes: flat neighbours leave a short gap for
+## a winding corridor, a level change leaves the run a ramp needs. Every piece is checked against all others before it
 ## is kept, so unconnected spaces always have solid rock between them.
 ##
 ## Streams: "layout3", "waves3", "loot3"; retries use "#attempt" sub-seeds.
 
 const RngStreams := preload("res://scripts/dungeon/rng_streams.gd")
 const Layout := preload("res://scripts/dungeon/multi_layout.gd")
+const Graph := preload("res://scripts/dungeon/dungeon_graph.gd")
 
 const OUTLINE_POINTS := 20
 const PATH_STEP_M := 1.0
@@ -28,21 +29,13 @@ const RAMP_LIMIT_DEG := 30.0
 const MIN_WIND_M := 1.5
 ## Room left around the walking path when measuring it (half width minus this).
 const HUG_MARGIN_M := 0.5
-const HASH_M := 20.0
+const HASH_M := 8.0
+const HASH_MARGIN_M := 1.0
 const HOLE_RADIUS_M := 1.5
-const FLAT_MOVES: Array[Vector2i] = [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]
-const RAMP_MOVES: Array[Vector2i] = [
-	Vector2i(2, 0), Vector2i(-2, 0), Vector2i(0, 2), Vector2i(0, -2),
-	Vector2i(2, 1), Vector2i(2, -1), Vector2i(-2, 1), Vector2i(-2, -1),
-	Vector2i(1, 2), Vector2i(-1, 2), Vector2i(1, -2), Vector2i(-1, -2),
-	Vector2i(1, 1), Vector2i(1, -1), Vector2i(-1, 1), Vector2i(-1, -1)]
 const MEMBER_SPACING_M := 1.0
 const WALL_MARGIN_M := 1.5
-## The walk must land this close to the target (the rule is path_tolerance, 10%;
-## the margin absorbs the spread of the navmesh path around the estimate).
-const AIM_TOLERANCE := 0.06
-## Agents cut corners in chambers and doorways: navmesh paths measured 0.935 to
-## 0.993 of the raw estimate over 40 built maps (tests/multi_build_test.gd).
+## Default share of the layout estimate that the navmesh walk comes to (agents
+## cut corners in chambers and doorways); a dungeon type sets its own.
 const NAVMESH_FACTOR := 0.96
 
 
@@ -52,18 +45,22 @@ static func generate(p_seed: int, p_type: Resource, p_difficulty: float, p_first
 	var config: Resource = load("res://resources/movement_config.tres")
 	var params: Dictionary = p_type.params(p_difficulty, config.walk_speed_mps)
 	params["levels"] = p_type.level_count(p_difficulty)
+	params["rooms"] = roundi(lerpf(p_type.chamber_room_count.x, p_type.chamber_room_count.y, params["difficulty"]))
+	params["navmesh_factor"] = p_type.navmesh_factor
 	var reasons := {}
 	for attempt in range(p_first_attempt, p_type.max_attempts):
 		var layout := Layout.new()
 		layout.seed_value = p_seed
 		layout.type_id = p_type.id
 		layout.attempt = attempt
-		layout.params = params
+		layout.params = params.duplicate()
 		layout.level_count = params["levels"]
 		layout.level_height_m = p_type.level_height_m
 		var suffix := "" if attempt == 0 else "#%d" % attempt
-		var reason := _build_graph(layout, p_type, RngStreams.make(p_seed, "layout3" + suffix))
+		var rng := RngStreams.make(p_seed, "layout3" + suffix)
+		var reason := Graph.build(layout, p_type, rng, _cave_ops(layout, p_type))
 		if reason.is_empty():
+			layout.params["groups"] = group_total(layout, p_type)
 			reason = _place_population(layout, p_type, RngStreams.make(p_seed, "waves3" + suffix))
 		if reason.is_empty():
 			_place_remains(layout, p_type, RngStreams.make(p_seed, "loot3" + suffix))
@@ -167,7 +164,7 @@ static func wind_amplitude(p_line: PackedVector2Array) -> float:
 ## them, a ramp of even slope. Returns {} if the centre line would exceed
 ## p_max_slope, or the inner edge of a bend RAMP_LIMIT_DEG.
 static func make_corridor(p_a: Dictionary, p_b: Dictionary, p_line: PackedVector2Array, p_width: float,
-		p_max_slope_deg: float, p_loop: bool) -> Dictionary:
+		p_max_slope_deg: float, p_loop: bool, p_measure := true) -> Dictionary:
 	var rise: float = p_b["floor_y"] - p_a["floor_y"]
 	var along := PackedFloat32Array([0.0])
 	for i in range(1, p_line.size()):
@@ -210,8 +207,14 @@ static func make_corridor(p_a: Dictionary, p_b: Dictionary, p_line: PackedVector
 	if door_b <= door_a:
 		return {}
 	return {"a": p_a["id"], "b": p_b["id"], "path": path, "width": p_width, "ramp": rise != 0.0,
-			"loop": p_loop, "slope_deg": slope, "length": taut_length(path.slice(door_a, door_b + 1), p_width),
+			"loop": p_loop, "slope_deg": slope, "length": taut_length(path.slice(door_a, door_b + 1), p_width) if p_measure else 0.0,
 			"door_a": path[door_a], "door_b": path[door_b]}
+
+
+## taut_length() of the part of a corridor's path between its doors.
+static func corridor_length(p_corridor: Dictionary) -> float:
+	var path: PackedVector3Array = p_corridor["path"]
+	return taut_length(path.slice(path.find(p_corridor["door_a"]), path.rfind(p_corridor["door_b"]) + 1), p_corridor["width"])
 
 
 ## Length of the path a walker takes: the centre line pulled tight inside the
@@ -297,9 +300,10 @@ static func walk_distances(p_layout: Layout) -> Dictionary:
 				came[link[0]] = at
 
 	var room_dist: Array[float] = []
+	var factor: float = p_layout.params.get("navmesh_factor", NAVMESH_FACTOR)
 	var routes: Array = []
 	for room in p_layout.rooms.size():
-		room_dist.append(best[room] * NAVMESH_FACTOR)
+		room_dist.append(best[room] * factor)
 		var route: Array[int] = []
 		var node := room
 		while node >= 0:
@@ -312,7 +316,8 @@ static func walk_distances(p_layout: Layout) -> Dictionary:
 
 # --- clearance --------------------------------------------------------------
 
-## Discs covering a piece: a room is one, a corridor one per path point.
+## Discs covering a piece: a room is one, a corridor one per path point outside
+## its rooms' discs.
 static func _discs(p_room_or_corridor: Dictionary, p_rooms: Array) -> Array:
 	var discs: Array = []
 	if p_room_or_corridor.has("outline"):
@@ -320,7 +325,16 @@ static func _discs(p_room_or_corridor: Dictionary, p_rooms: Array) -> Array:
 		discs.append({"at": at, "y": p_room_or_corridor["floor_y"], "r": p_room_or_corridor["radius"], "rooms": [p_room_or_corridor["id"]]})
 	else:
 		var ids := [p_room_or_corridor["a"], p_room_or_corridor["b"]]
+		var half: float = p_room_or_corridor["width"] * 0.5
 		for point: Vector3 in p_room_or_corridor["path"]:
+			# Wholly inside one of its own rooms: that room's disc stands for it.
+			var covered := false
+			for id: int in ids:
+				var room: Dictionary = p_rooms[id]
+				covered = covered or (point.y == room["floor_y"]
+						and Vector2(point.x, point.z).distance_to(room["center"]) + half <= room["radius"])
+			if covered:
+				continue
 			discs.append({"at": Vector2(point.x, point.z), "y": point.y, "r": p_room_or_corridor["width"] * 0.5, "rooms": ids})
 	return discs
 
@@ -345,12 +359,22 @@ static func _compatible(p_a: Dictionary, p_b: Dictionary, p_rooms: Array, p_gap:
 	return false
 
 
+## The hash cells a disc reaches, with p_margin round it. Every disc is stored in
+## all of them, so two that come within their margins share a cell, whatever
+## their sizes.
+static func _cells(p_disc: Dictionary, p_margin: float) -> Rect2i:
+	var at: Vector2 = p_disc["at"]
+	var reach_m: float = p_disc["r"] + p_margin
+	var from := Vector2i(((at - Vector2.ONE * reach_m) / HASH_M).floor())
+	return Rect2i(from, Vector2i(((at + Vector2.ONE * reach_m) / HASH_M).floor()) - from + Vector2i.ONE)
+
+
 static func _fits(p_hash: Dictionary, p_discs: Array, p_rooms: Array, p_gap: float) -> bool:
 	for disc: Dictionary in p_discs:
-		var cell := Vector2i(((disc["at"] as Vector2) / HASH_M).floor())
-		for dy in range(-1, 2):
-			for dx in range(-1, 2):
-				for other: Dictionary in p_hash.get(cell + Vector2i(dx, dy), []):
+		var cells := _cells(disc, p_gap * 0.5)
+		for y in range(cells.position.y, cells.end.y):
+			for x in range(cells.position.x, cells.end.x):
+				for other: Dictionary in p_hash.get(Vector2i(x, y), []):
 					# Most pairs are far apart: decide those without a call.
 					if (disc["at"] as Vector2).distance_to(other["at"]) >= disc["r"] + other["r"] + p_gap:
 						continue
@@ -361,10 +385,15 @@ static func _fits(p_hash: Dictionary, p_discs: Array, p_rooms: Array, p_gap: flo
 
 static func _store(p_hash: Dictionary, p_discs: Array) -> void:
 	for disc: Dictionary in p_discs:
-		var cell := Vector2i(((disc["at"] as Vector2) / HASH_M).floor())
-		if not p_hash.has(cell):
-			p_hash[cell] = []
-		(p_hash[cell] as Array).append(disc)
+		# Half of any gap asked for later: no dungeon type keeps more than
+		# HASH_MARGIN_M * 2 between pieces.
+		var cells := _cells(disc, HASH_MARGIN_M)
+		for y in range(cells.position.y, cells.end.y):
+			for x in range(cells.position.x, cells.end.x):
+				var cell := Vector2i(x, y)
+				if not p_hash.has(cell):
+					p_hash[cell] = []
+				(p_hash[cell] as Array).append(disc)
 
 
 ## Every clearance rule over a finished layout: pairs of discs that break it.
@@ -388,10 +417,10 @@ static func crossings(p_layout: Layout) -> int:
 		var discs := _discs(piece, p_layout.rooms)
 		var hit := false
 		for disc: Dictionary in discs:
-			var cell := Vector2i(((disc["at"] as Vector2) / HASH_M).floor())
-			for dy in range(-1, 2):
-				for dx in range(-1, 2):
-					for other: Dictionary in hash.get(cell + Vector2i(dx, dy), []):
+			var cells := _cells(disc, 0.0)
+			for y in range(cells.position.y, cells.end.y):
+				for x in range(cells.position.x, cells.end.x):
+					for other: Dictionary in hash.get(Vector2i(x, y), []):
 						hit = hit or (absf(disc["y"] - other["y"]) >= STACK_CLEAR_M
 								and (disc["at"] as Vector2).distance_to(other["at"]) < disc["r"] + other["r"] - 1.0)
 		found += int(hit)
@@ -399,128 +428,108 @@ static func crossings(p_layout: Layout) -> int:
 	return found
 
 
-# --- graph ------------------------------------------------------------------
+# --- placement --------------------------------------------------------------
 
-static func _build_graph(p_layout: Layout, p_type: Resource, p_rng: RandomNumberGenerator) -> String:
-	var grid: int = p_layout.params["grid"]
-	var room_total: int = p_layout.params["rooms"]
-	var levels: int = p_layout.level_count
-	var target: float = p_layout.params["path_target_m"]
-	var lo: float = target * (1.0 - AIM_TOLERANCE)
-	var hi: float = target * (1.0 + AIM_TOLERANCE)
-	var state := {"used": {}, "hash": {}, "angles": {}, "grid": grid,
-			"margin": (p_layout.params["footprint_m"] - grid * p_type.cell_size_m) * 0.5}
+static func _cave_ops(p_layout: Layout, p_type: Resource) -> Dictionary:
+	# heading: the direction each room was grown in, which growth tends to keep.
+	var state := {"hash": {}, "angles": {}, "heading": {}}
+	return {
+		"start": _start_room.bind(p_layout, p_type, state),
+		"store_start": func() -> void: _store(state["hash"], _discs(p_layout.rooms[0], p_layout.rooms)),
+		"grow": func(from: int, rng: RandomNumberGenerator, max_added: float, max_dist: float) -> bool:
+			return _grow(p_layout, p_type, state, from, rng, max_added, max_dist),
+		"loop_candidates": _loop_candidates.bind(p_layout, p_type),
+		"loop_corridor": func(a: int, b: int, rng: RandomNumberGenerator) -> Dictionary:
+			return _try_corridor(p_layout, p_type, state, p_layout.rooms[a], p_layout.rooms[b], rng, true),
+		"keep_corridor": func(corridor: Dictionary) -> void: _keep_corridor(p_layout, state, corridor),
+		"walk": walk_distances.bind(p_layout),
+		"crossings": crossings.bind(p_layout),
+		"place_ledges": func(rng: RandomNumberGenerator) -> void: _place_ledges(p_layout, rng),
+	}
 
-	var border: Array[Vector2i] = []
-	for y in grid:
-		for x in grid:
-			if x == 0 or y == 0 or x == grid - 1 or y == grid - 1:
-				border.append(Vector2i(x, y))
-	var start: Vector2i = border[p_rng.randi_range(0, border.size() - 1)]
-	var first := _new_room(p_layout, p_type, state, start, p_rng.randi_range(0, levels - 1), p_rng)
-	p_layout.rooms.append(first)
-	state["used"][Vector3i(start.x, start.y, first["level"])] = 0
-	_store(state["hash"], _discs(first, p_layout.rooms))
-	p_layout.entrance_id = 0
 
-	# Main walk: extend the far end until the walk is long enough.
-	var end := 0
-	var end_dist := 0.0
-	while end_dist < lo:
-		if p_layout.rooms.size() >= room_total - 1:
-			return "walk_too_short"
-		if not _grow(p_layout, p_type, state, end, p_rng, hi - end_dist, INF):
-			return "walk_blocked"
-		end = p_layout.rooms.size() - 1
-		end_dist = walk_distances(p_layout)["room_dist"][end]
-		if end_dist > hi:
-			return "walk_overshot"
+## A chamber round the origin. Its radius (drawn towards the small end) is that
+## of the circle with the same floor area ("size"); "radius" stays the farthest
+## outline point.
+static func _new_room(p_layout: Layout, p_type: Resource, p_level: int, p_rng: RandomNumberGenerator) -> Dictionary:
+	var size := lerpf(p_type.chamber_radius_min_m, p_type.chamber_radius_max_m,
+			pow(p_rng.randf(), p_type.chamber_radius_bias))
+	var room := make_room(p_layout.rooms.size(), p_level, Vector2i.ZERO, Vector2.ZERO, size,
+			p_layout.level_height_m, p_rng)
+	var outline: PackedVector2Array = room["outline"]
+	var area := 0.0
+	for i in outline.size():
+		area += outline[i].cross(outline[(i + 1) % outline.size()])
+	var scale := size / sqrt(absf(area) * 0.5 / PI)
+	for i in outline.size():
+		outline[i] *= scale
+	room["outline"] = outline
+	room["radius"] *= scale
+	room["rect"] = Rect2((room["rect"] as Rect2).position * scale, (room["rect"] as Rect2).size * scale)
+	room["size"] = size
+	return room
 
-	# Branches: never longer than the main walk. Empty levels are filled first.
-	var tries := 0
-	while p_layout.rooms.size() < room_total:
-		tries += 1
-		if tries > room_total * 8:
-			return "no_branch_space"
-		var dist: Array = walk_distances(p_layout)["room_dist"]
-		var from := p_rng.randi_range(0, p_layout.rooms.size() - 1)
-		if from == end:
-			continue
-		_grow(p_layout, p_type, state, from, p_rng, end_dist - dist[from] - 1.0, end_dist - 1.0)
 
-	# Loops: only kept while the farthest room stays inside tolerance.
-	var candidates: Array = []
+static func _move_room(p_room: Dictionary, p_center: Vector2, p_cell_size: float) -> void:
+	var outline: PackedVector2Array = p_room["outline"]
+	for i in outline.size():
+		outline[i] += p_center
+	p_room["outline"] = outline
+	p_room["center"] = p_center
+	p_room["cell"] = Vector2i((p_center / p_cell_size).floor())
+	p_room["rect"] = Rect2((p_room["rect"] as Rect2).position + p_center, (p_room["rect"] as Rect2).size)
+
+
+## Distance from a room's centre to its wall in a direction.
+static func reach(p_room: Dictionary, p_angle: float) -> float:
+	var center: Vector2 = p_room["center"]
+	var far: Vector2 = center + Vector2.from_angle(p_angle) * (float(p_room["radius"]) + 1.0)
+	var outline: PackedVector2Array = p_room["outline"]
+	for i in outline.size():
+		var hit: Variant = Geometry2D.segment_intersects_segment(center, far, outline[i], outline[(i + 1) % outline.size()])
+		if hit != null:
+			return center.distance_to(hit)
+	return p_room["radius"]
+
+
+static func _start_room(p_rng: RandomNumberGenerator, p_layout: Layout, p_type: Resource, p_state: Dictionary) -> Dictionary:
+	var room := _new_room(p_layout, p_type, p_rng.randi_range(0, p_layout.level_count - 1), p_rng)
+	var footprint: float = p_layout.params["footprint_m"]
+	var inset: float = room["radius"] + 1.0
+	var along := p_rng.randf_range(inset, footprint - inset)
+	var side := p_rng.randi_range(0, 3)
+	var center: Vector2 = [Vector2(along, inset), Vector2(footprint - inset, along),
+			Vector2(along, footprint - inset), Vector2(inset, along)][side]
+	_move_room(room, center, p_type.cell_size_m)
+	p_state["heading"][0] = (Vector2.ONE * footprint * 0.5 - center).angle()
+	return room
+
+
+## Pairs close enough (flat) or far enough (one level apart) for a corridor.
+static func _loop_candidates(p_layout: Layout, p_type: Resource) -> Array:
 	var joined := {}
 	for c in p_layout.corridors:
 		joined[Vector2i(mini(c["a"], c["b"]), maxi(c["a"], c["b"]))] = true
+	var run := p_layout.level_height_m / tan(deg_to_rad(p_type.ramp_max_slope_deg))
+	var candidates: Array = []
 	for i in p_layout.rooms.size():
 		for j in range(i + 1, p_layout.rooms.size()):
 			if joined.has(Vector2i(i, j)):
 				continue
-			var delta: Vector2i = p_layout.rooms[j]["cell"] - p_layout.rooms[i]["cell"]
-			var climb: int = absi(p_layout.rooms[j]["level"] - p_layout.rooms[i]["level"])
-			if (climb == 0 and FLAT_MOVES.has(delta)) or (climb == 1 and RAMP_MOVES.has(delta)):
-				candidates.append(Vector2i(i, j))
-	RngStreams.shuffle(candidates, p_rng)
-	var wanted := maxi(1, roundi(room_total * p_type.loop_ratio))
-	var added := 0
-	for edge: Vector2i in candidates:
-		if added >= wanted:
-			break
-		var corridor := _try_corridor(p_layout, p_type, state, p_layout.rooms[edge.x], p_layout.rooms[edge.y], p_rng, true)
-		if corridor.is_empty():
-			continue
-		p_layout.corridors.append(corridor)
-		var farthest: float = walk_distances(p_layout)["room_dist"].max()
-		if farthest < lo:
-			p_layout.corridors.pop_back()
-			continue
-		_keep_corridor(p_layout, state, corridor)
-		added += 1
-	if added == 0:
-		return "no_loop"
-
-	for corridor in p_layout.corridors:
-		p_layout.rooms[corridor["a"]]["degree"] += 1
-		p_layout.rooms[corridor["b"]]["degree"] += 1
-
-	var walk := walk_distances(p_layout)
-	var dist: Array = walk["room_dist"]
-	var farthest: float = dist.max()
-	if farthest < lo or farthest > hi:
-		return "path_length"
-	p_layout.objective_id = dist.find(farthest)
-	p_layout.path_length_m = farthest
-	p_layout.main_route.assign(walk["routes"][p_layout.objective_id])
-
-	var per_level := PackedInt32Array()
-	per_level.resize(levels)
-	for room in p_layout.rooms:
-		per_level[room["level"]] += 1
-	for count in per_level:
-		if count < 2:
-			return "level_unused"
-	if levels > 1 and crossings(p_layout) == 0:
-		return "no_crossing"
-
-	var pockets := 0
-	for room in p_layout.rooms:
-		room["pocket"] = room["degree"] == 1 and room["id"] != p_layout.entrance_id and room["id"] != p_layout.objective_id
-		pockets += int(room["pocket"])
-	if pockets == 0:
-		return "no_side_pocket"
-	p_layout.roof_noise_seed = p_rng.randi() & 0x7fffffff
-	_place_ledges(p_layout, p_rng)
-	return ""
-
-
-static func _new_room(p_layout: Layout, p_type: Resource, p_state: Dictionary, p_cell: Vector2i, p_level: int,
-		p_rng: RandomNumberGenerator) -> Dictionary:
-	var jitter := Vector2(p_rng.randf_range(-p_type.room_jitter_m, p_type.room_jitter_m),
-			p_rng.randf_range(-p_type.room_jitter_m, p_type.room_jitter_m))
-	var center: Vector2 = (Vector2(p_cell) + Vector2(0.5, 0.5)) * p_type.cell_size_m + Vector2.ONE * p_state["margin"] + jitter
-	var radius := p_rng.randf_range(p_type.chamber_radius_min_m, p_type.chamber_radius_max_m)
-	return make_room(p_layout.rooms.size(), p_level, p_cell, center, radius, p_layout.level_height_m, p_rng)
+			var a: Dictionary = p_layout.rooms[i]
+			var b: Dictionary = p_layout.rooms[j]
+			var apart: float = (a["center"] as Vector2).distance_to(b["center"])
+			var climb: int = absi(b["level"] - a["level"])
+			if climb == 0:
+				var angle := ((b["center"] as Vector2) - (a["center"] as Vector2)).angle()
+				var gap := apart - reach(a, angle) - reach(b, angle + PI)
+				if gap >= p_type.rock_gap_m and gap <= p_type.flat_gap_m.y + p_type.loop_extra_gap_m:
+					candidates.append(Vector2i(i, j))
+			elif climb == 1:
+				var least: float = a["radius"] + b["radius"] + p_type.chamber_corridor_width_m + run
+				if apart >= least - 3.0 and apart <= least + run * 0.5:
+					candidates.append(Vector2i(i, j))
+	return candidates
 
 
 ## A corridor that winds, bends gently, fits and leaves both rooms clear of
@@ -531,7 +540,8 @@ static func _try_corridor(p_layout: Layout, p_type: Resource, p_state: Dictionar
 		var line := winding_line(p_a["center"], p_b["center"], p_rng)
 		if wind_amplitude(line) < MIN_WIND_M or bend_radius(line) < MIN_BEND_RADIUS_M:
 			continue
-		var corridor := make_corridor(p_a, p_b, line, p_type.chamber_corridor_width_m, p_type.ramp_max_slope_deg, p_loop)
+		var corridor := make_corridor(p_a, p_b, line, p_type.chamber_corridor_width_m, p_type.ramp_max_slope_deg,
+				p_loop, false)
 		if corridor.is_empty():
 			continue
 		var clear := true
@@ -540,6 +550,7 @@ static func _try_corridor(p_layout: Layout, p_type: Resource, p_state: Dictionar
 			for other: float in p_state["angles"].get(room["id"], []):
 				clear = clear and absf(angle_difference(angle, other)) >= DOOR_ANGLE
 		if clear and _fits(p_state["hash"], _discs(corridor, p_layout.rooms), p_layout.rooms, p_type.rock_gap_m):
+			corridor["length"] = corridor_length(corridor)
 			return corridor
 	return {}
 
@@ -553,34 +564,40 @@ static func _keep_corridor(p_layout: Layout, p_state: Dictionary, p_corridor: Di
 
 
 ## Adds one room joined to p_from whose walk grows by at most p_max_added and
-## ends no farther than p_max_dist. Emptier levels are tried first.
+## ends no farther than p_max_dist. Emptier levels are tried first, and now and
+## then (stack_bias) places over or under another room, where a ledge may open.
 static func _grow(p_layout: Layout, p_type: Resource, p_state: Dictionary, p_from: int,
 		p_rng: RandomNumberGenerator, p_max_added: float, p_max_dist: float) -> bool:
 	var from: Dictionary = p_layout.rooms[p_from]
-	var levels := p_layout.level_count
-	var per_level := PackedInt32Array()
-	per_level.resize(levels)
-	for room in p_layout.rooms:
-		per_level[room["level"]] += 1
+	var footprint: float = p_layout.params["footprint_m"]
+	var run := p_layout.level_height_m / tan(deg_to_rad(p_type.ramp_max_slope_deg))
 	var options: Array = []
-	for step: int in [0, 1, -1]:
-		var level: int = from["level"] + step
-		if level < 0 or level >= levels:
-			continue
-		for move: Vector2i in (FLAT_MOVES if step == 0 else RAMP_MOVES):
-			var cell: Vector2i = from["cell"] + move
-			if cell.x < 0 or cell.y < 0 or cell.x >= p_state["grid"] or cell.y >= p_state["grid"] \
-					or p_state["used"].has(Vector3i(cell.x, cell.y, level)):
-				continue
-			# Weighted shuffle: flat moves are commoner, empty levels pull.
-			var weight := (1.0 if step == 0 else 0.3 * FLAT_MOVES.size() / RAMP_MOVES.size() * 2.0) / (1.0 + per_level[level])
-			options.append([pow(p_rng.randf(), 1.0 / weight), cell, level])
-	options.sort_custom(func(a: Array, b: Array) -> bool: return a[0] > b[0])
-	for option: Array in options:
+	for step: int in Graph.level_steps(p_layout, p_from, p_type.grow_tries, p_rng):
+		var room := _new_room(p_layout, p_type, from["level"] + step, p_rng)
+		var angle: float = p_state["heading"][p_from] + p_rng.randf_range(-p_type.grow_turn_rad, p_type.grow_turn_rad)
+		var apart: float
+		if step == 0:
+			apart = reach(from, angle) + reach(room, angle + PI) + p_rng.randf_range(p_type.flat_gap_m.x, p_type.flat_gap_m.y)
+		else:
+			# The ramp runs between the two rooms' farthest points.
+			apart = from["radius"] + room["radius"] + p_type.chamber_corridor_width_m + run * p_rng.randf_range(1.0, 1.2)
 		# Cheap bound first: the walk is at least the straight line.
-		var room := _new_room(p_layout, p_type, p_state, option[1], option[2], p_rng)
-		if (room["center"] as Vector2).distance_to(from["center"]) > p_max_added:
+		if apart > p_max_added:
 			continue
+		var center: Vector2 = from["center"] + Vector2.from_angle(angle) * apart
+		var margin: float = room["radius"]
+		if center.x < margin or center.y < margin or center.x > footprint - margin or center.y > footprint - margin:
+			continue
+		options.append([room, angle, center])
+	if p_layout.level_count > 1 and p_rng.randf() < p_type.stack_bias:
+		var stacked: Array = []
+		var rest: Array = []
+		for option: Array in options:
+			(stacked if _stacks(p_layout, option[0], option[2]) else rest).append(option)
+		options = stacked + rest
+	for option: Array in options:
+		var room: Dictionary = option[0]
+		_move_room(room, option[2], p_type.cell_size_m)
 		var discs := _discs(room, p_layout.rooms)
 		p_layout.rooms.append(room)
 		if _fits(p_state["hash"], discs, p_layout.rooms, p_type.rock_gap_m):
@@ -589,10 +606,10 @@ static func _grow(p_layout: Layout, p_type: Resource, p_state: Dictionary, p_fro
 			# against itself, which _fits handles once the room is stored.
 			if not corridor.is_empty():
 				p_layout.corridors.append(corridor)
-				var dist: float = walk_distances(p_layout)["room_dist"][room["id"]]
-				var base: float = walk_distances(p_layout)["room_dist"][p_from]
-				if dist - base <= p_max_added and dist <= p_max_dist:
-					p_state["used"][Vector3i(room["cell"].x, room["cell"].y, room["level"])] = room["id"]
+				var dists: Array = walk_distances(p_layout)["room_dist"]
+				var dist: float = dists[room["id"]]
+				if dist - dists[p_from] <= p_max_added and dist <= p_max_dist:
+					p_state["heading"][room["id"]] = option[1]
 					_store(p_state["hash"], discs)
 					_keep_corridor(p_layout, p_state, corridor)
 					return true
@@ -601,24 +618,42 @@ static func _grow(p_layout: Layout, p_type: Resource, p_state: Dictionary, p_fro
 	return false
 
 
-## Openings in a floor over a lower chamber, clear of the walking lines.
+## True if p_room, moved to p_center, would lie over or under another room
+## closely enough for a ledge between them.
+static func _stacks(p_layout: Layout, p_room: Dictionary, p_center: Vector2) -> bool:
+	for other in p_layout.rooms:
+		if absi(other["level"] - p_room["level"]) == 1 \
+				and p_center.distance_to(other["center"]) <= other["radius"] + p_room["radius"] - 6.5:
+			return true
+	return false
+
+
+## Openings in a floor over a lower chamber, clear of the walking lines. A map
+## keeps one of the places found, now and then two or three: as many per map as
+## the grid layout had (0.6-0.9 on average with more than one level).
 static func _place_ledges(p_layout: Layout, p_rng: RandomNumberGenerator) -> void:
+	var found: Array = []
 	for upper in p_layout.rooms:
 		if upper["id"] == p_layout.entrance_id or upper["id"] == p_layout.objective_id:
 			continue
 		for lower in p_layout.rooms:
 			if lower["level"] != upper["level"] - 1 \
-					or (upper["center"] as Vector2).distance_to(lower["center"]) > upper["radius"] + lower["radius"] - 4.0:
+					or (upper["center"] as Vector2).distance_to(lower["center"]) > upper["radius"] + lower["radius"] - 2.0:
 				continue
 			var hole := _find_hole(p_layout, upper, lower, p_rng)
 			if not hole.is_empty():
-				p_layout.ledges.append({"upper": upper["id"], "lower": lower["id"], "hole": hole})
+				found.append({"upper": upper["id"], "lower": lower["id"], "hole": hole})
 				break
+	RngStreams.shuffle(found, p_rng)
+	var draw := p_rng.randf()
+	var keep := 3 if draw < 0.05 else (2 if draw < 0.2 else 1)
+	for ledge: Dictionary in found.slice(0, keep):
+		p_layout.ledges.append(ledge)
 
 
 static func _find_hole(p_layout: Layout, p_upper: Dictionary, p_lower: Dictionary, p_rng: RandomNumberGenerator) -> PackedVector2Array:
 	var center: Vector2 = p_upper["center"]
-	for attempt in 40:
+	for attempt in 400:
 		var at := center + Vector2.from_angle(p_rng.randf() * TAU) * p_rng.randf_range(HOLE_RADIUS_M + 1.0, p_upper["radius"])
 		if inside_by(at, p_upper["outline"]) < HOLE_RADIUS_M + 1.0 or inside_by(at, p_lower["outline"]) < HOLE_RADIUS_M + 1.0:
 			continue
@@ -655,8 +690,32 @@ static func _near_hole(p_layout: Layout, p_pos: Vector2, p_level: int) -> bool:
 	return false
 
 
+## True inside a pillar or the like (castle layouts).
+static func _blocked(p_layout: Layout, p_pos: Vector2, p_level: int) -> bool:
+	for obstacle: Dictionary in p_layout.obstacles:
+		if obstacle["level"] == p_level and p_pos.distance_to(obstacle["pos"]) < obstacle["radius"] + 0.5:
+			return true
+	return false
+
+
+## Pre-placed groups for this layout: one per group_area_m2 of room floor
+## outside the entrance room.
+static func group_total(p_layout: Layout, p_type: Resource) -> int:
+	var area := 0.0
+	for room: Dictionary in p_layout.rooms:
+		if room["id"] == p_layout.entrance_id:
+			continue
+		var outline: PackedVector2Array = room["outline"]
+		var sum := 0.0
+		for i in outline.size():
+			sum += outline[i].cross(outline[(i + 1) % outline.size()])
+		area += absf(sum) * 0.5
+	return maxi(1, roundi(area / lerpf(p_type.group_area_m2.x, p_type.group_area_m2.y, p_layout.params["difficulty"])))
+
+
 static func _spawn_ok(p_layout: Layout, p_type: Resource, p_pos: Vector2, p_level: int) -> bool:
 	return p_layout.is_spawn_allowed_on(p_pos, p_level) and not _near_hole(p_layout, p_pos, p_level) \
+			and not _blocked(p_layout, p_pos, p_level) \
 			and p_pos.distance_to(p_layout.player_start()) > p_type.spawn_exclusion_radius_m + 0.01
 
 
@@ -750,6 +809,11 @@ static func _place_population(p_layout: Layout, p_type: Resource, p_rng: RandomN
 			var edge := p_rng.randi_range(0, outline.size() - 1)
 			var on := outline[edge].lerp(outline[(edge + 1) % outline.size()], p_rng.randf())
 			var pos := on.move_toward(room["center"], WALL_MARGIN_M)
+			# A rectangular (castle) room: a diagonal step from near a corner
+			# would end against the side wall.
+			if room.has("cells"):
+				var inner: Rect2 = (room["rect"] as Rect2).grow(-WALL_MARGIN_M)
+				pos = pos.clamp(inner.position, inner.end)
 			if _spawn_ok(p_layout, p_type, pos, room["level"]):
 				p_layout.wave_spawns.append({"pos": pos, "room": room["id"], "level": room["level"]})
 	return ""
@@ -779,7 +843,7 @@ static func _place_remains(p_layout: Layout, p_type: Resource, p_rng: RandomNumb
 		var spot := {"room": id}
 		var pos := _sample(p_layout, spot, p_rng)
 		for attempt in 20:
-			if not _near_hole(p_layout, pos, level):
+			if not _near_hole(p_layout, pos, level) and not _blocked(p_layout, pos, level):
 				break
 			pos = _sample(p_layout, spot, p_rng)
 		p_layout.remains.append({"pos": pos, "room": id, "level": level, "where": queue[1]})

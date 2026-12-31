@@ -8,9 +8,11 @@ extends SceneTree
 const Generator := preload("res://scripts/dungeon/multi_generator.gd")
 const Layout := preload("res://scripts/dungeon/multi_layout.gd")
 const DIFFICULTIES: Array[float] = [0.0, 0.25, 0.5, 0.75, 1.0]
-## Expected rooms / groups / grid / footprint / path target / levels.
-const EXPECTED := [[10, 8, 4, 100, 150, 1], [14, 11, 5, 120, 187.5, 2], [17, 13, 6, 140, 225, 3],
-		[21, 16, 7, 160, 262.5, 4], [24, 18, 8, 180, 300, 4]]
+## Expected rooms / path target / levels.
+const EXPECTED := [[15, 150, 1], [19, 187.5, 2], [23, 225, 3], [26, 262.5, 4], [30, 300, 4]]
+## Flat corridors, door to door: half the 10.0 m median of the grid layout this
+## replaced, within 1 m.
+const FLAT_MEDIAN_M := 5.0
 
 var passed := 0
 var failed := 0
@@ -65,8 +67,8 @@ func test_failure_is_explicit() -> bool:
 func _test_difficulty(p_index: int, p_first: int, p_seeds: int) -> bool:
 	var d := DIFFICULTIES[p_index]
 	var expected: Array = EXPECTED[p_index]
-	var target: float = expected[4]
-	var levels: int = expected[5]
+	var target: float = expected[1]
+	var levels: int = expected[2]
 	var attempts: Array[int] = []
 	var lengths: Array[float] = []
 	var digests := {}
@@ -79,6 +81,8 @@ func _test_difficulty(p_index: int, p_first: int, p_seeds: int) -> bool:
 	var crossing_min := 1000000
 	var elapsed := 0
 	var slowest := 0
+	var flat: Array[float] = []
+	var sizes_seen: Array[float] = []
 	for s in range(p_first, p_first + p_seeds):
 		var tag := "d=%.2f seed=%d" % [d, s]
 		var before := Time.get_ticks_msec()
@@ -99,7 +103,7 @@ func _test_difficulty(p_index: int, p_first: int, p_seeds: int) -> bool:
 		lengths.append(layout.path_length_m / target)
 
 		_check(layout.rooms.size() == expected[0], tag + " room count")
-		_check(layout.groups.size() == expected[1], tag + " group count")
+		_check(layout.groups.size() == Generator.group_total(layout, cave), tag + " group count follows the floor area")
 		_check(layout.level_count == levels, tag + " level count")
 		var used := {}
 		var chambers := true
@@ -111,7 +115,9 @@ func _test_difficulty(p_index: int, p_first: int, p_seeds: int) -> bool:
 				var r := p.distance_to(room["center"])
 				low = minf(low, r)
 				high = maxf(high, r)
-			chambers = chambers and room["floor_y"] == room["level"] * 8.0 and low >= 3.5 and high <= 10.0 \
+			sizes_seen.append(room["size"])
+			chambers = chambers and room["floor_y"] == room["level"] * 8.0 and room["size"] >= 5.0 and room["size"] <= 9.0 \
+					and low >= 0.6 * room["size"] and high <= 1.45 * room["size"] \
 					and high - low > 0.5 and not Geometry2D.triangulate_polygon(room["outline"]).is_empty()
 		_check(used.size() == levels, tag + " every level used")
 		_check(chambers, tag + " irregular simple chambers on their level")
@@ -135,6 +141,8 @@ func _test_difficulty(p_index: int, p_first: int, p_seeds: int) -> bool:
 				var slope := rad_to_deg(atan2(absf(path[i].y - path[i - 1].y), run))
 				steepest = maxf(steepest, slope)
 			ramps += int(c["ramp"])
+			if not c["ramp"]:
+				flat.append(c["length"])
 		_check(winding, tag + " every corridor winds, no tight bends")
 		_check(wide, tag + " clear width >= 3.5 m")
 		_check(ramps_ok, tag + " corridor ends on their floors; ramps join adjacent levels")
@@ -196,6 +204,12 @@ func _test_difficulty(p_index: int, p_first: int, p_seeds: int) -> bool:
 	_check(digests.size() == p_seeds, "d=%.2f seeds give distinct layouts (%d/%d)" % [d, digests.size(), p_seeds])
 	attempts.sort()
 	lengths.sort()
+	flat.sort()
+	sizes_seen.sort()
+	var median := flat[flat.size() / 2]
+	_check(absf(median - FLAT_MEDIAN_M) <= 1.0, "d=%.2f flat corridor median %.2f m" % [d, median])
+	print("d=%.2f flat corridor m %.1f / %.1f / %.1f (min median max), room size m %.1f / %.1f / %.1f" % [d, flat[0], median,
+			flat[-1], sizes_seen[0], sizes_seen[sizes_seen.size() / 2], sizes_seen[-1]])
 	print("d=%.2f levels %d: %d seeds, attempts median %d max %d, path/target %.3f..%.3f, min spawn-start %.2f m, ramps %.1f per map, steepest centre line %.1f deg, min crossing pieces %d, ledges %.1f per map (%d/%d maps), mean %d ms, slowest %d ms, digest %s"
 			% [d, levels, p_seeds, attempts[attempts.size() / 2], attempts[-1], lengths[0], lengths[-1], min_start,
 			ramps / float(p_seeds), steepest, crossing_min, ledge_count / float(p_seeds), ledged, p_seeds, elapsed / p_seeds, slowest, total.sha256_text().left(12)])

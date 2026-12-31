@@ -1,6 +1,6 @@
 # Deferred and revisit later
 
-**Version:** 0.2 · **Updated:** 2026-12-29 · [GDD](GDD.md) · [Gameplay](#gameplay-and-scope) · [Player model](#player-model-and-animation) · [Testing](#testing-and-performance) · [Cave](#cave-construction-and-look)
+**Version:** 0.4 · **Updated:** 2026-12-31 · [GDD](GDD.md) · [Gameplay](#gameplay-and-scope) · [Player model](#player-model-and-animation) · [Testing](#testing-and-performance) · [Cave](#cave-construction-and-look)
 
 Things already noticed that are to be revisited or added later. Nothing here is a new decision. Remove a row once it is done or decided, and record decisions in the [GDD](GDD.md#decisions).
 
@@ -52,3 +52,49 @@ Animation advice has been given but **not applied**.
 | Unlit rock faces render pure black and can read as holes | Follows from torch-only light | Next cave look pass | [cave_rock.gdshader](../../assets/materials/cave_rock.gdshader), [light-state visual contract](visual-direction.md#light-state-visual-contract) |
 | Ledge openings are plain hexagons and hard to see from the floor | Rim dressing not built; [floor-edge readability](features/dungeon-crawl/design.md) is a requirement | Playtest or next cave look pass | [multi_builder.gd](../../scripts/dungeon/multi_builder.gd) |
 | Old single-level dungeon scripts and tests are unused | Kept until the user says to delete | The user confirms | [dungeon_builder.gd](../../scripts/dungeon/dungeon_builder.gd) |
+
+### Known cave smoke failures
+
+Recorded 2026-12-30, status: **deferred**. The cave smoke run passes 148 of 150; these two are the failures.
+
+| What | Why deferred | Revisit when | Affects |
+|---|---|---|---|
+| 2026-12-30, deferred. Difficulty 0.5, seed 2: the player gets stuck on the walk back, where the navmesh path runs close to a bulging wall | A tighter navmesh setting fixed this map but broke the navmesh on whole maps, so it was reverted. Possible direction (untested): keep walls further from the navmesh path | Not set | [cave_level_smoke.gd](../../tests/cave_level_smoke.gd), [cave_walls.gd](../../scripts/dungeon/cave_walls.gd) |
+| 2026-12-30, deferred. Difficulty 0.5, seed 18: one ray in 30,000 passes exactly along an edge inside a single wall mesh | Physics precision; snapping cannot fix it. Possible direction (untested): one merged collision mesh | Not set | [cave_level_smoke.gd](../../tests/cave_level_smoke.gd), [cave_walls.gd](../../scripts/dungeon/cave_walls.gd) |
+
+**Accepted, no action (2026-12-30):** cave load time is up 17% at the median against the committed baseline (2.73 s → 3.20 s; mean 2.92 → 3.05 s), measured on a busy machine. The user accepted it; the loading screen covers it.
+
+### Cave stuck spots
+
+Recorded 2026-12-31, status: **deferred** to a separate later task. Room-tour testing (every room, plus the objective and back, with real key input) found stalls on the maps below. Layouts differ between the two versions and current maps have more rooms, so the same seed is not the same map.
+
+| Version | Maps with stalls | Failing maps (difficulty, seed) |
+|---|---|---|
+| Current | 6 of 49 | 0.5, 2; 0.25, 301; 0.25, 307; 0.75, 401; 1.0, 501; 1.0, 502 |
+| HEAD (committed) | 4 of 64 | 0.5, 18; 0.5, 33; 1.0, 505; 1.0, 507 |
+
+- Difficulty 0.75, seed 401 also fails the walk back in [cave_level_smoke.gd](../../tests/cave_level_smoke.gd).
+- Jumping frees the player at the one spot checked (difficulty 1.0, seed 501), where the player wedges between two wall facets.
+
+### Cave look not verified visually
+
+Recorded 2026-12-31: the user chose to skip the before/after cave screenshots. The environment and light count are unchanged, but wall, rock and ledge-rim geometry code changed, so the cave look is **unverified** visually.
+
+### Enemy density
+
+Recorded 2026-12-31: the user chose **per room floor** as the meaning of "same enemies per floor area". Cave density per room floor is within 2% of HEAD. Counting corridor floor too it is about 20% higher, and a difficulty 0.5 map has 82.8 group members instead of 58.7 (+41%) for the same walk time.
+
+### Castle enemy values
+
+Recorded 2026-12-31: the castle's enemy values in [castle.tres](../../resources/dungeon/castle.tres) are placeholders equal to the cave's. Group count follows room floor area, so the castle has more groups. Revisit when the castle is played with real enemies.
+
+### Known castle seal failures
+
+Recorded 2026-12-31, status: **accepted, no action**. In each, one test ray passes within 0.03 mm of an edge shared by two triangles; there is no real gap.
+
+| What | Failing maps (difficulty, seed) | Affects |
+|---|---|---|
+| 4 build/seal checks (30 seeds at each of 5 difficulties): one back face each. 758 checks pass | 0.75, 8; 0.75, 13; 1.0, 10; 1.0, 19 | [multi_build_test.gd](../../tests/multi_build_test.gd), [castle_builder.gd](../../scripts/dungeon/castle/castle_builder.gd) |
+| 1 castle smoke map: one ray in 30,000 sees a surface from behind | 1.0, 12 | [cave_level_smoke.gd](../../tests/cave_level_smoke.gd), [castle_builder.gd](../../scripts/dungeon/castle/castle_builder.gd) |
+
+Castle seeds 20 and 21 are also accepted single-ray failures (recorded 2026-12-31; difficulty and test not given here).

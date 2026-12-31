@@ -45,6 +45,15 @@ const DOOR_FULL_M := 3.8
 const SPOT_CLEAR_M := 0.75
 ## How far the wall keeps in front of the backing.
 const BACKING_GAP_M := 0.04
+## Multi-level caves: every mesh and collider vertex sits on this grid, so
+## triangles that meet share exact corners and no ray slips between them. A power
+## of two, so the values are exact in floats.
+const SNAP_M := 1.0 / 1024.0
+## Multi-level caves: two walls back to back share the rock between them, so
+## neither recesses more than half of it (less this) and they never cross.
+const RIB_MARGIN_M := 0.02
+## How far behind a column the wall on the other side of the rock is looked for.
+const RIB_REACH_M := 1.2
 ## Steepest overhang or ledge, metres out per metre up. Keeps every face too
 ## steep to stand on.
 const MAX_SLOPE := 0.85
@@ -390,12 +399,44 @@ func _average(p_values: PackedFloat32Array, p_radius: int) -> PackedFloat32Array
 
 # --- displacement -----------------------------------------------------------
 
+## Per column: how far behind its base point the wall may go. INF except where
+## another wall of the same floor stands back to back with it.
+func _recess_limits() -> PackedFloat32Array:
+	var count := base.size()
+	var limit := PackedFloat32Array()
+	limit.resize(count)
+	limit.fill(INF)
+	if _heights.is_empty():
+		return limit
+	var cells := {}
+	for k in count:
+		var key := Vector2i((base[k] / RIB_REACH_M).floor())
+		if not cells.has(key):
+			cells[key] = []
+		(cells[key] as Array).append(k)
+	for k in count:
+		var at := base[k]
+		var into := -normal[k]
+		var key := Vector2i((at / RIB_REACH_M).floor())
+		for dy in range(-1, 2):
+			for dx in range(-1, 2):
+				for j: int in cells.get(key + Vector2i(dx, dy), []):
+					if normal[j].dot(into) < 0.3 or absf(floor_y[j] - floor_y[k]) > 4.0:
+						continue
+					var rel := base[j] - at
+					var thick := rel.dot(into)
+					if thick > -0.3 and thick < RIB_REACH_M and absf(rel.dot(into.orthogonal())) < 0.6:
+						limit[k] = minf(limit[k], maxf(0.0, thick * 0.5 - RIB_MARGIN_M))
+	return _minimum(limit, 2)
+
+
 func _displace(p_layout: Layout, p_limit: PackedFloat32Array, p_past: PackedFloat32Array) -> void:
 	var rng := RngStreams.make(p_layout.seed_value, STREAM)
 	var warp := _noise(rng, 0.17)
 	var large := _noise(rng, 0.2)
 	var small := _noise(rng, 0.75)
 	var count := base.size()
+	var recess := _recess_limits()
 	offsets.resize(count * ROW_COUNT)
 	vertices.resize(count * ROW_COUNT)
 	floor_y.resize(count)
@@ -472,6 +513,8 @@ func _displace(p_layout: Layout, p_limit: PackedFloat32Array, p_past: PackedFloa
 		offsets[k * ROW_COUNT] = offsets[k * ROW_COUNT + 2] - 0.05
 		offsets[k * ROW_COUNT + 1] = offsets[k * ROW_COUNT + 2] - 0.05
 		for r in ROW_COUNT:
+			# Never forward past the floor edge, however thin the rock.
+			offsets[k * ROW_COUNT + r] = maxf(offsets[k * ROW_COUNT + r], minf(-recess[k], -p_past[k]))
 			var xz := at + n * offsets[k * ROW_COUNT + r]
 			vertices[k * ROW_COUNT + r] = Vector3(xz.x, ground + heights[r], xz.y)
 
@@ -491,6 +534,10 @@ func _displace(p_layout: Layout, p_limit: PackedFloat32Array, p_past: PackedFloa
 		for r in ROW_COUNT:
 			var v := k * ROW_COUNT + r
 			proxy[v] = vertices[v] - Vector3(normal[k].x, 0.0, normal[k].y) * maxf(tiers[v], 0.0)
+	if not _heights.is_empty():
+		for v in vertices.size():
+			vertices[v] = vertices[v].snapped(Vector3.ONE * SNAP_M)
+			proxy[v] = proxy[v].snapped(Vector3.ONE * SNAP_M)
 
 
 ## Offset of the massing tier at a wall height (0 below TIER_START_M).

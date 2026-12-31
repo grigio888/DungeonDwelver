@@ -8,7 +8,6 @@ extends Node3D
 
 const Cave := preload("res://scripts/dungeon/multi_cave.gd")
 const Layout := preload("res://scripts/dungeon/multi_layout.gd")
-const Builder := preload("res://scripts/dungeon/multi_builder.gd")
 const Decals := preload("res://scripts/dungeon/cave_decals.gd")
 const Fog := preload("res://scripts/dungeon/cave_fog.gd")
 const Quality := preload("res://scripts/dungeon/cave_quality.gd")
@@ -32,7 +31,8 @@ const COVER_FRAMES := 2
 
 var terrain: Object = null
 var layout: Layout
-var builder: Builder
+## multi_builder.gd here; a subclass may build something else.
+var builder: Node3D
 var last_error := ""
 var steam_deck := false
 var torch_visuals: Node
@@ -52,7 +52,7 @@ func _ready() -> void:
 	torch_visuals.name = "TorchVisuals"
 	torch_visuals.flicker_amplitude = flicker_amplitude
 	add_child(torch_visuals)
-	cave_camera = CaveCamera.new()
+	cave_camera = _new_camera()
 	cave_camera.name = "CaveCamera"
 	cave_camera.attach(player)
 	add_child(cave_camera)
@@ -82,6 +82,25 @@ func _input(p_event: InputEvent) -> void:
 				get_tree().quit()
 
 
+# --- what another dungeon type overrides (castle_level.gd) --------------------
+
+func _noun() -> String:
+	return "cave"
+
+
+func _new_camera() -> Node:
+	return CaveCamera.new()
+
+
+func _create(p_on_stage: Callable) -> Dictionary:
+	return Cave.create(self, seed, dungeon_type, difficulty, p_on_stage)
+
+
+func _dress_level() -> void:
+	builder.add_child(Decals.build(seed, builder))
+	builder.add_child(Fog.build(layout))
+
+
 ## regenerate() behind the loading screen. The player is out of the tree's
 ## processing and physics until the cave is there.
 func _load() -> void:
@@ -90,7 +109,7 @@ func _load() -> void:
 	var view := get_viewport()
 	# Nothing to see in 3D until the cave is whole.
 	view.disable_3d = true
-	loading_screen.open(seed, difficulty)
+	loading_screen.open(seed, difficulty, "Descending into the %s" % _noun())
 	for i in COVER_FRAMES:
 		await get_tree().process_frame
 	regenerate()
@@ -112,7 +131,7 @@ func regenerate() -> void:
 		builder.queue_free()
 		builder = null
 	var on_stage := loading_screen.advance if loading else Callable()
-	var result := Cave.create(self, seed, dungeon_type, difficulty, on_stage)
+	var result := _create(on_stage)
 	layout = result["layout"]
 	builder = result["builder"]
 	last_error = result["error"]
@@ -122,8 +141,7 @@ func regenerate() -> void:
 		player.gravity_enabled = false
 		return
 	player.gravity_enabled = true
-	builder.add_child(Decals.build(seed, builder))
-	builder.add_child(Fog.build(layout))
+	_dress_level()
 	if loading:
 		loading_screen.advance("decals")
 	var t := Time.get_ticks_usec()
@@ -144,5 +162,5 @@ func regenerate() -> void:
 	var summary := "seed %d   difficulty %.2f   levels %d   rooms %d   groups %d (%d enemies)   path %.0f m (%.0f s)" % [
 			seed, layout.params["difficulty"], layout.level_count, layout.rooms.size(), layout.groups.size(),
 			layout.member_count(), layout.path_length_m, layout.path_length_m / player.config.walk_speed_mps]
-	info.text = summary + "\nWASD move   Shift sprint   Space jump   LMB attack   L torch   R new cave   F8 quit"
-	print("[cave] %s   attempt %d   build ms %s" % [summary, layout.attempt + 1, builder.timings])
+	info.text = summary + "\nWASD move   Shift sprint   Space jump   LMB attack   L torch   R new %s   F8 quit" % _noun()
+	print("[%s] %s   attempt %d   build ms %s" % [_noun(), summary, layout.attempt + 1, builder.timings])

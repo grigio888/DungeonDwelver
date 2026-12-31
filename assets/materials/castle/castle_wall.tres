@@ -1,0 +1,15 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/materials/castle/castle_stone.gdshader" id="1_stone"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_stone")
+shader_parameter/albedo_color = Color(1, 1, 1, 1)
+shader_parameter/mortar_enabled = false
+shader_parameter/roughness_stone = 0.92
+shader_parameter/roughness_mortar = 1.0
+shader_parameter/specular_amount = 0.3
+shader_parameter/tri_sharpness = 4.0
+shader_parameter/ao_light_affect = 0.6
+shader_parameter/masks_enabled = false

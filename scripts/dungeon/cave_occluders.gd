@@ -6,14 +6,16 @@ extends RefCounted
 ## Rocks, markers and stubs are not occluders (they are only ever culled).
 ## Visual only: no collision, no navmesh input.
 
-const Builder := preload("res://scripts/dungeon/multi_builder.gd")
-
 
 ## Returns an "Occluders" node. The caller adds it under p_builder.
-static func build(p_builder: Builder) -> Node3D:
+## p_builder: multi_builder.gd or castle_builder.gd.
+static func build(p_builder: Node3D) -> Node3D:
 	var root := Node3D.new()
 	root.name = "Occluders"
 	for kind: String in p_builder.faces:
+		# Castle stair ramps and wall guards are not seen; the cave has none.
+		if kind == "ramp" or kind == "guard":
+			continue
 		var faces: PackedVector3Array = p_builder.faces[kind]
 		var indices := PackedInt32Array()
 		indices.resize(faces.size())

@@ -1,9 +1,9 @@
 # Grimm Delve — Game Design Document
 
-**Version:** 0.11 · **Updated:** 2026-12-29 · [Features](#feature-index) · [Decisions](#decisions) · [Change log](#change-log)
+**Version:** 0.13 · **Updated:** 2026-12-31 · [Features](#feature-index) · [Decisions](#decisions) · [Change log](#change-log)
 
 ## Summary
-A dark fantasy medieval Grimm dungeon crawler in 3D over-the-shoulder third person, built in Godot 4.7 (Forward Plus). The player takes a quest from a lit tavern hub, descends into a dense dark cave carrying a light — the dark is impassable without one — and fights or sneaks past packed enemies using light and sound discipline. Taking the objective erupts the escape surge; dead adventurers' remains supply gear, and extraction feeds meta progression back at the hub. Runs generate from named per-system RNG streams (layout, waves, loot) so encounters are reproducible, and enemy density is the primary constraint every system budgets against.
+A dark fantasy medieval Grimm dungeon crawler in 3D over-the-shoulder third person, built in Godot 4.7 (Forward Plus). The player takes a quest from a lit tavern hub, descends into a dense dark cave or castle carrying a light — the dark is impassable without one — and fights or sneaks past packed enemies using light and sound discipline. Taking the objective erupts the escape surge; dead adventurers' remains supply gear, and extraction feeds meta progression back at the hub. Runs generate from named per-system RNG streams (layout, waves, loot) so encounters are reproducible, and enemy density is the primary constraint every system budgets against.
 
 | | |
 |---|---|
@@ -34,16 +34,16 @@ Hub (accept task) → dark 3D dungeon with light equipped
 - **Session and between sessions:** quest → delve → escape → extraction → hub and meta progression ([quest-loop](features/quest-loop/design.md)). Co-op is a later direction only (feature index); no mechanics are specified this round.
 
 ## Difficulty
-A run takes a seed, a dungeon type (only `cave` so far) and a difficulty from `0.0` to `1.0` (clamped). Values interpolate linearly, counts round to integers, and they live in the dungeon type resource (`resources/dungeon/cave.tres`).
+A run takes a seed, a dungeon type (`cave` or `castle`; each has its own scene, with no selection menu yet) and a difficulty from `0.0` to `1.0` (clamped). Values interpolate linearly, counts round to integers, and they live in the dungeon type resource (`resources/dungeon/cave.tres`, `castle.tres`).
 
 | Parameter | 0.0 | 0.5 | 1.0 |
 |---|---|---|---|
-| Rooms | 10 | 17 | 24 |
-| Footprint side | 100 m | 140 m | 180 m |
-| Levels (8 m apart) | 1 | 3 | 4 |
-| Entrance → objective at 5 m/s | 30 s | 45 s | 60 s |
+| Rooms: cave / castle | 15 / 18 | 23 / 23 | 30 / 30 |
+| Footprint side: cave / castle | 100 / 150 m | 140 / 210 m | 180 / 270 m |
+| Levels (8 m apart); a castle above 0.0 has at least 2 | 1 | 3 | 4 |
+| Entrance → objective at 5 m/s: cave / castle | 30 / 42 s (150 / 210 m) | 45 / 63 s (225 / 315 m) | 60 / 84 s (300 / 420 m) |
 | Overwhelm time | 60 s | 90 s | 120 s |
-| Pre-placed groups (3–6 enemies) | 8 | 13 | 18 |
+| Pre-placed groups (3–6 enemies), by room floor area: cave / castle | ≈12 / 37 | ≈18 / 46 | ≈23 / 58 |
 | Minor wave size | 2 | 3 | 4 |
 | Escape burst | 15 | 25 | 35 |
 | Awake caps, exploring / escaping | 40 / 80 | 40 / 80 | 40 / 80 |
@@ -54,7 +54,7 @@ Layouts are a room graph with loop routes and some dead ends; the entrance room 
 | Feature | Status | Scope | Summary | Docs |
 |---|---|---|---|---|
 | Quest loop | designed | MVP | Tavern board selects a task; completion is irreversible; quitting mid-run counts as abandonment | [design](features/quest-loop/design.md) |
-| Dungeon crawl | designed | MVP | Seeded dark cave with carried light; torch-optional extraction; light loss impairs sight without ending the run (D-001) | [design](features/dungeon-crawl/design.md) |
+| Dungeon crawl | designed | MVP | Seeded dark cave or castle with carried light; torch-optional extraction; light loss impairs sight without ending the run (D-001) | [design](features/dungeon-crawl/design.md) |
 | Wave director | designed | MVP | Pre-placed groups, minor periodic waves, and the sheddable-but-escalating post-objective escape surge (D-002) | [design](features/wave-director/design.md) |
 | Monster perception | designed | MVP | Archetype senses — spider hunts sound, dog both, goblin sight of a lit player — three-state model with intransitive counter-play (D-004) | [design](features/monster-perception/design.md) |
 | Combat | designed | MVP | Melee plus stealth around light and sound discipline; stealth strikes; transitive sound-cost balance | [design](features/combat/design.md) |
@@ -98,6 +98,10 @@ Layouts are a room graph with loop routes and some dead ends; the entrance room 
 | D-026 | 2026-12-29 | Heavy attacks and parries stagger enemies | Any player hit staggers; no stagger | User decision | [combat](features/combat/design.md) |
 | D-027 | 2026-12-29 | Every stealth strike is a critical hit: `[ASSUMPTION] 3×` the attack's normal damage (light `[ASSUMPTION] 22 → 66`, heavy `[ASSUMPTION] 36 → 108`, standard health `[ASSUMPTION] 66`) and a `[ASSUMPTION] 1 s` stagger, on every eligible enemy the swing hits. No instant kill; supersedes D-024 and D-025 | One-hit kill; heavy-only multi-target kill | User decision: a light stealth critical still killing standard enemies is wanted | [combat](features/combat/design.md) |
 | D-028 | 2026-12-29 | When multiple values clash, the highest is used; durations do not add (a heavy stealth critical staggers `[ASSUMPTION] 1.5 s`) | Adding durations | User decision | [combat](features/combat/design.md) |
+| D-029 | 2026-12-30 | A greybox castle is a second dungeon type beside the cave, on the same room graph and rules. In both, flat corridors are about half as long and rooms vary from 5 to 9 m in radius; more rooms keep the walk time, and enemy groups scale with floor area (supersedes the free-off-grid cave sizes of D-010 only where they differ) | Keep the cave only; keep the fixed room grid | User request | [dungeon-crawl](features/dungeon-crawl/design.md), [wave-director](features/wave-director/design.md) |
+| D-030 | 2026-12-30 | Castle rooms are about 50% wider (radius 7.5–13.5 m) with the same room count, so the castle walk is 42–84 s; the cave is unchanged (supersedes D-029 for the castle's room size and walk time) | Keep 5–9 m; fewer rooms to hold the walk time | User playtest: rooms should be wider | [dungeon-crawl](features/dungeon-crawl/design.md) |
+| D-031 | 2026-12-31 | "Same enemies per floor area" means per room floor; corridor floor is not counted | Count room and corridor floor | User decision ([what it changes](deferred.md#enemy-density)) | [wave-director](features/wave-director/design.md) |
+| D-032 | 2026-12-31 | Jumping the castle balcony rail is accepted as a shortcut | Block the jump | User decision | [dungeon-crawl](features/dungeon-crawl/design.md) |
 
 ## Open questions
 - **Deferred work:** items already noticed, to revisit or add later, are listed in [deferred](deferred.md).
@@ -124,6 +128,10 @@ Layouts are a room graph with loop routes and some dead ends; the entrance room 
   - No dog model or scene exists, so dog behaviour cannot be built or tested.
 
 ## Change log
+**0.13 (2026-12-31):** castle footprint, room minimum and walk distances added to the difficulty table; enemy density defined per room floor; D-031 logged; castles above difficulty 0 have at least two levels; D-032 logged.
+
+**0.12 (2026-12-30):** greybox castle dungeon type added; corridors shortened and room sizes varied; castle rooms widened; room and group counts updated; D-029 and D-030 logged.
+
 **0.11 (2026-12-29):** enemy separation, alerting and flanking designed; open question closed; D-019–D-028 logged; D-027 supersedes D-024 and D-025.
 
 **0.10 (2026-12-29):** enemy separation, alerting and flanking noted as open questions.

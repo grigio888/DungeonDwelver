@@ -21,6 +21,7 @@ var repaints := 0
 ## Fraction shown by the bar.
 var progress := 0.0
 
+var _title: Label
 var _details: Label
 var _fill: Polygon2D
 var _ember: Polygon2D
@@ -51,7 +52,7 @@ func _init() -> void:
 	_ember.position = Vector2(BAR_SIZE.x * 0.5, 7)
 	holder.add_child(_ember)
 
-	_label(column, "Descending into the cave", 30, TEXT)
+	_title = _label(column, "", 30, TEXT)
 	_details = _label(column, "", 16, TEXT.darkened(0.3))
 
 	var bar := Control.new()
@@ -66,7 +67,8 @@ func _init() -> void:
 
 
 ## Shows the screen, empty. It is painted by the next frame.
-func open(p_seed: int, p_difficulty: float) -> void:
+func open(p_seed: int, p_difficulty: float, p_title := "Descending into the cave") -> void:
+	_title.text = p_title
 	_details.text = "seed %d   difficulty %.2f" % [p_seed, p_difficulty]
 	progress = 0.0
 	repaints = 0

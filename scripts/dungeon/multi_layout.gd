@@ -5,7 +5,8 @@ extends "res://scripts/dungeon/dungeon_layout.gd"
 ##
 ## rooms:     {id, level, cell, center: Vector2, floor_y, outline:
 ##            PackedVector2Array (counter-clockwise in XZ), radius (farthest
-##            outline point), rect, degree, pocket}
+##            outline point), size (cave: radius of the circle with the same
+##            area), rect, degree, pocket}
 ## corridors: {a, b, path: PackedVector3Array (room centre to room centre, about
 ##            1 m steps), width, ramp, loop, slope_deg, length (taut walking
 ##            metres, door to door), door_a: Vector3, door_b: Vector3}
@@ -16,6 +17,9 @@ extends "res://scripts/dungeon/dungeon_layout.gd"
 var level_count := 1
 var level_height_m := 8.0
 var ledges: Array[Dictionary] = []
+## {pos: Vector2, level, radius}: solid things standing on a floor (castle
+## pillars). Nothing spawns inside one.
+var obstacles: Array[Dictionary] = []
 
 
 ## Set from the built navmesh: the objective is the room with the longest walk,
@@ -48,4 +52,5 @@ func to_dict() -> Dictionary:
 	data["level_count"] = level_count
 	data["level_height_m"] = level_height_m
 	data["ledges"] = ledges
+	data["obstacles"] = obstacles
 	return data

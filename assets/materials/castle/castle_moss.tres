@@ -1,0 +1,13 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/materials/castle/castle_moss.gdshader" id="1_moss"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_moss")
+shader_parameter/moss_color = Color(0.13, 0.17, 0.08, 1)
+shader_parameter/moss_dark_color = Color(0.05, 0.07, 0.04, 1)
+shader_parameter/patch_scale = 1.2
+shader_parameter/speckle_scale = 9.0
+shader_parameter/tri_sharpness = 4.0
+shader_parameter/roughness_moss = 1.0

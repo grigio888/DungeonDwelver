@@ -1,10 +1,10 @@
 # Visual Direction & Rendering Plan
 
-**Version:** 0.17 · **Updated:** 2026-12-29 · [GDD](GDD.md) · [Performance budget](performance-budget.md) · [General roots](#general-roots) · [Biome profiles](#biome-profiles) · [Dependencies](#dependencies) · [Light-state visual contract](#light-state-visual-contract) · [Model and character aesthetic](#model-and-character-aesthetic) · [Technique ledger](#technique-ledger) · [Verification protocol](#verification-protocol) · [Build order](#build-order)
+**Version:** 0.18 · **Updated:** 2026-12-31 · [GDD](GDD.md) · [Performance budget](performance-budget.md) · [General roots](#general-roots) · [Biome profiles](#biome-profiles) · [Dependencies](#dependencies) · [Light-state visual contract](#light-state-visual-contract) · [Model and character aesthetic](#model-and-character-aesthetic) · [Technique ledger](#technique-ledger) · [Verification protocol](#verification-protocol) · [Build order](#build-order)
 
 ## Summary
 
-Godot 4.7 (Forward Plus on every tier), dark fantasy medieval Grimm dungeon crawler. The first playable dungeon is a dark cave; later dungeons add a dense forest and a graveyard. Visual identity: readable silhouettes in darkness, a carried torch as both lifeline and beacon, and visual effects that stay inside the enemy-density budget ([GDD Pillar 1](GDD.md#pillars)). `[ASSUMPTION]` Minimum spec is Steam Deck at 1280×800, 60 FPS (16.7 ms) at peak density; desktop at 1280×720 is the higher tier. Reference game for characters, enemies and equipment: Ragnarok Online (classic JRPG, anime chibi-lite, cel-shaded); see [Model and character aesthetic](#model-and-character-aesthetic).
+Godot 4.7 (Forward Plus on every tier), dark fantasy medieval Grimm dungeon crawler. The first playable dungeon is a dark cave, with a greybox castle as a second type (D-029); later dungeons add a dense forest and a graveyard. Visual identity: readable silhouettes in darkness, a carried torch as both lifeline and beacon, and visual effects that stay inside the enemy-density budget ([GDD Pillar 1](GDD.md#pillars)). `[ASSUMPTION]` Minimum spec is Steam Deck at 1280×800, 60 FPS (16.7 ms) at peak density; desktop at 1280×720 is the higher tier. Reference game for characters, enemies and equipment: Ragnarok Online (classic JRPG, anime chibi-lite, cel-shaded); see [Model and character aesthetic](#model-and-character-aesthetic).
 
 | Pillar / risk (GDD) | Visual cue |
 |---|---|
@@ -39,6 +39,7 @@ Build these as data and reusable resources, not one-off scene edits, so cave wor
 | Biome | Terrain / layout (Gen) | Surfaces & detail (Rep) | Atmosphere & light (Light) |
 |---|---|---|---|
 | **Cave (now)** | Generated multi-level meshes (floor, displaced walls, vaulted ceiling), one shared world-space rock shader, instanced rocks; WFC for room/wall-cap variation `[ASSUMPTION]` | PBR wet stone, damp moss, iron, wood; instanced rubble; triplanar splat by slope/wetness | Local dark `FogVolume`s, god rays from practicals and openings, soft torch shadows (desktop tier); cave bounce from `edge_fill` and an optional torch-child fill light, SDFGI off — sky IBL would break darkness |
+| **Castle (now, greybox)** | Generated greybox for collision and navmesh, dressed by the Gothic castle stone kit (`scripts/dungeon/castle/castle_stone_kit.gd`): walls, pointed doorways, floor flags, balconies, stairs, cross and barrel vaults, pillars ([kit contract](../../art-source/gothic_castle/KIT.md)) | Stone masonry, iron | Carried torch, as the cave; no added lights | As the cave | Not set |
 | **Dense forest (later)** | Ridged + eroded ground, root-covered paths; WFC for tile/room connectivity | Procedural trees + alpha-scissor leaves, instanced undergrowth, splatted grass/leaf litter/rock | Sky IBL + directional light through canopy, volumetric god rays, Rayleigh/aerial perspective, animated normals on puddles |
 | **Graveyard (later)** | Undulating ground + eroded plots; WFC for plot and wall layouts | Weathered stone, rust, damp soil; dead trees, ivy, weeds; SSR on rain-slick stone (desktop tier) | Low ground mist, moonlight shafts, aerial perspective, wet animated normals |
 

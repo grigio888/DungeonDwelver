@@ -30,7 +30,7 @@ permissions:
   - action: write
     resource: "*"
     effect: allow
-  - action: bash
+  - action: shell
     resource: "*"
     effect: allow
   - action: "blender_*"

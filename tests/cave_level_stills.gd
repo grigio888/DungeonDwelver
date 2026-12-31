@@ -2,7 +2,7 @@ extends SceneTree
 ## Stills of scenes/cave_level.tscn from fixed cameras, plus frame cost at each.
 ## Needs a window.
 ## Run: godot --path . --display-driver x11 --disable-vsync --script res://tests/cave_level_stills.gd
-## Optional: -- --seed=N --difficulty=F --out=DIR
+## Optional: -- --seed=N --difficulty=F --out=DIR --scene=castle
 
 var level: Node3D
 var layout: RefCounted
@@ -11,6 +11,7 @@ var player: CharacterBody3D
 var rig: Node3D
 var arm: SpringArm3D
 var out := "res://.godot/cave_stills"
+var scene := "res://scenes/cave_level.tscn"
 
 
 func _initialize() -> void:
@@ -23,11 +24,13 @@ func _initialize() -> void:
 			seed_value = int(arg.get_slice("=", 1))
 		elif arg.begins_with("--difficulty="):
 			difficulty = float(arg.get_slice("=", 1))
+		elif arg.begins_with("--scene="):
+			scene = "res://scenes/%s_level.tscn" % arg.get_slice("=", 1)
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(out))
 	await process_frame
 	DisplayServer.window_set_size(Vector2i(1280, 720))
 	root.size = Vector2i(1280, 720)
-	level = load("res://scenes/cave_level.tscn").instantiate()
+	level = load(scene).instantiate()
 	level.seed = seed_value
 	level.difficulty = difficulty
 	var started := Time.get_ticks_msec()
@@ -60,7 +63,8 @@ func _initialize() -> void:
 		i = _first_sloped(high)
 		await _play("05_ramp_top", high[maxi(i - 3, 0)], _flat(high[mini(i + 6, high.size() - 1)] - high[maxi(i - 3, 0)]), -0.35)
 	var flat_path: PackedVector3Array = _corridor()
-	await _play("06_corridor", flat_path[flat_path.size() / 3], _flat(flat_path[flat_path.size() / 3 + 5] - flat_path[flat_path.size() / 3]), -0.15)
+	var third := flat_path.size() / 3
+	await _play("06_corridor", flat_path[third], _flat(flat_path[mini(third + 5, flat_path.size() - 1)] - flat_path[third]), -0.15)
 	await _play("07_look_up", layout.room_position(layout.objective_id), Vector2(0, -1), 0.5)
 
 	# --- inspection: an extra lamp, free camera ---------------------------
@@ -82,7 +86,7 @@ func _initialize() -> void:
 	await _shot(camera, "09_chamber_wide", centre + Vector3(-3.0, 3.4, -3.0), centre + Vector3(4.0, 1.5, 4.0))
 	if not layout.ledges.is_empty():
 		var ledge: Dictionary = layout.ledges[0]
-		var hole: PackedVector2Array = ledge["hole"]
+		var hole: PackedVector2Array = ledge["hole"] if ledge.has("hole") else builder.openings[0]
 		var pit := Vector2.ZERO
 		for p in hole:
 			pit += p / hole.size()
@@ -108,8 +112,9 @@ func _initialize() -> void:
 	root.add_child(sun)
 	env.background_color = Color(0.12, 0.02, 0.16)
 	builder.get_node("Ceiling").visible = false
-	builder.get_node("Rocks/Roof").visible = false
-	builder.get_node("Rocks/Cornice").visible = false
+	for path: String in ["Rocks/Roof", "Rocks/Cornice"]:
+		if builder.has_node(path):
+			builder.get_node(path).visible = false
 	var bounds := Rect2(layout.rooms[0]["rect"])
 	for r: Dictionary in layout.rooms:
 		bounds = bounds.merge(r["rect"])

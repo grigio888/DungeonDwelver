@@ -1,0 +1,1194 @@
+{
+ "cs_pillar_round_6p68": {
+  "nodes": [
+   "cs_pillar_round_6p68"
+  ],
+  "triangles": 2192,
+  "bbox_min": [
+   -0.46,
+   -0.46,
+   -0.04
+  ],
+  "bbox_max": [
+   0.46,
+   0.46,
+   6.759
+  ],
+  "materials": [
+   "castle_wall",
+   "castle_trim.001"
+  ],
+  "solids": 12,
+  "inverted_solids": 0,
+  "open_or_non_manifold_edges": 0,
+  "degenerate_triangles": 0,
+  "heights": [
+   6.6832
+  ],
+  "places": 4,
+  "abacus_under_top": [
+   6.3432,
+   6.7594
+  ],
+  "vault_meets_abacus_between": [
+   6.3634,
+   6.7381
+  ],
+  "top_above_vault_mm": 21.3,
+  "rib_above_abacus_underside_mm": 20.2,
+  "vault_outside_above_top_mm": 6.4,
+  "max_radius_below_abacus": 0.45,
+  "joints_at": [
+   1.04,
+   2.08,
+   3.12,
+   4.16,
+   5.2
+  ],
+  "shaft_top": 5.978,
+  "faces_crossing_tone_lines_below_neck": 0,
+  "mask_mean_RGB": [
+   0.2,
+   0.24,
+   0.19
+  ],
+  "damp_above_1p6": 0.0,
+  "mortar_points_in_drum": 24,
+  "crack_points_drum_plinth": [
+   24,
+   10
+  ],
+  "gltf": [
+   "cs_pillar_round_6p68",
+   "cs_pillar_round_6p68",
+   [
+    "castle_wall",
+    "castle_trim"
+   ],
+   [
+    "cs_pillar_round_6p68_ao",
+    "castle_masonry_albedo"
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    "COLOR_0",
+    "NORMAL",
+    "POSITION",
+    "TEXCOORD_0",
+    "TEXCOORD_1"
+   ],
+   3670
+  ],
+  "icc_profile": false
+ },
+ "cs_pillar_round_6p68_v2": {
+  "nodes": [
+   "cs_pillar_round_6p68_v2"
+  ],
+  "triangles": 2142,
+  "bbox_min": [
+   -0.46,
+   -0.46,
+   -0.04
+  ],
+  "bbox_max": [
+   0.46,
+   0.46,
+   6.759
+  ],
+  "materials": [
+   "castle_wall.001",
+   "castle_trim.002"
+  ],
+  "solids": 12,
+  "inverted_solids": 0,
+  "open_or_non_manifold_edges": 0,
+  "degenerate_triangles": 0,
+  "heights": [
+   6.6832
+  ],
+  "places": 4,
+  "abacus_under_top": [
+   6.3432,
+   6.7594
+  ],
+  "vault_meets_abacus_between": [
+   6.3634,
+   6.7381
+  ],
+  "top_above_vault_mm": 21.3,
+  "rib_above_abacus_underside_mm": 20.2,
+  "vault_outside_above_top_mm": 6.4,
+  "max_radius_below_abacus": 0.45,
+  "joints_at": [
+   1.04,
+   2.08,
+   3.12,
+   4.16,
+   5.2
+  ],
+  "shaft_top": 5.978,
+  "faces_crossing_tone_lines_below_neck": 0,
+  "mask_mean_RGB": [
+   0.19,
+   0.23,
+   0.19
+  ],
+  "damp_above_1p6": 0.0,
+  "mortar_points_in_drum": 24,
+  "crack_points_drum_plinth": [
+   0,
+   0
+  ],
+  "gltf": [
+   "cs_pillar_round_6p68_v2",
+   "cs_pillar_round_6p68_v2",
+   [
+    "castle_wall",
+    "castle_trim"
+   ],
+   [
+    "cs_pillar_round_6p68_v2_ao",
+    "castle_masonry_albedo"
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    "COLOR_0",
+    "NORMAL",
+    "POSITION",
+    "TEXCOORD_0",
+    "TEXCOORD_1"
+   ],
+   3598
+  ],
+  "icc_profile": false
+ },
+ "cs_pillar_round_6p75": {
+  "nodes": [
+   "cs_pillar_round_6p75"
+  ],
+  "triangles": 2176,
+  "bbox_min": [
+   -0.46,
+   -0.46,
+   -0.04
+  ],
+  "bbox_max": [
+   0.46,
+   0.46,
+   6.824
+  ],
+  "materials": [
+   "castle_wall.002",
+   "castle_trim.010"
+  ],
+  "solids": 12,
+  "inverted_solids": 0,
+  "open_or_non_manifold_edges": 0,
+  "degenerate_triangles": 0,
+  "heights": [
+   6.7476
+  ],
+  "places": 28,
+  "abacus_under_top": [
+   6.4076,
+   6.8243
+  ],
+  "vault_meets_abacus_between": [
+   6.422,
+   6.8051
+  ],
+  "top_above_vault_mm": 19.2,
+  "rib_above_abacus_underside_mm": 14.4,
+  "vault_outside_above_top_mm": 4.0,
+  "max_radius_below_abacus": 0.45,
+  "joints_at": [
+   1.04,
+   2.08,
+   3.12,
+   4.16,
+   5.2
+  ],
+  "shaft_top": 6.043,
+  "faces_crossing_tone_lines_below_neck": 0,
+  "mask_mean_RGB": [
+   0.21,
+   0.24,
+   0.19
+  ],
+  "damp_above_1p6": 0.0,
+  "mortar_points_in_drum": 24,
+  "crack_points_drum_plinth": [
+   24,
+   10
+  ],
+  "gltf": [
+   "cs_pillar_round_6p75",
+   "cs_pillar_round_6p75",
+   [
+    "castle_wall",
+    "castle_trim"
+   ],
+   [
+    "cs_pillar_round_6p75_ao",
+    "castle_masonry_albedo"
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    "COLOR_0",
+    "NORMAL",
+    "POSITION",
+    "TEXCOORD_0",
+    "TEXCOORD_1"
+   ],
+   3651
+  ],
+  "icc_profile": false
+ },
+ "cs_pillar_round_6p75_v2": {
+  "nodes": [
+   "cs_pillar_round_6p75_v2"
+  ],
+  "triangles": 2110,
+  "bbox_min": [
+   -0.46,
+   -0.46,
+   -0.04
+  ],
+  "bbox_max": [
+   0.46,
+   0.46,
+   6.824
+  ],
+  "materials": [
+   "castle_wall.003",
+   "castle_trim.011"
+  ],
+  "solids": 12,
+  "inverted_solids": 0,
+  "open_or_non_manifold_edges": 0,
+  "degenerate_triangles": 0,
+  "heights": [
+   6.7476
+  ],
+  "places": 28,
+  "abacus_under_top": [
+   6.4076,
+   6.8243
+  ],
+  "vault_meets_abacus_between": [
+   6.422,
+   6.8051
+  ],
+  "top_above_vault_mm": 19.2,
+  "rib_above_abacus_underside_mm": 14.4,
+  "vault_outside_above_top_mm": 4.0,
+  "max_radius_below_abacus": 0.45,
+  "joints_at": [
+   1.04,
+   2.08,
+   3.12,
+   4.16,
+   5.2
+  ],
+  "shaft_top": 6.043,
+  "faces_crossing_tone_lines_below_neck": 0,
+  "mask_mean_RGB": [
+   0.19,
+   0.23,
+   0.18
+  ],
+  "damp_above_1p6": 0.0,
+  "mortar_points_in_drum": 24,
+  "crack_points_drum_plinth": [
+   0,
+   0
+  ],
+  "gltf": [
+   "cs_pillar_round_6p75_v2",
+   "cs_pillar_round_6p75_v2",
+   [
+    "castle_wall",
+    "castle_trim"
+   ],
+   [
+    "cs_pillar_round_6p75_v2_ao",
+    "castle_masonry_albedo"
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    "COLOR_0",
+    "NORMAL",
+    "POSITION",
+    "TEXCOORD_0",
+    "TEXCOORD_1"
+   ],
+   3514
+  ],
+  "icc_profile": false
+ },
+ "cs_pillar_round_6p82": {
+  "nodes": [
+   "cs_pillar_round_6p82"
+  ],
+  "triangles": 2196,
+  "bbox_min": [
+   -0.46,
+   -0.46,
+   -0.04
+  ],
+  "bbox_max": [
+   0.46,
+   0.46,
+   6.897
+  ],
+  "materials": [
+   "castle_wall.004",
+   "castle_trim.021"
+  ],
+  "solids": 12,
+  "inverted_solids": 0,
+  "open_or_non_manifold_edges": 0,
+  "degenerate_triangles": 0,
+  "heights": [
+   6.8202
+  ],
+  "places": 36,
+  "abacus_under_top": [
+   6.4802,
+   6.8969
+  ],
+  "vault_meets_abacus_between": [
+   6.5018,
+   6.8784
+  ],
+  "top_above_vault_mm": 18.5,
+  "rib_above_abacus_underside_mm": 21.6,
+  "vault_outside_above_top_mm": 2.3,
+  "max_radius_below_abacus": 0.45,
+  "joints_at": [
+   1.04,
+   2.08,
+   3.12,
+   4.16,
+   5.2
+  ],
+  "shaft_top": 6.115,
+  "faces_crossing_tone_lines_below_neck": 0,
+  "mask_mean_RGB": [
+   0.21,
+   0.24,
+   0.19
+  ],
+  "damp_above_1p6": 0.0,
+  "mortar_points_in_drum": 24,
+  "crack_points_drum_plinth": [
+   24,
+   10
+  ],
+  "gltf": [
+   "cs_pillar_round_6p82",
+   "cs_pillar_round_6p82",
+   [
+    "castle_wall",
+    "castle_trim"
+   ],
+   [
+    "cs_pillar_round_6p82_ao",
+    "castle_masonry_albedo"
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    "COLOR_0",
+    "NORMAL",
+    "POSITION",
+    "TEXCOORD_0",
+    "TEXCOORD_1"
+   ],
+   3644
+  ],
+  "icc_profile": false
+ },
+ "cs_pillar_round_6p82_v2": {
+  "nodes": [
+   "cs_pillar_round_6p82_v2"
+  ],
+  "triangles": 2140,
+  "bbox_min": [
+   -0.46,
+   -0.46,
+   -0.04
+  ],
+  "bbox_max": [
+   0.46,
+   0.46,
+   6.897
+  ],
+  "materials": [
+   "castle_wall.005",
+   "castle_trim.022"
+  ],
+  "solids": 12,
+  "inverted_solids": 0,
+  "open_or_non_manifold_edges": 0,
+  "degenerate_triangles": 0,
+  "heights": [
+   6.8202
+  ],
+  "places": 36,
+  "abacus_under_top": [
+   6.4802,
+   6.8969
+  ],
+  "vault_meets_abacus_between": [
+   6.5018,
+   6.8784
+  ],
+  "top_above_vault_mm": 18.5,
+  "rib_above_abacus_underside_mm": 21.6,
+  "vault_outside_above_top_mm": 2.3,
+  "max_radius_below_abacus": 0.45,
+  "joints_at": [
+   1.04,
+   2.08,
+   3.12,
+   4.16,
+   5.2
+  ],
+  "shaft_top": 6.115,
+  "faces_crossing_tone_lines_below_neck": 0,
+  "mask_mean_RGB": [
+   0.2,
+   0.23,
+   0.18
+  ],
+  "damp_above_1p6": 0.0,
+  "mortar_points_in_drum": 24,
+  "crack_points_drum_plinth": [
+   0,
+   0
+  ],
+  "gltf": [
+   "cs_pillar_round_6p82_v2",
+   "cs_pillar_round_6p82_v2",
+   [
+    "castle_wall",
+    "castle_trim"
+   ],
+   [
+    "cs_pillar_round_6p82_v2_ao",
+    "castle_masonry_albedo"
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    "COLOR_0",
+    "NORMAL",
+    "POSITION",
+    "TEXCOORD_0",
+    "TEXCOORD_1"
+   ],
+   3557
+  ],
+  "icc_profile": false
+ },
+ "cs_pillar_round_6p90": {
+  "nodes": [
+   "cs_pillar_round_6p90"
+  ],
+  "triangles": 2224,
+  "bbox_min": [
+   -0.46,
+   -0.46,
+   -0.04
+  ],
+  "bbox_max": [
+   0.46,
+   0.46,
+   6.978
+  ],
+  "materials": [
+   "castle_wall.006",
+   "castle_trim.034"
+  ],
+  "solids": 12,
+  "inverted_solids": 0,
+  "open_or_non_manifold_edges": 0,
+  "degenerate_triangles": 0,
+  "heights": [
+   6.9023
+  ],
+  "places": 44,
+  "abacus_under_top": [
+   6.5623,
+   6.9781
+  ],
+  "vault_meets_abacus_between": [
+   6.5844,
+   6.9592
+  ],
+  "top_above_vault_mm": 18.9,
+  "rib_above_abacus_underside_mm": 22.1,
+  "vault_outside_above_top_mm": 1.8,
+  "max_radius_below_abacus": 0.45,
+  "joints_at": [
+   1.04,
+   2.08,
+   3.12,
+   4.16,
+   5.2
+  ],
+  "shaft_top": 6.197,
+  "faces_crossing_tone_lines_below_neck": 0,
+  "mask_mean_RGB": [
+   0.2,
+   0.23,
+   0.19
+  ],
+  "damp_above_1p6": 0.0,
+  "mortar_points_in_drum": 24,
+  "crack_points_drum_plinth": [
+   24,
+   10
+  ],
+  "gltf": [
+   "cs_pillar_round_6p90",
+   "cs_pillar_round_6p90",
+   [
+    "castle_wall",
+    "castle_trim"
+   ],
+   [
+    "cs_pillar_round_6p90_ao",
+    "castle_masonry_albedo"
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    "COLOR_0",
+    "NORMAL",
+    "POSITION",
+    "TEXCOORD_0",
+    "TEXCOORD_1"
+   ],
+   3723
+  ],
+  "icc_profile": false
+ },
+ "cs_pillar_round_6p90_v2": {
+  "nodes": [
+   "cs_pillar_round_6p90_v2"
+  ],
+  "triangles": 2176,
+  "bbox_min": [
+   -0.46,
+   -0.46,
+   -0.04
+  ],
+  "bbox_max": [
+   0.46,
+   0.46,
+   6.978
+  ],
+  "materials": [
+   "castle_wall.007",
+   "castle_trim.035"
+  ],
+  "solids": 12,
+  "inverted_solids": 0,
+  "open_or_non_manifold_edges": 0,
+  "degenerate_triangles": 0,
+  "heights": [
+   6.9023
+  ],
+  "places": 44,
+  "abacus_under_top": [
+   6.5623,
+   6.9781
+  ],
+  "vault_meets_abacus_between": [
+   6.5844,
+   6.9592
+  ],
+  "top_above_vault_mm": 18.9,
+  "rib_above_abacus_underside_mm": 22.1,
+  "vault_outside_above_top_mm": 1.8,
+  "max_radius_below_abacus": 0.45,
+  "joints_at": [
+   1.04,
+   2.08,
+   3.12,
+   4.16,
+   5.2
+  ],
+  "shaft_top": 6.197,
+  "faces_crossing_tone_lines_below_neck": 0,
+  "mask_mean_RGB": [
+   0.19,
+   0.22,
+   0.18
+  ],
+  "damp_above_1p6": 0.0,
+  "mortar_points_in_drum": 24,
+  "crack_points_drum_plinth": [
+   0,
+   0
+  ],
+  "gltf": [
+   "cs_pillar_round_6p90_v2",
+   "cs_pillar_round_6p90_v2",
+   [
+    "castle_wall",
+    "castle_trim"
+   ],
+   [
+    "cs_pillar_round_6p90_v2_ao",
+    "castle_masonry_albedo"
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    "COLOR_0",
+    "NORMAL",
+    "POSITION",
+    "TEXCOORD_0",
+    "TEXCOORD_1"
+   ],
+   3597
+  ],
+  "icc_profile": false
+ },
+ "cs_pillar_round_7p00": {
+  "nodes": [
+   "cs_pillar_round_7p00"
+  ],
+  "triangles": 2218,
+  "bbox_min": [
+   -0.46,
+   -0.46,
+   -0.04
+  ],
+  "bbox_max": [
+   0.46,
+   0.46,
+   7.068
+  ],
+  "materials": [
+   "castle_wall.008",
+   "castle_trim.049"
+  ],
+  "solids": 12,
+  "inverted_solids": 0,
+  "open_or_non_manifold_edges": 0,
+  "degenerate_triangles": 0,
+  "heights": [
+   6.9951
+  ],
+  "places": 52,
+  "abacus_under_top": [
+   6.6551,
+   7.0679
+  ],
+  "vault_meets_abacus_between": [
+   6.6729,
+   7.0488
+  ],
+  "top_above_vault_mm": 19.1,
+  "rib_above_abacus_underside_mm": 17.8,
+  "vault_outside_above_top_mm": 4.0,
+  "max_radius_below_abacus": 0.45,
+  "joints_at": [
+   1.04,
+   2.08,
+   3.12,
+   4.16,
+   5.2
+  ],
+  "shaft_top": 6.29,
+  "faces_crossing_tone_lines_below_neck": 0,
+  "mask_mean_RGB": [
+   0.2,
+   0.24,
+   0.19
+  ],
+  "damp_above_1p6": 0.0,
+  "mortar_points_in_drum": 24,
+  "crack_points_drum_plinth": [
+   24,
+   10
+  ],
+  "gltf": [
+   "cs_pillar_round_7p00",
+   "cs_pillar_round_7p00",
+   [
+    "castle_wall",
+    "castle_trim"
+   ],
+   [
+    "cs_pillar_round_7p00_ao",
+    "castle_masonry_albedo"
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    "COLOR_0",
+    "NORMAL",
+    "POSITION",
+    "TEXCOORD_0",
+    "TEXCOORD_1"
+   ],
+   3700
+  ],
+  "icc_profile": false
+ },
+ "cs_pillar_round_7p00_v2": {
+  "nodes": [
+   "cs_pillar_round_7p00_v2"
+  ],
+  "triangles": 2116,
+  "bbox_min": [
+   -0.46,
+   -0.46,
+   -0.04
+  ],
+  "bbox_max": [
+   0.46,
+   0.46,
+   7.068
+  ],
+  "materials": [
+   "castle_wall.009",
+   "castle_trim.050"
+  ],
+  "solids": 12,
+  "inverted_solids": 0,
+  "open_or_non_manifold_edges": 0,
+  "degenerate_triangles": 0,
+  "heights": [
+   6.9951
+  ],
+  "places": 52,
+  "abacus_under_top": [
+   6.6551,
+   7.0679
+  ],
+  "vault_meets_abacus_between": [
+   6.6729,
+   7.0488
+  ],
+  "top_above_vault_mm": 19.1,
+  "rib_above_abacus_underside_mm": 17.8,
+  "vault_outside_above_top_mm": 4.0,
+  "max_radius_below_abacus": 0.45,
+  "joints_at": [
+   1.04,
+   2.08,
+   3.12,
+   4.16,
+   5.2
+  ],
+  "shaft_top": 6.29,
+  "faces_crossing_tone_lines_below_neck": 0,
+  "mask_mean_RGB": [
+   0.19,
+   0.24,
+   0.18
+  ],
+  "damp_above_1p6": 0.0,
+  "mortar_points_in_drum": 24,
+  "crack_points_drum_plinth": [
+   0,
+   0
+  ],
+  "gltf": [
+   "cs_pillar_round_7p00_v2",
+   "cs_pillar_round_7p00_v2",
+   [
+    "castle_wall",
+    "castle_trim"
+   ],
+   [
+    "cs_pillar_round_7p00_v2_ao",
+    "castle_masonry_albedo"
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    "COLOR_0",
+    "NORMAL",
+    "POSITION",
+    "TEXCOORD_0",
+    "TEXCOORD_1"
+   ],
+   3578
+  ],
+  "icc_profile": false
+ },
+ "cs_pillar_round_7p15": {
+  "nodes": [
+   "cs_pillar_round_7p15"
+  ],
+  "triangles": 2212,
+  "bbox_min": [
+   -0.46,
+   -0.46,
+   -0.04
+  ],
+  "bbox_max": [
+   0.46,
+   0.46,
+   7.196
+  ],
+  "materials": [
+   "castle_wall.010",
+   "castle_trim.051"
+  ],
+  "solids": 12,
+  "inverted_solids": 0,
+  "open_or_non_manifold_edges": 0,
+  "degenerate_triangles": 0,
+  "heights": [
+   7.15,
+   7.1604
+  ],
+  "places": 47,
+  "abacus_under_top": [
+   6.81,
+   7.1956
+  ],
+  "vault_meets_abacus_between": [
+   6.8702,
+   7.1765
+  ],
+  "top_above_vault_mm": 19.1,
+  "rib_above_abacus_underside_mm": 60.2,
+  "vault_outside_above_top_mm": 77.4,
+  "max_radius_below_abacus": 0.45,
+  "joints_at": [
+   1.04,
+   2.08,
+   3.12,
+   4.16,
+   5.2
+  ],
+  "shaft_top": 6.29,
+  "faces_crossing_tone_lines_below_neck": 0,
+  "mask_mean_RGB": [
+   0.2,
+   0.24,
+   0.19
+  ],
+  "damp_above_1p6": 0.0,
+  "mortar_points_in_drum": 24,
+  "crack_points_drum_plinth": [
+   24,
+   10
+  ],
+  "gltf": [
+   "cs_pillar_round_7p15",
+   "cs_pillar_round_7p15",
+   [
+    "castle_wall",
+    "castle_trim"
+   ],
+   [
+    "cs_pillar_round_7p15_ao",
+    "castle_masonry_albedo"
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    "COLOR_0",
+    "NORMAL",
+    "POSITION",
+    "TEXCOORD_0",
+    "TEXCOORD_1"
+   ],
+   3698
+  ],
+  "icc_profile": false
+ },
+ "cs_pillar_round_7p15_v2": {
+  "nodes": [
+   "cs_pillar_round_7p15_v2"
+  ],
+  "triangles": 2110,
+  "bbox_min": [
+   -0.46,
+   -0.46,
+   -0.04
+  ],
+  "bbox_max": [
+   0.46,
+   0.46,
+   7.196
+  ],
+  "materials": [
+   "castle_wall.011",
+   "castle_trim.052"
+  ],
+  "solids": 12,
+  "inverted_solids": 0,
+  "open_or_non_manifold_edges": 0,
+  "degenerate_triangles": 0,
+  "heights": [
+   7.15,
+   7.1604
+  ],
+  "places": 47,
+  "abacus_under_top": [
+   6.81,
+   7.1956
+  ],
+  "vault_meets_abacus_between": [
+   6.8702,
+   7.1765
+  ],
+  "top_above_vault_mm": 19.1,
+  "rib_above_abacus_underside_mm": 60.2,
+  "vault_outside_above_top_mm": 77.4,
+  "max_radius_below_abacus": 0.45,
+  "joints_at": [
+   1.04,
+   2.08,
+   3.12,
+   4.16,
+   5.2
+  ],
+  "shaft_top": 6.29,
+  "faces_crossing_tone_lines_below_neck": 0,
+  "mask_mean_RGB": [
+   0.19,
+   0.23,
+   0.19
+  ],
+  "damp_above_1p6": 0.0,
+  "mortar_points_in_drum": 24,
+  "crack_points_drum_plinth": [
+   0,
+   0
+  ],
+  "gltf": [
+   "cs_pillar_round_7p15_v2",
+   "cs_pillar_round_7p15_v2",
+   [
+    "castle_wall",
+    "castle_trim"
+   ],
+   [
+    "cs_pillar_round_7p15_v2_ao",
+    "castle_masonry_albedo"
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    "COLOR_0",
+    "NORMAL",
+    "POSITION",
+    "TEXCOORD_0",
+    "TEXCOORD_1"
+   ],
+   3522
+  ],
+  "icc_profile": false
+ },
+ "cs_pillar_round_7p20": {
+  "nodes": [
+   "cs_pillar_round_7p20"
+  ],
+  "triangles": 2190,
+  "bbox_min": [
+   -0.46,
+   -0.46,
+   -0.04
+  ],
+  "bbox_max": [
+   0.46,
+   0.46,
+   7.218
+  ],
+  "materials": [
+   "castle_wall.012",
+   "castle_trim.053"
+  ],
+  "solids": 12,
+  "inverted_solids": 0,
+  "open_or_non_manifold_edges": 0,
+  "degenerate_triangles": 0,
+  "heights": [
+   7.2
+  ],
+  "places": 36,
+  "abacus_under_top": [
+   6.86,
+   7.218
+  ],
+  "vault_meets_abacus_between": [
+   7.0184,
+   7.197
+  ],
+  "top_above_vault_mm": 21.0,
+  "rib_above_abacus_underside_mm": 158.4,
+  "vault_outside_above_top_mm": 114.2,
+  "max_radius_below_abacus": 0.45,
+  "joints_at": [
+   1.04,
+   2.08,
+   3.12,
+   4.16,
+   5.2
+  ],
+  "shaft_top": 6.29,
+  "faces_crossing_tone_lines_below_neck": 0,
+  "mask_mean_RGB": [
+   0.2,
+   0.24,
+   0.19
+  ],
+  "damp_above_1p6": 0.0,
+  "mortar_points_in_drum": 24,
+  "crack_points_drum_plinth": [
+   24,
+   10
+  ],
+  "gltf": [
+   "cs_pillar_round_7p20",
+   "cs_pillar_round_7p20",
+   [
+    "castle_wall",
+    "castle_trim"
+   ],
+   [
+    "cs_pillar_round_7p20_ao",
+    "castle_masonry_albedo"
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    "COLOR_0",
+    "NORMAL",
+    "POSITION",
+    "TEXCOORD_0",
+    "TEXCOORD_1"
+   ],
+   3661
+  ],
+  "icc_profile": false
+ },
+ "cs_pillar_round_7p20_v2": {
+  "nodes": [
+   "cs_pillar_round_7p20_v2"
+  ],
+  "triangles": 2110,
+  "bbox_min": [
+   -0.46,
+   -0.46,
+   -0.04
+  ],
+  "bbox_max": [
+   0.46,
+   0.46,
+   7.218
+  ],
+  "materials": [
+   "castle_wall.013",
+   "castle_trim.054"
+  ],
+  "solids": 12,
+  "inverted_solids": 0,
+  "open_or_non_manifold_edges": 0,
+  "degenerate_triangles": 0,
+  "heights": [
+   7.2
+  ],
+  "places": 36,
+  "abacus_under_top": [
+   6.86,
+   7.218
+  ],
+  "vault_meets_abacus_between": [
+   7.0184,
+   7.197
+  ],
+  "top_above_vault_mm": 21.0,
+  "rib_above_abacus_underside_mm": 158.4,
+  "vault_outside_above_top_mm": 114.2,
+  "max_radius_below_abacus": 0.45,
+  "joints_at": [
+   1.04,
+   2.08,
+   3.12,
+   4.16,
+   5.2
+  ],
+  "shaft_top": 6.29,
+  "faces_crossing_tone_lines_below_neck": 0,
+  "mask_mean_RGB": [
+   0.19,
+   0.23,
+   0.19
+  ],
+  "damp_above_1p6": 0.0,
+  "mortar_points_in_drum": 24,
+  "crack_points_drum_plinth": [
+   0,
+   0
+  ],
+  "gltf": [
+   "cs_pillar_round_7p20_v2",
+   "cs_pillar_round_7p20_v2",
+   [
+    "castle_wall",
+    "castle_trim"
+   ],
+   [
+    "cs_pillar_round_7p20_v2_ao",
+    "castle_masonry_albedo"
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    "COLOR_0",
+    "NORMAL",
+    "POSITION",
+    "TEXCOORD_0",
+    "TEXCOORD_1"
+   ],
+   3572
+  ],
+  "icc_profile": false
+ }
+}

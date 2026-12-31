@@ -7,6 +7,7 @@ extends SceneTree
 ## frame 1177 times (2.3%), p99 1.80 m. The limits catch that coming back; they
 ## do not say that it feels right.
 ## Run: godot --headless --fixed-fps 60 --path . --script res://tests/cave_camera_sweep_test.gd
+## Optional: -- --scene=castle
 
 const MAPS := [[1, 0.5], [3, 1.0], [7, 0.0], [26, 0.5], [14, 0.75]]
 const STEP := deg_to_rad(1.5)
@@ -23,8 +24,12 @@ func _initialize() -> void:
 	var jumps: Array[float] = []
 	var off: Array[float] = []
 	var close := 0
+	var scene := "res://scenes/cave_level.tscn"
+	for arg in OS.get_cmdline_user_args():
+		if arg.begins_with("--scene="):
+			scene = "res://scenes/%s_level.tscn" % arg.get_slice("=", 1)
 	for map: Array in MAPS:
-		var level: Node3D = load("res://scenes/cave_level.tscn").instantiate()
+		var level: Node3D = load(scene).instantiate()
 		level.seed = map[0]
 		level.difficulty = map[1]
 		root.add_child(level)
@@ -99,7 +104,7 @@ func _initialize() -> void:
 
 func _points(p_level: Node3D) -> Array[Vector3]:
 	var builder: Node3D = p_level.builder
-	var faces: PackedVector3Array = builder.faces["floor"]
+	var faces: PackedVector3Array = builder.faces["floor"] + builder.faces.get("ramp", PackedVector3Array())
 	var found: Array[Vector3] = []
 	for t in range(0, faces.size(), 3):
 		var c := (faces[t] + faces[t + 1] + faces[t + 2]) / 3.0

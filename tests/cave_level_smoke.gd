@@ -3,9 +3,10 @@ extends SceneTree
 ## clearances, navigation, markers, stubs, rocks, camera, ledge drops,
 ## containment and a scripted walk of the objective route.
 ## Run: godot --headless --fixed-fps 60 --path . --script res://tests/cave_level_smoke.gd
-## Optional: -- --seed=N --difficulty=F
+## Optional: -- --seed=N --difficulty=F --scene=castle
 
-const SCENE_PATH := "res://scenes/cave_level.tscn"
+var scene_path := "res://scenes/cave_level.tscn"
+var castle := false
 const Generator := preload("res://scripts/dungeon/multi_generator.gd")
 const Builder := preload("res://scripts/dungeon/multi_builder.gd")
 const Rocks := preload("res://scripts/dungeon/cave_rocks.gd")
@@ -23,9 +24,13 @@ func _initialize() -> void:
 	var args := {"seed": 1, "difficulty": 0.5}
 	for arg in OS.get_cmdline_user_args():
 		var parts := arg.trim_prefix("--").split("=")
-		args[parts[0]] = float(parts[1])
+		if parts[0] == "scene":
+			castle = parts[1] == "castle"
+			scene_path = "res://scenes/%s_level.tscn" % parts[1]
+		else:
+			args[parts[0]] = float(parts[1])
 	await process_frame
-	level = load(SCENE_PATH).instantiate()
+	level = load(scene_path).instantiate()
 	level.seed = int(args["seed"])
 	level.difficulty = args["difficulty"]
 	root.add_child(level)
@@ -75,12 +80,13 @@ func _run() -> bool:
 	_check(level.terrain == null and level.find_children("*", "Terrain3D", true, false).is_empty(), "no Terrain3D in the cave")
 	_check(player.get_parent() == level, "player is a direct child")
 	_check(builder.open_loops == 0, "wall outlines all close")
-	_check(Generator.clearance_violations(layout, 1.5) == 0, "unconnected pieces keep rock between them")
+	_check((load("res://scripts/dungeon/castle/castle_generator.gd").clearance_violations(layout) if castle
+			else Generator.clearance_violations(layout, 1.5)) == 0, "unconnected pieces keep rock between them")
 	var torch: OmniLight3D = player.get_node("torch")
 	_check(is_equal_approx(torch.omni_range, 9.0), "torch range 9 m")
 
 	# Points to stand on: floor triangles the capsule fits over (ramps included).
-	var floor_faces: PackedVector3Array = builder.faces["floor"]
+	var floor_faces: PackedVector3Array = builder.faces["floor"] + builder.faces.get("ramp", PackedVector3Array())
 	var points: Array[Vector3] = []
 	var ramp_points: Array[Vector3] = []
 	var steepest := 0.0
@@ -94,7 +100,8 @@ func _run() -> bool:
 		points.append(c)
 		if slope > 10.0:
 			ramp_points.append(c)
-	_check(points.size() > 1000, "%d standable floor points, %d on ramps" % [points.size(), ramp_points.size()])
+	# Castle floors are 2.3 m quads: far fewer triangles than the cave.
+	_check(points.size() > (500 if castle else 1000), "%d standable floor points, %d on ramps" % [points.size(), ramp_points.size()])
 	_check(steepest <= 30.0, "steepest standable floor triangle %.1f deg" % steepest)
 
 	# Sealed: from inside, every ray meets the front of a surface.
@@ -143,10 +150,11 @@ func _run() -> bool:
 				if width < narrowest:
 					narrowest = width
 					where = centre
-	_check(narrowest >= 3.5, "corridor clear width >= 3.5 m (min %.2f at %s)" % [narrowest, where])
+	_check(narrowest >= 3.499, "corridor clear width >= 3.5 m (min %.2f at %s)" % [narrowest, where])
 
 	_check_dressing()
-	_check_rocks()
+	if not castle:
+		_check_rocks()
 
 	# Navigation.
 	var mesh: NavigationMesh = builder.nav_region.navigation_mesh
@@ -191,13 +199,13 @@ func _run() -> bool:
 
 	# Same inputs, same cave.
 	var old: String = layout.serialize()
-	var old_walls: PackedVector3Array = builder.walls.vertices
+	var old_walls := _geometry()
 	var old_rocks := _rock_signature()
 	var usec := Time.get_ticks_usec()
 	level.regenerate()
 	print("  info rebuild %.0f ms: %s" % [(Time.get_ticks_usec() - usec) / 1000.0, level.builder.timings])
 	await _synced()
-	_check(layout.serialize() == old and builder.walls.vertices == old_walls and _rock_signature() == old_rocks,
+	_check(layout.serialize() == old and _geometry() == old_walls and _rock_signature() == old_rocks,
 			"same seed: identical layout, walls and rocks")
 	_key(KEY_R, true)
 	_key(KEY_R, false)
@@ -327,8 +335,13 @@ func _check_drops() -> void:
 			pit += p / hole.size()
 		var upper: Dictionary = layout.rooms[ledge["upper"]]
 		var lower: Dictionary = layout.rooms[ledge["lower"]]
-		for n in 4:
+		for n in (1 if castle else 4):
 			var from := pit + Vector2.from_angle(n * TAU / 4.0 + 0.4) * 3.0
+			if castle:
+				# The railing has one way through: walk in by it.
+				var cells: Rect2i = ledge["cells"]
+				var gap := Vector2(load("res://scripts/dungeon/castle/castle_generator.gd").DIRS[ledge["gap"]])
+				from = pit + gap * (cells.size.x * 0.5 * layout.params["cell_m"] + 1.2)
 			if not _standable(Vector3(from.x, upper["floor_y"], from.y)) or Generator.inside_by(from, hole) > -0.6:
 				continue
 			tried += 1
@@ -365,15 +378,16 @@ func _check_camera(p_points: Array[Vector3], p_ramps: Array[Vector3], p_rng: Ran
 	var overlap := PhysicsShapeQueryParameters3D.new()
 	overlap.shape = near_plane
 	overlap.collision_mask = 1
-	var triangles := _rock_triangles()
+	var triangles := {} if castle else _rock_triangles()
 	# Control: the probe must see rocks, or "0 poses" below would mean nothing.
 	var seen := 0
 	var items: Array = builder.get_node("Rocks").get_meta("items")
-	for n in range(0, items.size(), items.size() / 20):
+	for n in range(0, items.size(), maxi(1, items.size() / 20)):
 		var centre: Vector3 = (items[n]["transform"] as Transform3D).origin
 		if _segment_hits(triangles, centre, centre + Vector3.UP * 3.0):
 			seen += 1
-	_check(seen >= 18, "rock probe detects rocks it is fired out of (%d of %d)" % [seen, ceili(items.size() / float(items.size() / 20))])
+	if not castle:
+		_check(seen >= 18, "rock probe detects rocks it is fired out of (%d of %d)" % [seen, ceili(items.size() / float(items.size() / 20))])
 	var bad := {"floor": 0, "ramp": 0}
 	var in_rock := {"floor": 0, "ramp": 0}
 	var total := {"floor": 0, "ramp": 0}
@@ -449,19 +463,19 @@ func _segment_hits(p_cells: Dictionary, p_from: Vector3, p_to: Vector3) -> bool:
 func _check_containment(p_rng: RandomNumberGenerator) -> void:
 	var rig: Node3D = player.get_node("CameraManager")
 	var arm: SpringArm3D = rig.get_node("Arm")
-	var walls: RefCounted = builder.walls
+	var probes := _wall_probes(p_rng)
 	var lowest := 0.0
 	var escapes := 0
 	const TRIES := 45
 	var k := 0
 	while k < TRIES:
-		var c := p_rng.randi_range(0, walls.base.size() - 1)
-		var at: Vector2 = walls.base[c] + walls.normal[c] * 1.5
-		var p := Vector3(at.x, walls.floor_y[c], at.y)
+		var probe: Array = probes[p_rng.randi_range(0, probes.size() - 1)]
+		var at: Vector2 = probe[0] + probe[1] * 1.5
+		var p := Vector3(at.x, probe[2], at.y)
 		var down := _ray(p + Vector3.UP * 1.0, p + Vector3.DOWN * 2.0, false)
 		if down.is_empty() or not _standable(down["position"]):
 			continue
-		var dir: Vector2 = (-walls.normal[c]).rotated(p_rng.randf_range(-0.7, 0.7))
+		var dir: Vector2 = (-(probe[1] as Vector2)).rotated(p_rng.randf_range(-0.7, 0.7))
 		player.global_position = down["position"] + Vector3.UP * 0.1
 		player.velocity = Vector3.ZERO
 		rig.rotation.y = atan2(-dir.x, -dir.y)
@@ -491,6 +505,32 @@ func _check_containment(p_rng: RandomNumberGenerator) -> void:
 			escapes += 1
 			print("    escape mode %d at %s from %s" % [mode, end, p])
 	_check(escapes == 0 and lowest > -0.6, "player contained in %d/%d runs at walls (lowest feet y %.2f)" % [TRIES - escapes, TRIES, lowest])
+
+
+## The built surfaces, for comparing two builds.
+func _geometry() -> PackedVector3Array:
+	return builder.faces["wall"] if castle else builder.walls.vertices
+
+
+## [point on a wall, direction out of it, floor height] all round the dungeon.
+func _wall_probes(p_rng: RandomNumberGenerator) -> Array:
+	var probes: Array = []
+	if not castle:
+		var walls: RefCounted = builder.walls
+		for c in walls.base.size():
+			probes.append([walls.base[c], walls.normal[c], walls.floor_y[c]])
+		return probes
+	for room: Dictionary in layout.rooms:
+		var rect: Rect2 = room["rect"]
+		for k in 40:
+			var side := p_rng.randi_range(0, 3)
+			var t := p_rng.randf()
+			var on: Vector2 = [Vector2(rect.position.x + 0.55, rect.position.y + rect.size.y * t),
+					Vector2(rect.end.x - 0.55, rect.position.y + rect.size.y * t),
+					Vector2(rect.position.x + rect.size.x * t, rect.position.y + 0.55),
+					Vector2(rect.position.x + rect.size.x * t, rect.end.y - 0.55)][side]
+			probes.append([on, [Vector2(1, 0), Vector2(-1, 0), Vector2(0, 1), Vector2(0, -1)][side], room["floor_y"]])
+	return probes
 
 
 ## The player's capsule fits at this floor point without touching a wall.

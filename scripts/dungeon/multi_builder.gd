@@ -15,6 +15,7 @@ extends Node3D
 const Layout := preload("res://scripts/dungeon/multi_layout.gd")
 const Generator := preload("res://scripts/dungeon/multi_generator.gd")
 const Walls := preload("res://scripts/dungeon/cave_walls.gd")
+const Graph := preload("res://scripts/dungeon/dungeon_graph.gd")
 const RngStreams := preload("res://scripts/dungeon/rng_streams.gd")
 const CaveRelief := preload("res://scripts/dungeon/cave_relief.gd")
 
@@ -30,6 +31,9 @@ const REACH_M := 1.5
 ## Floor and ceiling run this far behind the walls.
 const FLOOR_SKIRT_M := 0.8
 const CEILING_SKIRT_M := 1.1
+## How far a ledge shaft's sealing lip reaches above and below the floor edge
+## (more than _weld_rims() looks, so the floor never takes a lip corner).
+const RIM_SEAL_M := 0.004
 ## Ceiling: at least CLEARANCE_M, vaulted higher away from walls. The maximum
 ## (CLEARANCE + VAULT + NOISE = 6.4 m) leaves 1.6 m of rock under the next floor.
 const CLEARANCE_M := 4.6
@@ -69,6 +73,10 @@ const CEILING_TIER_M := 0.35
 const CEILING_FREQUENCY := 0.12
 const CEILING_WARP_M := 2.0
 var walls: Walls
+## The shaft vertices on the floor and ceiling rims (what _weld_rims() welds to).
+var _rim_corners := PackedVector3Array()
+## Where the triangles clipped by a ledge hole start in the floor and ceiling.
+var _cut := {"floor": PackedInt32Array(), "ceiling": PackedInt32Array()}
 var nav_region: NavigationRegion3D
 ## Milliseconds per build stage.
 var timings := {}
@@ -209,8 +217,10 @@ func _fill_heights() -> void:
 				ground += RELIEF_M * fade * _floor_relief.value(at)
 			var rise := VAULT_M * smoothstep(0.0, VAULT_REACH_M, span[0]) + bumps
 			span.resize(3)
-			span.append(ground)
-			span.append(ground + CLEARANCE_M + CEILING_TIER_M * floorf(rise / CEILING_TIER_M))
+			# On the walls' grid at the source, so whatever is derived from these
+			# (rim points, shaft corners) lies exactly on the same planes.
+			span.append(snappedf(ground, Walls.SNAP_M))
+			span.append(snappedf(ground + CLEARANCE_M + CEILING_TIER_M * floorf(rise / CEILING_TIER_M), Walls.SNAP_M))
 
 
 # --- ledge openings ---------------------------------------------------------
@@ -258,6 +268,10 @@ func _mesh_surfaces() -> void:
 	const CORNERS: Array[Vector2i] = [Vector2i(0, 0), Vector2i(1, 0), Vector2i(0, 1), Vector2i(1, 1)]
 	var floor_out := PackedVector3Array()
 	var ceiling_out := PackedVector3Array()
+	var floor_cut: PackedInt32Array = _cut["floor"]
+	var ceiling_cut: PackedInt32Array = _cut["ceiling"]
+	floor_cut.clear()
+	ceiling_cut.clear()
 	for vertex: Vector2i in _spans:
 		for span: Array in _spans[vertex]:
 			var height: float = span[1]
@@ -277,22 +291,24 @@ func _mesh_surfaces() -> void:
 				var g1 := Vector3(far.x, s1[3], at.y)
 				var g2 := Vector3(at.x, s2[3], far.y)
 				var g3 := Vector3(far.x, s3[3], far.y)
-				_add_triangle(floor_out, g0, g1, g2, floor_holes, height)
-				_add_triangle(floor_out, g1, g3, g2, floor_holes, height)
+				_add_triangle(floor_out, g0, g1, g2, floor_holes, height, floor_cut)
+				_add_triangle(floor_out, g1, g3, g2, floor_holes, height, floor_cut)
 			var c0 := Vector3(at.x, span[4], at.y)
 			var c1 := Vector3(far.x, s1[4], at.y)
 			var c2 := Vector3(at.x, s2[4], far.y)
 			var c3 := Vector3(far.x, s3[4], far.y)
-			_add_triangle(ceiling_out, c0, c2, c1, ceiling_holes, height)
-			_add_triangle(ceiling_out, c1, c2, c3, ceiling_holes, height)
+			_add_triangle(ceiling_out, c0, c2, c1, ceiling_holes, height, ceiling_cut)
+			_add_triangle(ceiling_out, c1, c2, c3, ceiling_holes, height, ceiling_cut)
 	faces["floor"] = floor_out
 	faces["ceiling"] = ceiling_out
+	_cut["floor"] = floor_cut
+	_cut["ceiling"] = ceiling_cut
 
 
 ## Appends a triangle to r_out (changed in place), cut by any ledge hole
 ## belonging to this floor.
 func _add_triangle(r_out: PackedVector3Array, p_a: Vector3, p_b: Vector3, p_c: Vector3, p_holes: Array,
-		p_floor: float) -> void:
+		p_floor: float, r_cut: PackedInt32Array) -> void:
 	for hole: Array in p_holes:
 		# The box first: most triangles are nowhere near an opening.
 		if absf(hole[1] - p_floor) >= STEP_M or not (hole[2] as Rect2).has_point(Vector2(p_a.x, p_a.z)):
@@ -310,6 +326,10 @@ func _add_triangle(r_out: PackedVector3Array, p_a: Vector3, p_b: Vector3, p_c: V
 			# triangulate_polygon gives up on a sliver, which would leave a
 			# pinhole into the rock: three points are already a triangle.
 			var indices := PackedInt32Array([0, 1, 2]) if piece.size() == 3 else Geometry2D.triangulate_polygon(piece)
+			# It gives up on thin pieces of four points or more too: fan those.
+			if indices.is_empty():
+				for n in range(1, piece.size() - 1):
+					indices.append_array([0, n, n + 1])
 			for t in range(0, indices.size(), 3):
 				var a := piece[indices[t]]
 				var b := piece[indices[t + 1]]
@@ -318,6 +338,7 @@ func _add_triangle(r_out: PackedVector3Array, p_a: Vector3, p_b: Vector3, p_c: V
 					var swap := b
 					b = c
 					c = swap
+				r_cut.append(r_out.size())
 				for point: Vector2 in [a, b, c]:
 					r_out.append(Vector3(point.x, (plane.d - plane.normal.x * point.x - plane.normal.z * point.y) / plane.normal.y, point.y))
 		return
@@ -366,6 +387,7 @@ func ground_at(p_at: Vector2, p_floor: float) -> float:
 ## to see through wherever the floor stands above it.
 func _mesh_shafts() -> void:
 	var out: PackedVector3Array = faces["shaft"]
+	_rim_corners.clear()
 	for index in _layout.ledges.size():
 		var ledge := _layout.ledges[index]
 		var hole := openings[index]
@@ -393,7 +415,26 @@ func _mesh_shafts() -> void:
 				# that lip outward too.
 				var p_lip := p_low + Vector3.UP * 0.03
 				var q_lip := q_low + Vector3.UP * 0.03
+				_rim_corners.append_array([p_high, q_high, p_lip, q_lip])
 				out.append_array([p_low, q_lip, p_lip, p_low, q_low, q_lip])
+				# The floor only meets the top edge, and a ray can pass exactly
+				# along a shared edge: a low two-sided lip stands across it.
+				var p_under := p_high + Vector3.DOWN * RIM_SEAL_M
+				var q_under := q_high + Vector3.DOWN * RIM_SEAL_M
+				var p_over := p_high + Vector3.UP * RIM_SEAL_M
+				var q_over := q_high + Vector3.UP * RIM_SEAL_M
+				out.append_array([p_under, p_over, q_over, p_under, q_over, q_under,
+						p_under, q_over, p_over, p_under, q_under, q_over])
+				# A ray lying in the shaft's plane grazes that lip too: a flat
+				# two-sided strip, just under the floor, straddles the rim line.
+				var along := (p_high - q_high).normalized() * RIM_SEAL_M * 0.5
+				var across := Vector3(along.z, 0.0, -along.x).normalized() * RIM_SEAL_M * 0.5
+				var under := Vector3.DOWN * RIM_SEAL_M * 0.25
+				var f0 := p_high + along - across + under
+				var f1 := p_high + along + across + under
+				var f2 := q_high - along + across + under
+				var f3 := q_high - along - across + under
+				out.append_array([f0, f1, f2, f0, f2, f3, f0, f2, f1, f0, f3, f2])
 	faces["shaft"] = out
 
 
@@ -601,6 +642,7 @@ func _add_bodies() -> void:
 	# No near-camera dither: the camera collides with these surfaces.
 	var material: ShaderMaterial = ROCK_MATERIAL.duplicate()
 	material.set_shader_parameter("fade_end", 0.0)
+	_weld_rims()
 	# UV2.x is the height the shader's wet band starts from: the floor itself is
 	# half wet on every level, ceiling and shafts are dry.
 	_add_holder("Floor", _chunked(faces["floor"], FLOOR_WET_OFFSET_M), material)
@@ -621,6 +663,59 @@ func _add_bodies() -> void:
 	for chunk: Dictionary in walls.chunks:
 		collision.append(chunk["faces"])
 	_add_holder("Walls", meshes, material, collision)
+
+
+## A ledge's rims and its shaft are worked out separately and can differ by a
+## fraction of a millimetre: floor and ceiling take the shaft's corners.
+func _weld_rims() -> void:
+	if openings.is_empty():
+		return
+	const CELL_M := 0.01
+	const WELD_M := 0.002
+	const NEEDLE_M := 0.0001
+	var corners := {}  # exact point -> true
+	var cells := {}
+	# Only the rims themselves: welding to a sealing lip would tilt the floor.
+	for point: Vector3 in _rim_corners:
+		if corners.has(point):
+			continue
+		corners[point] = true
+		var key := Vector3i((point / CELL_M).floor())
+		if not cells.has(key):
+			cells[key] = []
+		(cells[key] as Array).append(point)
+	for surface: String in ["floor", "ceiling"]:
+		var points: PackedVector3Array = faces[surface]
+		# Clipping leaves needles along the rim, so thin that float noise in the
+		# heights stands them on edge. The flat sealing strip covers that line.
+		var needles := PackedInt32Array()
+		for start: int in _cut[surface]:
+			for i in range(start, start + 3):
+				# Rim corners can lie 2 mm apart: one that already matches stays.
+				if corners.has(points[i]):
+					continue
+				var cell := Vector3i((points[i] / CELL_M).floor())
+				var best := WELD_M
+				var found := points[i]
+				for n in 27:
+					for other: Vector3 in cells.get(cell + Vector3i(n % 3 - 1, n / 3 % 3 - 1, n / 9 - 1), []):
+						if points[i].distance_to(other) < best:
+							best = points[i].distance_to(other)
+							found = other
+				points[i] = found
+			var a := points[start]
+			var b := points[start + 1]
+			var c := points[start + 2]
+			var longest := maxf(a.distance_to(b), maxf(b.distance_to(c), c.distance_to(a)))
+			if (b - a).cross(c - a).length() <= NEEDLE_M * longest:
+				needles.append(start)
+		var kept := PackedVector3Array()
+		var from := 0
+		for start in needles:
+			kept.append_array(points.slice(from, start))
+			from = start + 3
+		kept.append_array(points.slice(from))
+		faces[surface] = kept
 
 
 ## Triangle soup to one smooth-shaded mesh per CHUNK_M cell.
@@ -701,6 +796,7 @@ func _bake_navigation() -> void:
 			var shape := (body.get_node("Collider") as CollisionShape3D).shape as ConcavePolygonShape3D
 			source.add_faces(shape.get_faces(), Transform3D.IDENTITY)
 	NavigationServer3D.bake_from_source_geometry_data(template, source)
+	Graph.drop_unreachable(template)
 	nav_region = NavigationRegion3D.new()
 	nav_region.name = "Navigation"
 	nav_region.use_edge_connections = false

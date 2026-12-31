@@ -7,9 +7,9 @@ extends SceneTree
 ## "Visible" is its own trimesh copy of the floor, ceiling, shafts, walls and
 ## every LOD0 rock, independent of what the camera itself collides with.
 ## Run: godot --headless --fixed-fps 60 --path . --script res://tests/cave_camera_test.gd
-## Optional: -- --poses=N (per map, default 3000)
+## Optional: -- --poses=N (per map, default 3000) --scene=castle
 
-const SCENE_PATH := "res://scenes/cave_level.tscn"
+var scene_path := "res://scenes/cave_level.tscn"
 const Rocks := preload("res://scripts/dungeon/cave_rocks.gd")
 ## [seed, difficulty]
 const MAPS := [[1, 0.5], [3, 1.0], [7, 0.0], [26, 0.5], [14, 0.75]]
@@ -35,6 +35,8 @@ func _initialize() -> void:
 	for arg in OS.get_cmdline_user_args():
 		if arg.begins_with("--poses="):
 			poses = int(arg.get_slice("=", 1))
+		elif arg.begins_with("--scene="):
+			scene_path = "res://scenes/%s_level.tscn" % arg.get_slice("=", 1)
 	var total := {"poses": 0, "through": 0, "behind": 0, "near": 0, "outside": 0, "close": 0, "unfaded": 0, "hidden": 0}
 	var arms: Array[float] = []
 	var to_head: Array[float] = []
@@ -42,7 +44,7 @@ func _initialize() -> void:
 	var walk_usec: Array[float] = []
 	var walked := {"poses": 0, "through": 0, "behind": 0, "near": 0, "outside": 0, "close": 0, "unfaded": 0, "hidden": 0}
 	for map: Array in MAPS:
-		level = load(SCENE_PATH).instantiate()
+		level = load(scene_path).instantiate()
 		level.seed = map[0]
 		level.difficulty = map[1]
 		root.add_child(level)
@@ -234,7 +236,7 @@ func _judge(found: Dictionary, solver: Node, r_arms: Array[float], r_head: Array
 ## Floor points the capsule fits over.
 func _points() -> Array[Vector3]:
 	var builder: Node3D = level.builder
-	var faces: PackedVector3Array = builder.faces["floor"]
+	var faces: PackedVector3Array = builder.faces["floor"] + builder.faces.get("ramp", PackedVector3Array())
 	var found: Array[Vector3] = []
 	for t in range(0, faces.size(), 3):
 		var c := (faces[t] + faces[t + 1] + faces[t + 2]) / 3.0
@@ -262,7 +264,8 @@ func _copies(p_builder: Node3D) -> Node3D:
 	var holder := Node3D.new()
 	p_builder.add_child(holder)
 	for kind: String in p_builder.faces:
-		_body(holder, p_builder.faces[kind], SHELL_LAYER)
+		if not p_builder.faces[kind].is_empty():
+			_body(holder, p_builder.faces[kind], SHELL_LAYER)
 	for chunk: Dictionary in p_builder.walls.chunks:
 		var faces := PackedVector3Array()
 		for index: int in chunk["indices"]:

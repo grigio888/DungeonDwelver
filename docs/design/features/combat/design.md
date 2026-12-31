@@ -1,6 +1,6 @@
 # Combat
 
-**Status:** designed · **Updated:** 2026-12-29 · [GDD](../../GDD.md)
+**Status:** designed · **Updated:** 2026-12-31 · [GDD](../../GDD.md)
 
 ## Overview
 Over-the-shoulder melee fighting in a dungeon packed with enemies. A fair duel is a losing proposition against a pack, so light and noise are tactical levers: dim or shield your light and move quietly to slip past a group or set up a first strike, then commit to melee only on terms you chose. Serves *Density is the identity* and *Sound is a weapon and a tell*.
@@ -81,11 +81,11 @@ All values `[ASSUMPTION]`.
 | Windups, dodge, block/parry windows | feel | `[ASSUMPTION]` | TBD | Readability and punish timing |
 
 ## Acceptance Criteria
-- [ ] Enemies keep separation without physics collision or leaving the navmesh, and no more than `[ASSUMPTION] 3` hold attack tokens (D-019) *(not proven: no code exists this round)*
-- [ ] The escape gap stays open early and closes late (D-020); off-camera attacks warn (D-021); enemies block the player and dodge passes through (D-023) *(not proven: no code exists this round)*
-- [ ] Every eligible enemy in a swing (cleave cap) takes a `[ASSUMPTION] 3×` critical, light or heavy; not in direct pursuit (D-014, D-027) *(not proven: no code exists this round)*
-- [ ] Stagger durations follow D-026 and D-027 and never add; the highest applies (D-028) *(not proven: no code exists this round)*
-- [ ] Cleave is capped at the maximum target count and excludes behind-arc and out-of-reach targets *(not proven: no code exists this round)*
-- [ ] Every sound event's effective radius scales with the gear noise multiplier *(not proven: no code exists this round)*
-- [ ] Stamina costs, regeneration, and the pool behave per the formulas *(not proven: no code exists this round)*
-- [ ] Early escape surges are sheddable via light/sound discipline while pressure ramps with delay (D-002) *(not proven: needs playtest)*
+- [ ] Enemies keep separation without physics collision or leaving the navmesh, and no more than `[ASSUMPTION] 3` hold attack tokens (D-019) *(not met: not implemented)*
+- [ ] The escape gap stays open early and closes late (D-020); off-camera attacks warn (D-021); enemies block the player and dodge passes through (D-023) *(not met: not implemented)*
+- [ ] Every eligible enemy in a swing (cleave cap) takes a `[ASSUMPTION] 3×` critical, light or heavy; not in direct pursuit (D-014, D-027) *(not met: not implemented; the attack is an animation with no hit or damage)*
+- [ ] Stagger durations follow D-026 and D-027 and never add; the highest applies (D-028) *(not met: not implemented)*
+- [ ] Cleave is capped at the maximum target count and excludes behind-arc and out-of-reach targets *(not met: not implemented; the attack is an animation with no hit or damage)*
+- [ ] Every sound event's effective radius scales with the gear noise multiplier *(not met: not implemented; no sound events)*
+- [ ] Stamina costs, regeneration, and the pool behave per the formulas *(not met: not implemented)*
+- [ ] Early escape surges are sheddable via light/sound discipline while pressure ramps with delay (D-002) *(not met: not implemented; needs playtest)*

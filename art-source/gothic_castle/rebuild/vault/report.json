@@ -1,0 +1,952 @@
+{
+ "cs_vault_head_2p3": {
+  "tris": 292,
+  "bounds_blender": [
+   [
+    0.0,
+    0.0,
+    0.0
+   ],
+   [
+    2.3,
+    0.55,
+    2.2
+   ]
+  ],
+  "bytes": 42568
+ },
+ "cs_vault_corridor_end": {
+  "tris": 348,
+  "bounds_blender": [
+   [
+    0.45,
+    -0.055,
+    0.0
+   ],
+   [
+    4.15,
+    0.05,
+    2.0
+   ]
+  ],
+  "bytes": 45496
+ },
+ "cs_vault_corridor_2p3": {
+  "tris": 512,
+  "bounds_blender": [
+   [
+    0.0,
+    0.35,
+    -0.34
+   ],
+   [
+    2.3,
+    4.25,
+    2.05
+   ]
+  ],
+  "bytes": 50744
+ },
+ "cs_room_vault_6x6": {
+  "tris": 1760,
+  "bounds_blender": [
+   [
+    0.199,
+    -13.601,
+    -0.091
+   ],
+   [
+    13.601,
+    -0.199,
+    2.15
+   ]
+  ],
+  "bytes": 114428
+ },
+ "cs_room_vault_6x6_open": {
+  "tris_all_cells": 3024,
+  "tris_per_curb_max": 52,
+  "nodes": 81,
+  "bytes": 395928
+ },
+ "cs_room_vault_6x7": {
+  "tris": 1896,
+  "bounds_blender": [
+   [
+    0.196,
+    -15.838,
+    -0.091
+   ],
+   [
+    13.604,
+    -0.262,
+    2.15
+   ]
+  ],
+  "bytes": 118652
+ },
+ "cs_room_vault_6x7_open": {
+  "tris_all_cells": 3500,
+  "tris_per_curb_max": 66,
+  "nodes": 101,
+  "bytes": 486648
+ },
+ "cs_room_vault_6x8": {
+  "tris": 1904,
+  "bounds_blender": [
+   [
+    0.194,
+    -18.1,
+    -0.091
+   ],
+   [
+    13.606,
+    -0.3,
+    2.15
+   ]
+  ],
+  "bytes": 118660
+ },
+ "cs_room_vault_6x8_open": {
+  "tris_all_cells": 3624,
+  "tris_per_curb_max": 66,
+  "nodes": 121,
+  "bytes": 544788
+ },
+ "cs_room_vault_6x9": {
+  "tris": 1832,
+  "bounds_blender": [
+   [
+    0.193,
+    -20.4,
+    -0.091
+   ],
+   [
+    13.607,
+    -0.3,
+    2.15
+   ]
+  ],
+  "bytes": 114840
+ },
+ "cs_room_vault_6x9_open": {
+  "tris_all_cells": 3532,
+  "tris_per_curb_max": 66,
+  "nodes": 141,
+  "bytes": 594160
+ },
+ "cs_room_vault_6x10": {
+  "tris": 1920,
+  "bounds_blender": [
+   [
+    0.192,
+    -22.7,
+    -0.091
+   ],
+   [
+    13.608,
+    -0.3,
+    2.15
+   ]
+  ],
+  "bytes": 118056
+ },
+ "cs_room_vault_6x10_open": {
+  "tris_all_cells": 3992,
+  "tris_per_curb_max": 66,
+  "nodes": 161,
+  "bytes": 670252
+ },
+ "cs_room_vault_6x11": {
+  "tris": 1952,
+  "bounds_blender": [
+   [
+    0.191,
+    -25.0,
+    -0.091
+   ],
+   [
+    13.609,
+    -0.3,
+    2.15
+   ]
+  ],
+  "bytes": 119000
+ },
+ "cs_room_vault_6x11_open": {
+  "tris_all_cells": 4284,
+  "tris_per_curb_max": 66,
+  "nodes": 181,
+  "bytes": 740472
+ },
+ "cs_room_vault_6x12": {
+  "tris": 1920,
+  "bounds_blender": [
+   [
+    0.191,
+    -27.3,
+    -0.091
+   ],
+   [
+    13.609,
+    -0.3,
+    2.15
+   ]
+  ],
+  "bytes": 116972
+ },
+ "cs_room_vault_6x12_open": {
+  "tris_all_cells": 4328,
+  "tris_per_curb_max": 66,
+  "nodes": 201,
+  "bytes": 777992
+ },
+ "cs_room_vault_7x6": {
+  "tris": 1896,
+  "bounds_blender": [
+   [
+    0.262,
+    -13.604,
+    -0.091
+   ],
+   [
+    15.838,
+    -0.196,
+    2.15
+   ]
+  ],
+  "bytes": 118524
+ },
+ "cs_room_vault_7x6_open": {
+  "tris_all_cells": 3480,
+  "tris_per_curb_max": 66,
+  "nodes": 101,
+  "bytes": 485492
+ },
+ "cs_room_vault_7x7": {
+  "tris": 1832,
+  "bounds_blender": [
+   [
+    0.201,
+    -15.899,
+    -0.142
+   ],
+   [
+    15.899,
+    -0.201,
+    2.15
+   ]
+  ],
+  "bytes": 117252
+ },
+ "cs_room_vault_7x7_open": {
+  "tris_all_cells": 3488,
+  "tris_per_curb_max": 52,
+  "nodes": 126,
+  "bytes": 538772
+ },
+ "cs_room_vault_7x8": {
+  "tris": 1960,
+  "bounds_blender": [
+   [
+    0.198,
+    -18.145,
+    -0.142
+   ],
+   [
+    15.902,
+    -0.255,
+    2.15
+   ]
+  ],
+  "bytes": 121352
+ },
+ "cs_room_vault_7x8_open": {
+  "tris_all_cells": 3972,
+  "tris_per_curb_max": 66,
+  "nodes": 151,
+  "bytes": 644824
+ },
+ "cs_room_vault_7x9": {
+  "tris": 1944,
+  "bounds_blender": [
+   [
+    0.197,
+    -20.4,
+    -0.142
+   ],
+   [
+    15.903,
+    -0.3,
+    2.15
+   ]
+  ],
+  "bytes": 119976
+ },
+ "cs_room_vault_7x9_open": {
+  "tris_all_cells": 4100,
+  "tris_per_curb_max": 80,
+  "nodes": 176,
+  "bytes": 723984
+ },
+ "cs_room_vault_7x10": {
+  "tris": 1968,
+  "bounds_blender": [
+   [
+    0.195,
+    -22.7,
+    -0.142
+   ],
+   [
+    15.905,
+    -0.3,
+    2.15
+   ]
+  ],
+  "bytes": 119868
+ },
+ "cs_room_vault_7x10_open": {
+  "tris_all_cells": 4328,
+  "tris_per_curb_max": 66,
+  "nodes": 201,
+  "bytes": 798480
+ },
+ "cs_room_vault_7x11": {
+  "tris": 2000,
+  "bounds_blender": [
+   [
+    0.194,
+    -25.0,
+    -0.142
+   ],
+   [
+    15.906,
+    -0.3,
+    2.15
+   ]
+  ],
+  "bytes": 121224
+ },
+ "cs_room_vault_7x11_open": {
+  "tris_all_cells": 4672,
+  "tris_per_curb_max": 80,
+  "nodes": 226,
+  "bytes": 880112
+ },
+ "cs_room_vault_7x12": {
+  "tris": 2008,
+  "bounds_blender": [
+   [
+    0.193,
+    -27.3,
+    -0.142
+   ],
+   [
+    15.907,
+    -0.3,
+    2.15
+   ]
+  ],
+  "bytes": 121256
+ },
+ "cs_room_vault_7x12_open": {
+  "tris_all_cells": 4788,
+  "tris_per_curb_max": 66,
+  "nodes": 251,
+  "bytes": 952200
+ },
+ "cs_room_vault_8x6": {
+  "tris": 1904,
+  "bounds_blender": [
+   [
+    0.3,
+    -13.606,
+    -0.091
+   ],
+   [
+    18.1,
+    -0.194,
+    2.15
+   ]
+  ],
+  "bytes": 118500
+ },
+ "cs_room_vault_8x6_open": {
+  "tris_all_cells": 3624,
+  "tris_per_curb_max": 66,
+  "nodes": 121,
+  "bytes": 544372
+ },
+ "cs_room_vault_8x7": {
+  "tris": 1960,
+  "bounds_blender": [
+   [
+    0.255,
+    -15.902,
+    -0.142
+   ],
+   [
+    18.145,
+    -0.198,
+    2.15
+   ]
+  ],
+  "bytes": 121192
+ },
+ "cs_room_vault_8x7_open": {
+  "tris_all_cells": 3992,
+  "tris_per_curb_max": 66,
+  "nodes": 151,
+  "bytes": 645524
+ },
+ "cs_room_vault_8x8": {
+  "tris": 1856,
+  "bounds_blender": [
+   [
+    0.203,
+    -18.197,
+    -0.184
+   ],
+   [
+    18.197,
+    -0.203,
+    2.15
+   ]
+  ],
+  "bytes": 118324
+ },
+ "cs_room_vault_8x8_open": {
+  "tris_all_cells": 3760,
+  "tris_per_curb_max": 52,
+  "nodes": 181,
+  "bytes": 696976
+ },
+ "cs_room_vault_8x9": {
+  "tris": 1952,
+  "bounds_blender": [
+   [
+    0.201,
+    -20.45,
+    -0.184
+   ],
+   [
+    18.199,
+    -0.25,
+    2.15
+   ]
+  ],
+  "bytes": 120760
+ },
+ "cs_room_vault_8x9_open": {
+  "tris_all_cells": 4248,
+  "tris_per_curb_max": 66,
+  "nodes": 211,
+  "bytes": 827648
+ },
+ "cs_room_vault_8x10": {
+  "tris": 1976,
+  "bounds_blender": [
+   [
+    0.199,
+    -22.703,
+    -0.184
+   ],
+   [
+    18.201,
+    -0.297,
+    2.15
+   ]
+  ],
+  "bytes": 121160
+ },
+ "cs_room_vault_8x10_open": {
+  "tris_all_cells": 4480,
+  "tris_per_curb_max": 66,
+  "nodes": 241,
+  "bytes": 913480
+ },
+ "cs_room_vault_8x11": {
+  "tris": 2016,
+  "bounds_blender": [
+   [
+    0.197,
+    -25.0,
+    -0.184
+   ],
+   [
+    18.203,
+    -0.3,
+    2.15
+   ]
+  ],
+  "bytes": 122024
+ },
+ "cs_room_vault_8x11_open": {
+  "tris_all_cells": 4832,
+  "tris_per_curb_max": 66,
+  "nodes": 271,
+  "bytes": 1013208
+ },
+ "cs_room_vault_8x12": {
+  "tris": 1936,
+  "bounds_blender": [
+   [
+    0.196,
+    -27.3,
+    -0.184
+   ],
+   [
+    18.204,
+    -0.3,
+    2.15
+   ]
+  ],
+  "bytes": 118744
+ },
+ "cs_room_vault_8x12_open": {
+  "tris_all_cells": 4552,
+  "tris_per_curb_max": 66,
+  "nodes": 301,
+  "bytes": 1073044
+ },
+ "cs_room_vault_9x6": {
+  "tris": 1832,
+  "bounds_blender": [
+   [
+    0.3,
+    -13.607,
+    -0.091
+   ],
+   [
+    20.4,
+    -0.193,
+    2.15
+   ]
+  ],
+  "bytes": 114776
+ },
+ "cs_room_vault_9x6_open": {
+  "tris_all_cells": 3512,
+  "tris_per_curb_max": 66,
+  "nodes": 141,
+  "bytes": 593288
+ },
+ "cs_room_vault_9x7": {
+  "tris": 1944,
+  "bounds_blender": [
+   [
+    0.3,
+    -15.903,
+    -0.142
+   ],
+   [
+    20.4,
+    -0.197,
+    2.15
+   ]
+  ],
+  "bytes": 119944
+ },
+ "cs_room_vault_9x7_open": {
+  "tris_all_cells": 4100,
+  "tris_per_curb_max": 80,
+  "nodes": 176,
+  "bytes": 723552
+ },
+ "cs_room_vault_9x8": {
+  "tris": 1952,
+  "bounds_blender": [
+   [
+    0.25,
+    -18.199,
+    -0.184
+   ],
+   [
+    20.45,
+    -0.201,
+    2.15
+   ]
+  ],
+  "bytes": 120568
+ },
+ "cs_room_vault_9x8_open": {
+  "tris_all_cells": 4228,
+  "tris_per_curb_max": 66,
+  "nodes": 211,
+  "bytes": 825004
+ },
+ "cs_room_vault_9x9": {
+  "tris": 1832,
+  "bounds_blender": [
+   [
+    0.205,
+    -20.495,
+    -0.218
+   ],
+   [
+    20.495,
+    -0.205,
+    2.15
+   ]
+  ],
+  "bytes": 116808
+ },
+ "cs_room_vault_9x9_open": {
+  "tris_all_cells": 3976,
+  "tris_per_curb_max": 52,
+  "nodes": 246,
+  "bytes": 884536
+ },
+ "cs_room_vault_9x10": {
+  "tris": 1968,
+  "bounds_blender": [
+   [
+    0.202,
+    -22.753,
+    -0.218
+   ],
+   [
+    20.498,
+    -0.247,
+    2.15
+   ]
+  ],
+  "bytes": 120988
+ },
+ "cs_room_vault_9x10_open": {
+  "tris_all_cells": 4624,
+  "tris_per_curb_max": 66,
+  "nodes": 281,
+  "bytes": 1033464
+ },
+ "cs_room_vault_9x11": {
+  "tris": 2000,
+  "bounds_blender": [
+   [
+    0.2,
+    -25.011,
+    -0.218
+   ],
+   [
+    20.5,
+    -0.289,
+    2.15
+   ]
+  ],
+  "bytes": 122056
+ },
+ "cs_room_vault_9x11_open": {
+  "tris_all_cells": 4932,
+  "tris_per_curb_max": 80,
+  "nodes": 316,
+  "bytes": 1142060
+ },
+ "cs_room_vault_9x12": {
+  "tris": 1992,
+  "bounds_blender": [
+   [
+    0.199,
+    -27.3,
+    -0.218
+   ],
+   [
+    20.501,
+    -0.3,
+    2.15
+   ]
+  ],
+  "bytes": 121388
+ },
+ "cs_room_vault_9x12_open": {
+  "tris_all_cells": 4996,
+  "tris_per_curb_max": 66,
+  "nodes": 351,
+  "bytes": 1235588
+ },
+ "cs_room_vault_10x6": {
+  "tris": 1920,
+  "bounds_blender": [
+   [
+    0.3,
+    -13.608,
+    -0.091
+   ],
+   [
+    22.7,
+    -0.192,
+    2.15
+   ]
+  ],
+  "bytes": 117992
+ },
+ "cs_room_vault_10x6_open": {
+  "tris_all_cells": 3992,
+  "tris_per_curb_max": 66,
+  "nodes": 161,
+  "bytes": 670964
+ },
+ "cs_room_vault_10x7": {
+  "tris": 1968,
+  "bounds_blender": [
+   [
+    0.3,
+    -15.905,
+    -0.142
+   ],
+   [
+    22.7,
+    -0.195,
+    2.15
+   ]
+  ],
+  "bytes": 119772
+ },
+ "cs_room_vault_10x7_open": {
+  "tris_all_cells": 4348,
+  "tris_per_curb_max": 66,
+  "nodes": 201,
+  "bytes": 798892
+ },
+ "cs_room_vault_10x8": {
+  "tris": 1976,
+  "bounds_blender": [
+   [
+    0.297,
+    -18.201,
+    -0.184
+   ],
+   [
+    22.703,
+    -0.199,
+    2.15
+   ]
+  ],
+  "bytes": 121032
+ },
+ "cs_room_vault_10x8_open": {
+  "tris_all_cells": 4480,
+  "tris_per_curb_max": 66,
+  "nodes": 241,
+  "bytes": 913696
+ },
+ "cs_room_vault_10x9": {
+  "tris": 1968,
+  "bounds_blender": [
+   [
+    0.247,
+    -20.498,
+    -0.218
+   ],
+   [
+    22.753,
+    -0.202,
+    2.15
+   ]
+  ],
+  "bytes": 120988
+ },
+ "cs_room_vault_10x9_open": {
+  "tris_all_cells": 4644,
+  "tris_per_curb_max": 66,
+  "nodes": 281,
+  "bytes": 1035708
+ },
+ "cs_room_vault_10x10": {
+  "tris": 1856,
+  "bounds_blender": [
+   [
+    0.206,
+    -22.794,
+    -0.248
+   ],
+   [
+    22.794,
+    -0.206,
+    2.15
+   ]
+  ],
+  "bytes": 117884
+ },
+ "cs_room_vault_10x10_open": {
+  "tris_all_cells": 4384,
+  "tris_per_curb_max": 52,
+  "nodes": 321,
+  "bytes": 1099308
+ },
+ "cs_room_vault_11x6": {
+  "tris": 1952,
+  "bounds_blender": [
+   [
+    0.3,
+    -13.609,
+    -0.091
+   ],
+   [
+    25.0,
+    -0.191,
+    2.15
+   ]
+  ],
+  "bytes": 118808
+ },
+ "cs_room_vault_11x6_open": {
+  "tris_all_cells": 4264,
+  "tris_per_curb_max": 66,
+  "nodes": 181,
+  "bytes": 739980
+ },
+ "cs_room_vault_11x7": {
+  "tris": 2000,
+  "bounds_blender": [
+   [
+    0.3,
+    -15.906,
+    -0.142
+   ],
+   [
+    25.0,
+    -0.194,
+    2.15
+   ]
+  ],
+  "bytes": 121096
+ },
+ "cs_room_vault_11x7_open": {
+  "tris_all_cells": 4672,
+  "tris_per_curb_max": 80,
+  "nodes": 226,
+  "bytes": 880208
+ },
+ "cs_room_vault_11x8": {
+  "tris": 2016,
+  "bounds_blender": [
+   [
+    0.3,
+    -18.203,
+    -0.184
+   ],
+   [
+    25.0,
+    -0.197,
+    2.15
+   ]
+  ],
+  "bytes": 122056
+ },
+ "cs_room_vault_11x8_open": {
+  "tris_all_cells": 4812,
+  "tris_per_curb_max": 66,
+  "nodes": 271,
+  "bytes": 1011904
+ },
+ "cs_room_vault_11x9": {
+  "tris": 2000,
+  "bounds_blender": [
+   [
+    0.289,
+    -20.5,
+    -0.218
+   ],
+   [
+    25.011,
+    -0.2,
+    2.15
+   ]
+  ],
+  "bytes": 122248
+ },
+ "cs_room_vault_11x9_open": {
+  "tris_all_cells": 4932,
+  "tris_per_curb_max": 80,
+  "nodes": 316,
+  "bytes": 1144072
+ },
+ "cs_room_vault_12x6": {
+  "tris": 1920,
+  "bounds_blender": [
+   [
+    0.3,
+    -13.609,
+    -0.091
+   ],
+   [
+    27.3,
+    -0.191,
+    2.15
+   ]
+  ],
+  "bytes": 116908
+ },
+ "cs_room_vault_12x6_open": {
+  "tris_all_cells": 4328,
+  "tris_per_curb_max": 66,
+  "nodes": 201,
+  "bytes": 776916
+ },
+ "cs_room_vault_12x7": {
+  "tris": 2008,
+  "bounds_blender": [
+   [
+    0.3,
+    -15.907,
+    -0.142
+   ],
+   [
+    27.3,
+    -0.193,
+    2.15
+   ]
+  ],
+  "bytes": 121192
+ },
+ "cs_room_vault_12x7_open": {
+  "tris_all_cells": 4808,
+  "tris_per_curb_max": 66,
+  "nodes": 251,
+  "bytes": 952232
+ },
+ "cs_room_vault_12x8": {
+  "tris": 1936,
+  "bounds_blender": [
+   [
+    0.3,
+    -18.204,
+    -0.184
+   ],
+   [
+    27.3,
+    -0.196,
+    2.15
+   ]
+  ],
+  "bytes": 118744
+ },
+ "cs_room_vault_12x8_open": {
+  "tris_all_cells": 4552,
+  "tris_per_curb_max": 66,
+  "nodes": 301,
+  "bytes": 1072032
+ },
+ "cs_room_vault_12x9": {
+  "tris": 1992,
+  "bounds_blender": [
+   [
+    0.3,
+    -20.501,
+    -0.218
+   ],
+   [
+    27.3,
+    -0.199,
+    2.15
+   ]
+  ],
+  "bytes": 121452
+ },
+ "cs_room_vault_12x9_open": {
+  "tris_all_cells": 5016,
+  "tris_per_curb_max": 66,
+  "nodes": 351,
+  "bytes": 1237164
+ }
+}

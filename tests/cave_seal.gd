@@ -20,9 +20,12 @@ static func add_copies(p_builder: Node3D) -> Node3D:
 	p_builder.add_child(root)
 	for holder: String in HOLDERS:
 		for body in p_builder.get_node(holder).get_children():
-			var collider := (body.get_node("Collider") as CollisionShape3D).shape as ConcavePolygonShape3D
-			_copy(root, collider.get_faces(), COLLIDER_LAYER, holder)
-			_copy(root, (body.get_node("Mesh") as MeshInstance3D).mesh.get_faces(), RENDERED_LAYER, holder)
+			# A castle body may be seen only (stair steps) or walked on only (the ramp).
+			if body.has_node("Collider"):
+				var collider := (body.get_node("Collider") as CollisionShape3D).shape as ConcavePolygonShape3D
+				_copy(root, collider.get_faces(), COLLIDER_LAYER, holder)
+			if body.has_node("Mesh"):
+				_copy(root, (body.get_node("Mesh") as MeshInstance3D).mesh.get_faces(), RENDERED_LAYER, holder)
 	return root
 
 
@@ -41,7 +44,9 @@ static func _copy(p_root: Node3D, p_faces: PackedVector3Array, p_layer: int, p_h
 
 
 ## {"rays", "back", "escaped", "levels", "first": description of the first bad ray}
-static func sweep(p_builder: Node3D, p_layout: RefCounted, p_seed: int, p_random_rays: int) -> Dictionary:
+## p_max_lift: highest ray origin over the floor.
+static func sweep(p_builder: Node3D, p_layout: RefCounted, p_seed: int, p_random_rays: int,
+		p_max_lift := 4.0) -> Dictionary:
 	var space := p_builder.get_world_3d().direct_space_state
 	var rng := RandomNumberGenerator.new()
 	rng.seed = p_seed
@@ -63,7 +68,7 @@ static func sweep(p_builder: Node3D, p_layout: RefCounted, p_seed: int, p_random
 	keys.sort()
 	for k in p_random_rays:
 		var triangles: Array = levels[keys[k % keys.size()]]
-		var origin := _walkable(triangles[rng.randi_range(0, triangles.size() - 1)], rng)
+		var origin := _walkable(triangles[rng.randi_range(0, triangles.size() - 1)], rng, p_max_lift)
 		var lift := rng.randf_range(-0.2, 0.2) if k % 2 == 0 else rng.randf_range(-1.5, 1.5)
 		var yaw := rng.randf() * TAU
 		rays.append([origin, Vector3(cos(yaw), lift, sin(yaw)).normalized()])
@@ -89,7 +94,7 @@ static func sweep(p_builder: Node3D, p_layout: RefCounted, p_seed: int, p_random
 		for k in RIM_RAYS:
 			var edge := rng.randi_range(0, hole.size() - 1)
 			var rim := hole[edge].lerp(hole[(edge + 1) % hole.size()], rng.randf())
-			var origin := _walkable(near[rng.randi_range(0, near.size() - 1)], rng)
+			var origin := _walkable(near[rng.randi_range(0, near.size() - 1)], rng, p_max_lift)
 			var target := Vector3(rim.x, top + rng.randf_range(-0.25, 0.25), rim.y)
 			rays.append([origin, origin.direction_to(target)])
 
@@ -116,11 +121,11 @@ static func sweep(p_builder: Node3D, p_layout: RefCounted, p_seed: int, p_random
 	return result
 
 
-static func _walkable(p_triangle: Array, p_rng: RandomNumberGenerator) -> Vector3:
+static func _walkable(p_triangle: Array, p_rng: RandomNumberGenerator, p_max_lift: float) -> Vector3:
 	var u := p_rng.randf()
 	var v := p_rng.randf()
 	if u + v > 1.0:
 		u = 1.0 - u
 		v = 1.0 - v
 	var at: Vector3 = p_triangle[0] + (p_triangle[1] - p_triangle[0]) * u + (p_triangle[2] - p_triangle[0]) * v
-	return at + Vector3.UP * p_rng.randf_range(0.3, 4.0)
+	return at + Vector3.UP * p_rng.randf_range(0.3, p_max_lift)
